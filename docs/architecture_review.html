@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolicyConnect architecture review</title>
+<meta name="claude:search" content="A three-page architecture review of PolicyConnect AI, a chatbot that finds Indian government schemes. It shows the pipeline diagram, answers six design questions with measured numbers, names the baseline Git commit and lists decisions still to validate. Short Hinglish notes explain each part.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#fff,#0c3343);--soft:light-dark(#4a6470,#9fc0cc);--pink:#ff2e7e;--line:light-dark(#b9d9e4,#1d4a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px;margin:44px 0 14px}h3{font-size:17px;margin-bottom:6px}
+p{margin:6px 0}.sub{color:var(--soft);max-width:68ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+nav a{color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;font-size:14px}
+.page{color:var(--soft);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+.flow{display:grid;gap:8px;margin-top:18px}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:10px;padding:10px 14px}
+.step b{font-family:"Space Grotesk",sans-serif}.step span{color:var(--soft);font-size:14px}
+.tag{font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap;border:1px solid var(--ink)}
+.tag.llm{background:var(--pink);border-color:var(--pink);color:#fff}
+.arrow{text-align:center;color:var(--soft);font-size:13px;line-height:1}
+.hi{background:light-dark(#ffe3ee,#3a1027);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.hi::before{content:"Hinglish note";display:block;font-size:12px;font-weight:600;color:var(--pink);margin-bottom:2px}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+.q{background:var(--card);border-radius:12px;padding:16px}
+.q ul{margin:6px 0;padding-left:18px}.q li{margin:3px 0}
+.k{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.k div{background:var(--card);border-radius:10px;padding:10px 14px}
+.k strong{display:block;font:600 26px "Space Grotesk",sans-serif}.k small{color:var(--soft)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--soft)}
+.risk{font-weight:600;color:var(--pink)}
+code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:14px}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr) auto}.step span{grid-column:1/-1;grid-row:2}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px 3px 8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body><main>
+
+<h1>PolicyConnect AI: the LLM only reads the question. Code does the rest.</h1>
+<p class="sub">Review of the code as of 26 Dec 2026: 5,264 schemes, Postgres + pgvector, a chatbot that answers in Hinglish. Baseline commit <code>0249148</code>.</p>
+<nav><a href="#p1">1 · Architecture</a><a href="#p2">2 · Six questions</a><a href="#p3">3 · To validate</a></nav>
+
+<!-- PAGE 1 -->
+<h2 id="p1">Architecture</h2>
+<div class="flow" id="flow"></div>
+<div class="hi">Pink = LLM, baaki sab code hai. The LLM bas user ka sawaal samajhta hai and imagines what an "ideal scheme" would look like. It never picks schemes, never writes scheme facts, and never decides who is eligible.</div>
+
+<div class="k">
+  <div><strong>0.74</strong><small>nDCG@10 (top-10 order quality)</small></div>
+  <div><strong>0.86</strong><small>Recall@25 (good schemes in the first 5 pages)</small></div>
+  <div><strong>21 / 22</strong><small>intent eval correct</small></div>
+  <div><strong>~15 s</strong><small>per search (CPU, one machine)</small></div>
+</div>
+<p class="sub" style="font-size:14px">Current setup = eval run 18 (HyDE + BM25 + 50 candidates), 6 graded questions.</p>
+
+<!-- PAGE 2 -->
+<h2 id="p2">Six questions</h2>
+<div class="qa">
+ <div class="q"><h3>1. Why an LLM at this step?</h3>
+  <p>Only at <b>intent</b>. Users write free Hinglish ("mujhe phone ke liye paisa chahiye"), and a rule parser can't turn that into a clean query, a follow-up type and a HyDE text.</p>
+  <div class="hi">Sawaal samajhna = LLM ka kaam. Search, filter, answer = code ka kaam.</div></div>
+
+ <div class="q"><h3>2. Can it be deterministic?</h3>
+  <ul><li><b>Already:</b> filters (state, gender, caste, closed), ranking, every fixed Hinglish sentence, eligibility links.</li>
+  <li><b>Partly:</b> intent, with code guards (e.g. "chances" + a need → refine).</li>
+  <li><b>No:</b> HyDE, since writing an imagined scheme text needs a model.</li></ul>
+  <div class="hi">Jo rules se ho sakta tha, rules se kiya. LLM sirf wahan hai jahan language messy hai.</div></div>
+
+ <div class="q"><h3>3. Why this retrieval?</h3>
+  <ul><li><b>BM25</b> catches exact words and names ("PM-KISAN", "tablet").</li>
+  <li><b>bge-m3 + HyDE</b> catches meaning, multilingual.</li>
+  <li><b>RRF</b> merges the two lists, then the <b>cross-encoder</b> reorders the top 50.</li></ul>
+  <p>Measured: 50 candidates + HyDE raised "found in list" from 0.76 to 0.92, but search time went from 5.7 s to ~15 s.</p>
+  <div class="hi">Keyword + meaning dono chahiye. Ek akela kuch schemes miss karta tha.</div></div>
+
+ <div class="q"><h3>4. What if the model is wrong?</h3>
+  <ul><li>A wrong intent gives a worse list, but every scheme in it is real and comes from the database.</li>
+  <li>JSON schema output, 2 fallback models, code guards.</li>
+  <li>The bot never says "you are eligible"; each card links to the official myScheme checker.</li></ul>
+  <p class="risk">Gap: unstated conditions (e.g. "only farmers") are not tagged yet.</p>
+  <div class="hi">LLM galat hua toh list kharab hogi, par jhooth nahi bolega. Facts hamesha DB se aate hain.</div></div>
+
+ <div class="q"><h3>5. How do I know it works?</h3>
+  <ul><li>91 unit tests passing.</li>
+  <li>Intent eval: 21/22 correct.</li>
+  <li>Retrieval eval: 6 graded questions, 18 saved runs, shown on the eval page.</li></ul>
+  <p class="risk">Gap: 6 questions is too few to trust small differences.</p>
+  <div class="hi">Har change ko eval se compare karte hain. Par 6 sawaal kam hain, isko 50 tak le jaana hai.</div></div>
+
+ <div class="q"><h3>6. 10,000 users at once?</h3>
+  <p>It would not hold. Not load-tested. The limits:</p>
+  <ul><li>One uvicorn process; chat state in an in-memory dict.</li>
+  <li>Embedding + reranker run on local CPU, ~15 s per search.</li>
+  <li>Groq free tier has rate limits.</li></ul>
+  <p><b>Fix path</b> (needs approval, it costs money): GPU model server, Redis sessions, a queue, and a cache for common questions.</p>
+  <div class="hi">Abhi ye ek laptop ka demo hai. 10k users ke liye infra badalna padega.</div></div>
+</div>
+
+<!-- PAGE 3 -->
+<h2 id="p3">Decisions to validate</h2>
+<table class="stack"><thead><tr><th>Decision</th><th>Evidence today</th><th>How to validate</th></tr></thead><tbody id="dec"></tbody></table>
+<div class="hi">Ye list batati hai kaunse decisions abhi "guess" hain aur kaunse numbers se proven hain. Sabse pehle eval set bada karo; uske bina baaki sab weak proof hai.</div>
+
+<h3 style="margin-top:22px">Baseline commit</h3>
+<p><code>0249148</code> "Baseline: PolicyConnect AI as of 26 Dec 2026" · 90 files, 1.8 MB · <code>.env</code> and raw scraped data (554 MB) left out · secrets scan clean.</p>
+<div class="hi">Ab har naya experiment is commit se compare ho sakta hai. Kuch toota toh yahan wapas aa sakte hain.</div>
+</main>
+<script>{
+const steps=[
+ ["User message","Hinglish / English, plus profile: state, gender, caste, student",""],
+ ["Intent LLM","Groq gpt-oss-120b → JSON: query, follow-up type, HyDE text","llm"],
+ ["SQL filters","state / central, gender, caste, student, closed schemes removed",""],
+ ["Hybrid search","bge-m3 (question + HyDE) and BM25, merged with RRF",""],
+ ["Reranker","bge-reranker-v2-m3 reads the top 50, keeps score ≥ 0.10",""],
+ ["Answer","fixed Hinglish sentences + cards, 5 per page, myScheme eligibility link",""]];
+document.getElementById('flow').innerHTML=steps.map((s,i)=>(i?'<div class="arrow">↓</div>':'')+
+ `<div class="step"><b>${s[0]}</b><span>${s[1]}</span><em class="tag ${s[2]}">${s[2]?'LLM':'code'}</em></div>`).join('');
+const dec=[
+ ["Eval set of 6 questions","Too small; grades drafted by Claude, reviewed by owner","Grow to ~50 real questions across states and needs"],
+ ["HyDE on","Recall@25 0.83 → 0.86, but nDCG@10 0.77 → 0.74","Re-test on the bigger eval set"],
+ ["BM25 instead of Postgres ranking","Same scores; kept for later","Check rare-word queries on the bigger set"],
+ ["50 reranker candidates","Found in list 0.76 → 0.84, +3.6 s","Latency budget vs coverage, per user test"],
+ ["Keep-above 0.10 threshold","Picked by hand","Sweep 0.05–0.20 on the eval"],
+ ["Groq gpt-oss-120b for intent","21/22; Claude not compared","Run intent eval on Claude Haiku 5.5"],
+ ["One chunk per scheme","Works at 5k schemes; never tested split chunks","Test section-level chunks"],
+ ["Exact vector search, no index","Fine at 5,264 rows","Add HNSW only if data grows 10×"],
+ ["Scheme data snapshot","Scraped Dec 2026, no refresh job","Weekly re-scrape + content-hash diff"]];
+document.getElementById('dec').innerHTML=dec.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+}</script>
+</body></html>
