@@ -1,0 +1,143 @@
+{
+  "_source": "Assembled only from the example values in the official myScheme Schemes API v6 spec (https://cdn.myscheme.in/documents/schemes/schemes-6.0.0.yaml). Not fetched from the live API. Fields the spec gives no example for are left out.",
+  "scheme": {
+    "schemeId": "628620db006d968be8d60866",
+    "slug": "py-jbocwwb",
+    "en": {
+      "basicDetails": {
+        "schemeOpenDate": "2014-07-18",
+        "schemeCloseDate": "2025-07-18",
+        "state": {
+          "value": 20,
+          "label": "Jharkhand"
+        },
+        "nodalMinistryName": {
+          "value": 712,
+          "label": "Ministry Of Social Justice and Empowerment"
+        },
+        "nodalDepartmentName": {
+          "value": 2000012,
+          "label": "Labour, Employment, Training and Skill Department"
+        },
+        "targetBeneficiaries": [
+          {
+            "value": "individual",
+            "label": "Individual"
+          }
+        ],
+        "schemeSubCategory": [
+          {
+            "value": "Pension",
+            "label": "Pension"
+          }
+        ],
+        "dbtScheme": false,
+        "implementingAgency": "Jharkhand Building And Other Construction Worker Welfare Board (JBOCWW Board)",
+        "tags": [
+          "Pension",
+          "Construction Worker",
+          "Financial Assistance"
+        ],
+        "schemeName": "Pension Yojana (JBOCWWB)",
+        "schemeShortTitle": "PY-JBOCWWB",
+        "level": {
+          "value": "state",
+          "label": "State"
+        },
+        "schemeCategory": [
+          {
+            "value": "628ce7f6d6d1a3bde46852d0",
+            "label": "Banking,Financial Services and Insurance"
+          }
+        ]
+      },
+      "schemeContent": {
+        "references": [
+          {
+            "title": "Guidelines",
+            "url": "https://shramadhan.jharkhand.gov.in/schemmeDetailsShow.action"
+          },
+          {
+            "title": "Application Process",
+            "url": "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/BOC_SCHEME_BENEFIT_APPLICANT_SIDE.pdf"
+          },
+          {
+            "title": "District-Wise Contact Details Of Labour Offices",
+            "url": "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/labourcontactdetails.pdf"
+          }
+        ],
+        "schemeImageUrl": "",
+        "briefDescription": "\"Pension Yojana (JBOCWWB)\" is a scheme by the Department of Labour, Employment, Training & Skill Development Govt of Jharkhand. The scheme provides pension of ₹ 1,000/- per month to those who have contributed to the JBOCWWB for at least 30 years.",
+        "benefitTypes": {
+          "id": 1,
+          "value": "cash",
+          "label": "Cash"
+        },
+        "eligibilityCriteria": {
+          "eligibilityDescription_md": "1. The applicant should be a domicile in the state of Jharkhand.\n\n2. The applicant should have been a Worker registered with the Jharkhand Building and Other Construction Worker Welfare Board (JBOCWW Board).\n\n3. The applicant should be between 18-60 years of age.\n\n4. The applicant should be at least 60 years of age in order to receive the pension.\n\n5. The applicant should have engaged in construction work such as masons, carpenters, electricians, porters, painters, etc.\n\n6. The registered worker should have made continuous contributions for 30 years.\n"
+        }
+      }
+    }
+  },
+  "documents": {
+    "en": {
+      "documents_required": [
+        {
+          "type": "ol_list",
+          "children": [
+            {
+              "type": "list_item",
+              "children": [
+                {
+                  "text": "Proof of Identity (Aadhaar card)"
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "children": [
+                {
+                  "text": "Proof of Address (e.g., utility bill, passport)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "faqs": {
+    "en": {
+      "faqs": [
+        {
+          "_id": "6475681141366114a87265a7",
+          "question": "What is the domicile requirement for the scheme?",
+          "answer": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The applicant should be a domicile of the state of Jharkhand. "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_id": "6475682141366114a87265ad",
+          "question": "What is the age limit for this scheme?",
+          "answer": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The applicant should be between 18-60 years of age."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

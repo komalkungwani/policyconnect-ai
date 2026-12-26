@@ -1,0 +1,3978 @@
+{
+ "summary": {
+  "ndcg10": 0.738,
+  "r10": 0.692,
+  "r20": 0.829,
+  "wrong10": 0,
+  "hidden10": 2,
+  "no_match_ok": 6,
+  "n": 6
+ },
+ "questions": [
+  {
+   "id": "c01",
+   "ndcg10": 0.8865028630206928,
+   "r10": 0.75,
+   "r20": 0.875,
+   "r_best": 0.875,
+   "wrong10": [],
+   "hidden10": [],
+   "no_match_ok": true,
+   "n_best": 34,
+   "n_extra": 16,
+   "ms": 9741,
+   "missed_good": [],
+   "top10": [
+    "us",
+    "issscste",
+    "ssws",
+    "cbssc-msy",
+    "kssk",
+    "ads",
+    "dlbe",
+    "cbssc-tl",
+    "cegssc",
+    "ssmm"
+   ],
+   "shown": [
+    {
+     "slug": "us",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.876,
+     "label": "3"
+    },
+    {
+     "slug": "issscste",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.85,
+     "label": "3"
+    },
+    {
+     "slug": "ssws",
+     "pos": 3,
+     "tier": "best",
+     "score": 0.777,
+     "label": "3"
+    },
+    {
+     "slug": "cbssc-msy",
+     "pos": 4,
+     "tier": "best",
+     "score": 0.749,
+     "label": "2"
+    },
+    {
+     "slug": "kssk",
+     "pos": 5,
+     "tier": "best",
+     "score": 0.71,
+     "label": "1"
+    },
+    {
+     "slug": "ads",
+     "pos": 6,
+     "tier": "best",
+     "score": 0.699,
+     "label": "none"
+    },
+    {
+     "slug": "dlbe",
+     "pos": 7,
+     "tier": "best",
+     "score": 0.667,
+     "label": "3"
+    },
+    {
+     "slug": "cbssc-tl",
+     "pos": 8,
+     "tier": "best",
+     "score": 0.583,
+     "label": "none"
+    },
+    {
+     "slug": "cegssc",
+     "pos": 9,
+     "tier": "best",
+     "score": 0.552,
+     "label": "2"
+    },
+    {
+     "slug": "ssmm",
+     "pos": 10,
+     "tier": "best",
+     "score": 0.503,
+     "label": "1"
+    },
+    {
+     "slug": "iftsm",
+     "pos": 11,
+     "tier": "best",
+     "score": 0.466,
+     "label": "none"
+    },
+    {
+     "slug": "dlsk",
+     "pos": 12,
+     "tier": "best",
+     "score": 0.462,
+     "label": "1"
+    },
+    {
+     "slug": "mas",
+     "pos": 13,
+     "tier": "best",
+     "score": 0.44,
+     "label": "1"
+    },
+    {
+     "slug": "ifticmc",
+     "pos": 14,
+     "tier": "best",
+     "score": 0.401,
+     "label": "none"
+    },
+    {
+     "slug": "vcf-sc",
+     "pos": 15,
+     "tier": "best",
+     "score": 0.384,
+     "label": "2"
+    },
+    {
+     "slug": "ssshgm",
+     "pos": 16,
+     "tier": "best",
+     "score": 0.347,
+     "label": "none"
+    },
+    {
+     "slug": "iscwr",
+     "pos": 17,
+     "tier": "best",
+     "score": 0.298,
+     "label": "none"
+    },
+    {
+     "slug": "pdos",
+     "pos": 18,
+     "tier": "best",
+     "score": 0.245,
+     "label": "none"
+    },
+    {
+     "slug": "nssw",
+     "pos": 19,
+     "tier": "best",
+     "score": 0.222,
+     "label": "none"
+    },
+    {
+     "slug": "slg",
+     "pos": 20,
+     "tier": "best",
+     "score": 0.211,
+     "label": "none"
+    },
+    {
+     "slug": "iss",
+     "pos": 21,
+     "tier": "best",
+     "score": 0.203,
+     "label": "none"
+    },
+    {
+     "slug": "cs",
+     "pos": 22,
+     "tier": "best",
+     "score": 0.193,
+     "label": "1"
+    },
+    {
+     "slug": "ses",
+     "pos": 23,
+     "tier": "best",
+     "score": 0.181,
+     "label": "1"
+    },
+    {
+     "slug": "gls",
+     "pos": 24,
+     "tier": "best",
+     "score": 0.163,
+     "label": "none"
+    },
+    {
+     "slug": "idcm",
+     "pos": 25,
+     "tier": "best",
+     "score": 0.159,
+     "label": "none"
+    },
+    {
+     "slug": "iicmscc",
+     "pos": 26,
+     "tier": "best",
+     "score": 0.148,
+     "label": "none"
+    },
+    {
+     "slug": "fcssos",
+     "pos": 27,
+     "tier": "best",
+     "score": 0.144,
+     "label": "none"
+    },
+    {
+     "slug": "ss-k",
+     "pos": 28,
+     "tier": "best",
+     "score": 0.137,
+     "label": "none"
+    },
+    {
+     "slug": "asiim",
+     "pos": 29,
+     "tier": "best",
+     "score": 0.131,
+     "label": "none"
+    },
+    {
+     "slug": "vpls",
+     "pos": 30,
+     "tier": "best",
+     "score": 0.125,
+     "label": "none"
+    },
+    {
+     "slug": "cbts",
+     "pos": 31,
+     "tier": "best",
+     "score": 0.117,
+     "label": "none"
+    },
+    {
+     "slug": "ncscscst",
+     "pos": 32,
+     "tier": "best",
+     "score": 0.113,
+     "label": "none"
+    },
+    {
+     "slug": "sss",
+     "pos": 33,
+     "tier": "best",
+     "score": 0.113,
+     "label": "1"
+    },
+    {
+     "slug": "sclcss",
+     "pos": 34,
+     "tier": "best",
+     "score": 0.112,
+     "label": "none"
+    },
+    {
+     "slug": "isfsr",
+     "pos": 35,
+     "tier": "extra",
+     "score": 0.086,
+     "label": "none"
+    },
+    {
+     "slug": "mcfnsfdc",
+     "pos": 36,
+     "tier": "extra",
+     "score": 0.051,
+     "label": "2"
+    },
+    {
+     "slug": "bys",
+     "pos": 37,
+     "tier": "extra",
+     "score": 0.042,
+     "label": "none"
+    },
+    {
+     "slug": "nsy",
+     "pos": 38,
+     "tier": "extra",
+     "score": 0.026,
+     "label": "none"
+    },
+    {
+     "slug": "nassvsim",
+     "pos": 39,
+     "tier": "extra",
+     "score": 0.018,
+     "label": "none"
+    },
+    {
+     "slug": "supk",
+     "pos": 40,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "sdtk",
+     "pos": 41,
+     "tier": "extra",
+     "score": 0.014,
+     "label": "none"
+    },
+    {
+     "slug": "nsa",
+     "pos": 42,
+     "tier": "extra",
+     "score": 0.01,
+     "label": "none"
+    },
+    {
+     "slug": "nta",
+     "pos": 43,
+     "tier": "extra",
+     "score": 0.007,
+     "label": "none"
+    },
+    {
+     "slug": "srtccst",
+     "pos": 44,
+     "tier": "extra",
+     "score": 0.004,
+     "label": "none"
+    },
+    {
+     "slug": "biocare",
+     "pos": 45,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "spocs123",
+     "pos": 46,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "widushi",
+     "pos": 47,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "spcsdigitalplanetarium",
+     "pos": 48,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "none"
+    },
+    {
+     "slug": "mgsch",
+     "pos": 49,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "nattfeivtaed",
+     "pos": 50,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "us",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "issscste",
+     "grade": 3,
+     "pos": 2,
+     "reason": null
+    },
+    {
+     "slug": "ssws",
+     "grade": 3,
+     "pos": 3,
+     "reason": null
+    },
+    {
+     "slug": "dlbe",
+     "grade": 3,
+     "pos": 7,
+     "reason": null
+    },
+    {
+     "slug": "cbssc-msy",
+     "grade": 2,
+     "pos": 4,
+     "reason": null
+    },
+    {
+     "slug": "cegssc",
+     "grade": 2,
+     "pos": 9,
+     "reason": null
+    },
+    {
+     "slug": "vcf-sc",
+     "grade": 2,
+     "pos": 15,
+     "reason": "Shown, but at #15: reranker scored it 0.38 and 14 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "mcfnsfdc",
+     "grade": 2,
+     "pos": 36,
+     "reason": "Reached the reranker (search #48) but it scored 0.05, below 0.1, so it went to 'Also worth a look' at #36. Fix: reranker or the scheme's text."
+    },
+    {
+     "slug": "kssk",
+     "grade": 1,
+     "pos": 5,
+     "reason": null
+    },
+    {
+     "slug": "ssmm",
+     "grade": 1,
+     "pos": 10,
+     "reason": null
+    },
+    {
+     "slug": "dlsk",
+     "grade": 1,
+     "pos": 12,
+     "reason": "Shown, but at #12: reranker scored it 0.46 and 11 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "mas",
+     "grade": 1,
+     "pos": 13,
+     "reason": "Shown, but at #13: reranker scored it 0.44 and 12 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "cs",
+     "grade": 1,
+     "pos": 22,
+     "reason": "Shown, but at #22: reranker scored it 0.19 and 21 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "ses",
+     "grade": 1,
+     "pos": 23,
+     "reason": "Shown, but at #23: reranker scored it 0.18 and 22 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "sss",
+     "grade": 1,
+     "pos": 33,
+     "reason": "Shown, but at #33: reranker scored it 0.11 and 31 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "pksk",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: it wasn't among the 50 closest by meaning or the 50 best keyword matches that search takes (the ranks below come from a deeper search; equal keyword scores are cut in no fixed order), and only the top 50 go on. Meaning similarity 0.5874 vs best 0.76; keyword rank #53 (keywords used: busi | categori | karnataka | sc | start | woman). Fix: search (query wording, keywords, more candidates)."
+    }
+   ],
+   "query": "mai ek bussiness karna chahti hu, karnataka mai rhti hu mere lye koi scheme hai mai SC category ki bh hu",
+   "person": {
+    "state": "Karnataka",
+    "gender": "Female",
+    "caste": "Scheduled Caste (SC)",
+    "student": false
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [],
+   "ideal_scheme": "A scheme for SC women entrepreneurs that provides a capital subsidy of up to 50% of the project cost, low‑interest loans up to ₹10 lakh, and skill‑development training to start a small business.",
+   "found": 15
+  },
+  {
+   "id": "c02",
+   "ndcg10": 0.836954343509729,
+   "r10": 1.0,
+   "r20": 1.0,
+   "r_best": 1.0,
+   "wrong10": [],
+   "hidden10": [],
+   "no_match_ok": true,
+   "n_best": 29,
+   "n_extra": 21,
+   "ms": 8811,
+   "missed_good": [],
+   "top10": [
+    "mmncygen",
+    "sfsa",
+    "stsess",
+    "cmacs",
+    "rpkpcy",
+    "mmsayfews",
+    "ismsebcgc",
+    "kgsfdrs",
+    "mmsuscy",
+    "sdsmgebc"
+   ],
+   "shown": [
+    {
+     "slug": "mmncygen",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.954,
+     "label": "3"
+    },
+    {
+     "slug": "sfsa",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.914,
+     "label": "none"
+    },
+    {
+     "slug": "stsess",
+     "pos": 3,
+     "tier": "best",
+     "score": 0.87,
+     "label": "1"
+    },
+    {
+     "slug": "cmacs",
+     "pos": 4,
+     "tier": "best",
+     "score": 0.849,
+     "label": "3"
+    },
+    {
+     "slug": "rpkpcy",
+     "pos": 5,
+     "tier": "best",
+     "score": 0.78,
+     "label": "1"
+    },
+    {
+     "slug": "mmsayfews",
+     "pos": 6,
+     "tier": "best",
+     "score": 0.767,
+     "label": "none"
+    },
+    {
+     "slug": "ismsebcgc",
+     "pos": 7,
+     "tier": "best",
+     "score": 0.72,
+     "label": "1"
+    },
+    {
+     "slug": "kgsfdrs",
+     "pos": 8,
+     "tier": "best",
+     "score": 0.704,
+     "label": "none"
+    },
+    {
+     "slug": "mmsuscy",
+     "pos": 9,
+     "tier": "best",
+     "score": 0.605,
+     "label": "none"
+    },
+    {
+     "slug": "sdsmgebc",
+     "pos": 10,
+     "tier": "best",
+     "score": 0.586,
+     "label": "none"
+    },
+    {
+     "slug": "spefusa",
+     "pos": 11,
+     "tier": "best",
+     "score": 0.571,
+     "label": "none"
+    },
+    {
+     "slug": "rflvy",
+     "pos": 12,
+     "tier": "best",
+     "score": 0.554,
+     "label": "1"
+    },
+    {
+     "slug": "ipy",
+     "pos": 13,
+     "tier": "best",
+     "score": 0.496,
+     "label": "none"
+    },
+    {
+     "slug": "nsskvy",
+     "pos": 14,
+     "tier": "best",
+     "score": 0.379,
+     "label": "none"
+    },
+    {
+     "slug": "mmhby",
+     "pos": 15,
+     "tier": "best",
+     "score": 0.351,
+     "label": "none"
+    },
+    {
+     "slug": "kbbbbmcsytp",
+     "pos": 16,
+     "tier": "best",
+     "score": 0.346,
+     "label": "none"
+    },
+    {
+     "slug": "fpdmsogs",
+     "pos": 17,
+     "tier": "best",
+     "score": 0.318,
+     "label": "none"
+    },
+    {
+     "slug": "kbbmcss",
+     "pos": 18,
+     "tier": "best",
+     "score": 0.311,
+     "label": "none"
+    },
+    {
+     "slug": "desfg",
+     "pos": 19,
+     "tier": "best",
+     "score": 0.31,
+     "label": "none"
+    },
+    {
+     "slug": "cmhess",
+     "pos": 20,
+     "tier": "best",
+     "score": 0.303,
+     "label": "none"
+    },
+    {
+     "slug": "mpmsot",
+     "pos": 21,
+     "tier": "best",
+     "score": 0.283,
+     "label": "none"
+    },
+    {
+     "slug": "ismsebc",
+     "pos": 22,
+     "tier": "best",
+     "score": 0.265,
+     "label": "none"
+    },
+    {
+     "slug": "aby",
+     "pos": 23,
+     "tier": "best",
+     "score": 0.219,
+     "label": "none"
+    },
+    {
+     "slug": "famstsfdbu",
+     "pos": 24,
+     "tier": "best",
+     "score": 0.197,
+     "label": "none"
+    },
+    {
+     "slug": "nssekvy",
+     "pos": 25,
+     "tier": "best",
+     "score": 0.169,
+     "label": "none"
+    },
+    {
+     "slug": "pmscpgeuh",
+     "pos": 26,
+     "tier": "best",
+     "score": 0.165,
+     "label": "none"
+    },
+    {
+     "slug": "rgdy",
+     "pos": 27,
+     "tier": "best",
+     "score": 0.141,
+     "label": "none"
+    },
+    {
+     "slug": "ehstshecl",
+     "pos": 28,
+     "tier": "best",
+     "score": 0.138,
+     "label": "none"
+    },
+    {
+     "slug": "gpy",
+     "pos": 29,
+     "tier": "best",
+     "score": 0.116,
+     "label": "none"
+    },
+    {
+     "slug": "ssfsap",
+     "pos": 30,
+     "tier": "extra",
+     "score": 0.099,
+     "label": "none"
+    },
+    {
+     "slug": "sseces",
+     "pos": 31,
+     "tier": "extra",
+     "score": 0.069,
+     "label": "none"
+    },
+    {
+     "slug": "sfestd",
+     "pos": 32,
+     "tier": "extra",
+     "score": 0.067,
+     "label": "1"
+    },
+    {
+     "slug": "fcfswd",
+     "pos": 33,
+     "tier": "extra",
+     "score": 0.067,
+     "label": "none"
+    },
+    {
+     "slug": "itg",
+     "pos": 34,
+     "tier": "extra",
+     "score": 0.058,
+     "label": "none"
+    },
+    {
+     "slug": "nmmss",
+     "pos": 35,
+     "tier": "extra",
+     "score": 0.05,
+     "label": "none"
+    },
+    {
+     "slug": "dsdais",
+     "pos": 36,
+     "tier": "extra",
+     "score": 0.043,
+     "label": "none"
+    },
+    {
+     "slug": "nspimpip",
+     "pos": 37,
+     "tier": "extra",
+     "score": 0.037,
+     "label": "none"
+    },
+    {
+     "slug": "wmsr",
+     "pos": 38,
+     "tier": "extra",
+     "score": 0.037,
+     "label": "none"
+    },
+    {
+     "slug": "akvkckcvy",
+     "pos": 39,
+     "tier": "extra",
+     "score": 0.036,
+     "label": "none"
+    },
+    {
+     "slug": "hscc",
+     "pos": 40,
+     "tier": "extra",
+     "score": 0.033,
+     "label": "none"
+    },
+    {
+     "slug": "bpyftc",
+     "pos": 41,
+     "tier": "extra",
+     "score": 0.032,
+     "label": "none"
+    },
+    {
+     "slug": "pscbsbc",
+     "pos": 42,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "hidden"
+    },
+    {
+     "slug": "pm-yasasvitcceobcebcdnts",
+     "pos": 43,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "dacsspostmsebcs",
+     "pos": 44,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "msssgc",
+     "pos": 45,
+     "tier": "extra",
+     "score": 0.013,
+     "label": "none"
+    },
+    {
+     "slug": "pgssgategpatqsaicte",
+     "pos": 46,
+     "tier": "extra",
+     "score": 0.011,
+     "label": "none"
+    },
+    {
+     "slug": "nmsr",
+     "pos": 47,
+     "tier": "extra",
+     "score": 0.009,
+     "label": "none"
+    },
+    {
+     "slug": "wbedrj",
+     "pos": 48,
+     "tier": "extra",
+     "score": 0.007,
+     "label": "none"
+    },
+    {
+     "slug": "ai-tgses",
+     "pos": 49,
+     "tier": "extra",
+     "score": 0.005,
+     "label": "none"
+    },
+    {
+     "slug": "pmscpechho",
+     "pos": 50,
+     "tier": "extra",
+     "score": 0.004,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "mmncygen",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "cmacs",
+     "grade": 3,
+     "pos": 4,
+     "reason": null
+    },
+    {
+     "slug": "stsess",
+     "grade": 1,
+     "pos": 3,
+     "reason": null
+    },
+    {
+     "slug": "rpkpcy",
+     "grade": 1,
+     "pos": 5,
+     "reason": null
+    },
+    {
+     "slug": "ismsebcgc",
+     "grade": 1,
+     "pos": 7,
+     "reason": null
+    },
+    {
+     "slug": "rflvy",
+     "grade": 1,
+     "pos": 12,
+     "reason": "Shown, but at #12: reranker scored it 0.55 and 11 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "sfestd",
+     "grade": 1,
+     "pos": 32,
+     "reason": "Reached the reranker (search #12) but it scored 0.07, below 0.1, so it went to 'Also worth a look' at #32. Fix: reranker or the scheme's text."
+    }
+   ],
+   "query": "mai ek student hu mjhe help chye padne mai abhi 10th class complete hone wali hai gov school se padi hu lekin aage coaching krni h IIT jee ki koi scheme hai mere lye",
+   "person": {
+    "state": "Rajasthan",
+    "gender": "Female",
+    "caste": "General",
+    "student": true
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [],
+   "ideal_scheme": "A scheme for students who have completed class 10 and wish to prepare for the IIT JEE, offering tuition fee subsidies and free coaching material. Eligible candidates receive a cash grant of up to INR 50,000 per year to cover coaching costs.",
+   "found": 7
+  },
+  {
+   "id": "c03",
+   "ndcg10": 0.6414407875005602,
+   "r10": 0.4,
+   "r20": 0.6,
+   "r_best": 0.9,
+   "wrong10": [],
+   "hidden10": [],
+   "no_match_ok": true,
+   "n_best": 29,
+   "n_extra": 21,
+   "ms": 9882,
+   "missed_good": [
+    "pkvy"
+   ],
+   "top10": [
+    "bvby",
+    "ihdpsscf",
+    "nai",
+    "pmfby",
+    "dfshsfdc",
+    "pfshsfdc",
+    "pfs-hsfdc",
+    "ae",
+    "ispimsfsc",
+    "soipfsci"
+   ],
+   "shown": [
+    {
+     "slug": "bvby",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.935,
+     "label": "3"
+    },
+    {
+     "slug": "ihdpsscf",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.867,
+     "label": "3"
+    },
+    {
+     "slug": "nai",
+     "pos": 3,
+     "tier": "best",
+     "score": 0.77,
+     "label": "1"
+    },
+    {
+     "slug": "pmfby",
+     "pos": 4,
+     "tier": "best",
+     "score": 0.647,
+     "label": "2"
+    },
+    {
+     "slug": "dfshsfdc",
+     "pos": 5,
+     "tier": "best",
+     "score": 0.622,
+     "label": "none"
+    },
+    {
+     "slug": "pfshsfdc",
+     "pos": 6,
+     "tier": "best",
+     "score": 0.615,
+     "label": "none"
+    },
+    {
+     "slug": "pfs-hsfdc",
+     "pos": 7,
+     "tier": "best",
+     "score": 0.446,
+     "label": "none"
+    },
+    {
+     "slug": "ae",
+     "pos": 8,
+     "tier": "best",
+     "score": 0.439,
+     "label": "none"
+    },
+    {
+     "slug": "ispimsfsc",
+     "pos": 9,
+     "tier": "best",
+     "score": 0.399,
+     "label": "3"
+    },
+    {
+     "slug": "soipfsci",
+     "pos": 10,
+     "tier": "best",
+     "score": 0.395,
+     "label": "none"
+    },
+    {
+     "slug": "aapd",
+     "pos": 11,
+     "tier": "best",
+     "score": 0.394,
+     "label": "1"
+    },
+    {
+     "slug": "nfsmcss",
+     "pos": 12,
+     "tier": "best",
+     "score": 0.305,
+     "label": "none"
+    },
+    {
+     "slug": "kcc",
+     "pos": 13,
+     "tier": "best",
+     "score": 0.299,
+     "label": "2"
+    },
+    {
+     "slug": "hgsspa",
+     "pos": 14,
+     "tier": "best",
+     "score": 0.294,
+     "label": "none"
+    },
+    {
+     "slug": "pdduspby",
+     "pos": 15,
+     "tier": "best",
+     "score": 0.227,
+     "label": "none"
+    },
+    {
+     "slug": "speoselummapuy",
+     "pos": 16,
+     "tier": "best",
+     "score": 0.221,
+     "label": "none"
+    },
+    {
+     "slug": "speoepsgug",
+     "pos": 17,
+     "tier": "best",
+     "score": 0.215,
+     "label": "none"
+    },
+    {
+     "slug": "pm-kisan",
+     "pos": 18,
+     "tier": "best",
+     "score": 0.191,
+     "label": "2"
+    },
+    {
+     "slug": "slisc",
+     "pos": 19,
+     "tier": "best",
+     "score": 0.175,
+     "label": "none"
+    },
+    {
+     "slug": "sehtmdu",
+     "pos": 20,
+     "tier": "best",
+     "score": 0.168,
+     "label": "none"
+    },
+    {
+     "slug": "pmksypdmc",
+     "pos": 21,
+     "tier": "best",
+     "score": 0.162,
+     "label": "2"
+    },
+    {
+     "slug": "sswps",
+     "pos": 22,
+     "tier": "best",
+     "score": 0.156,
+     "label": "3"
+    },
+    {
+     "slug": "so1ylm",
+     "pos": 23,
+     "tier": "best",
+     "score": 0.137,
+     "label": "none"
+    },
+    {
+     "slug": "seh-tmdummapuy",
+     "pos": 24,
+     "tier": "best",
+     "score": 0.136,
+     "label": "none"
+    },
+    {
+     "slug": "mfs-cl2mc",
+     "pos": 25,
+     "tier": "best",
+     "score": 0.132,
+     "label": "1"
+    },
+    {
+     "slug": "mfs-cl1mc",
+     "pos": 26,
+     "tier": "best",
+     "score": 0.126,
+     "label": "1"
+    },
+    {
+     "slug": "smam",
+     "pos": 27,
+     "tier": "best",
+     "score": 0.12,
+     "label": "2"
+    },
+    {
+     "slug": "gbshr",
+     "pos": 28,
+     "tier": "best",
+     "score": 0.115,
+     "label": "none"
+    },
+    {
+     "slug": "ami",
+     "pos": 29,
+     "tier": "best",
+     "score": 0.113,
+     "label": "none"
+    },
+    {
+     "slug": "nmnf",
+     "pos": 30,
+     "tier": "extra",
+     "score": 0.078,
+     "label": "none"
+    },
+    {
+     "slug": "tls-cl1mc",
+     "pos": 31,
+     "tier": "extra",
+     "score": 0.071,
+     "label": "none"
+    },
+    {
+     "slug": "tes",
+     "pos": 32,
+     "tier": "extra",
+     "score": 0.071,
+     "label": "none"
+    },
+    {
+     "slug": "tlscl2mc",
+     "pos": 33,
+     "tier": "extra",
+     "score": 0.069,
+     "label": "none"
+    },
+    {
+     "slug": "socfwv",
+     "pos": 34,
+     "tier": "extra",
+     "score": 0.06,
+     "label": "none"
+    },
+    {
+     "slug": "abhb",
+     "pos": 35,
+     "tier": "extra",
+     "score": 0.058,
+     "label": "none"
+    },
+    {
+     "slug": "hmcms",
+     "pos": 36,
+     "tier": "extra",
+     "score": 0.056,
+     "label": "none"
+    },
+    {
+     "slug": "siupd",
+     "pos": 37,
+     "tier": "extra",
+     "score": 0.054,
+     "label": "none"
+    },
+    {
+     "slug": "ssfschr",
+     "pos": 38,
+     "tier": "extra",
+     "score": 0.043,
+     "label": "none"
+    },
+    {
+     "slug": "pmfmpe",
+     "pos": 39,
+     "tier": "extra",
+     "score": 0.037,
+     "label": "none"
+    },
+    {
+     "slug": "mffmpc2td",
+     "pos": 40,
+     "tier": "extra",
+     "score": 0.035,
+     "label": "none"
+    },
+    {
+     "slug": "pmkmdy",
+     "pos": 41,
+     "tier": "extra",
+     "score": 0.033,
+     "label": "none"
+    },
+    {
+     "slug": "itsys",
+     "pos": 42,
+     "tier": "extra",
+     "score": 0.029,
+     "label": "none"
+    },
+    {
+     "slug": "sms-mj",
+     "pos": 43,
+     "tier": "extra",
+     "score": 0.028,
+     "label": "none"
+    },
+    {
+     "slug": "sdyp",
+     "pos": 44,
+     "tier": "extra",
+     "score": 0.022,
+     "label": "none"
+    },
+    {
+     "slug": "big",
+     "pos": 45,
+     "tier": "extra",
+     "score": 0.017,
+     "label": "none"
+    },
+    {
+     "slug": "daors-hlwb",
+     "pos": 46,
+     "tier": "extra",
+     "score": 0.01,
+     "label": "none"
+    },
+    {
+     "slug": "dsctassgcsccm",
+     "pos": 47,
+     "tier": "extra",
+     "score": 0.009,
+     "label": "none"
+    },
+    {
+     "slug": "nssp",
+     "pos": 48,
+     "tier": "extra",
+     "score": 0.004,
+     "label": "none"
+    },
+    {
+     "slug": "vphdseitftphdc",
+     "pos": 49,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "kiskicsa",
+     "pos": 50,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "bvby",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "ihdpsscf",
+     "grade": 3,
+     "pos": 2,
+     "reason": null
+    },
+    {
+     "slug": "ispimsfsc",
+     "grade": 3,
+     "pos": 9,
+     "reason": null
+    },
+    {
+     "slug": "sswps",
+     "grade": 3,
+     "pos": 22,
+     "reason": "Shown, but at #22: reranker scored it 0.16 and 21 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "pmfby",
+     "grade": 2,
+     "pos": 4,
+     "reason": null
+    },
+    {
+     "slug": "kcc",
+     "grade": 2,
+     "pos": 13,
+     "reason": "Shown, but at #13: reranker scored it 0.30 and 12 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "pm-kisan",
+     "grade": 2,
+     "pos": 18,
+     "reason": "Shown, but at #18: reranker scored it 0.19 and 17 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "pmksypdmc",
+     "grade": 2,
+     "pos": 21,
+     "reason": "Shown, but at #21: reranker scored it 0.16 and 20 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "smam",
+     "grade": 2,
+     "pos": 27,
+     "reason": "Shown, but at #27: reranker scored it 0.12 and 26 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "pkvy",
+     "grade": 2,
+     "pos": null,
+     "reason": "Never reached the reranker: it wasn't among the 50 closest by meaning or the 50 best keyword matches that search takes (the ranks below come from a deeper search; equal keyword scores are cut in no fixed order), and only the top 50 go on. Meaning similarity 0.5877 vs best 0.70; keyword rank #47 (keywords used: crop | farmer | haryana | small | support). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "nai",
+     "grade": 1,
+     "pos": 3,
+     "reason": null
+    },
+    {
+     "slug": "aapd",
+     "grade": 1,
+     "pos": 11,
+     "reason": "Shown, but at #11: reranker scored it 0.39 and 10 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "mfs-cl2mc",
+     "grade": 1,
+     "pos": 25,
+     "reason": "Shown, but at #25: reranker scored it 0.13 and 24 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "mfs-cl1mc",
+     "grade": 1,
+     "pos": 26,
+     "reason": "Shown, but at #26: reranker scored it 0.13 and 25 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "rkvyshfshc",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: it wasn't among the 50 closest by meaning or the 50 best keyword matches that search takes (the ranks below come from a deeper search; equal keyword scores are cut in no fixed order), and only the top 50 go on. Meaning similarity 0.5416 vs best 0.70; keyword rank #212 (keywords used: crop | farmer | haryana | small | support). Fix: search (query wording, keywords, more candidates)."
+    }
+   ],
+   "query": "bhai mai haryana ka ek chota farmer h, crops ke liye support chahiye",
+   "person": {
+    "state": "Haryana",
+    "gender": "Male",
+    "caste": "Scheduled Caste (SC)",
+    "student": false,
+    "occupation": "Farmer"
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [],
+   "ideal_scheme": "A scheme for small farmers that provides financial assistance for crop production, including direct subsidies on inputs, low‑interest loans for seeds and equipment, and crop‑insurance coverage against loss due to weather or pests.",
+   "found": 13
+  },
+  {
+   "id": "c04",
+   "ndcg10": 0.45873023156299075,
+   "r10": 0.5,
+   "r20": 1.0,
+   "r_best": 1.0,
+   "wrong10": [],
+   "hidden10": [],
+   "no_match_ok": true,
+   "n_best": 28,
+   "n_extra": 22,
+   "ms": 9070,
+   "missed_good": [],
+   "top10": [
+    "bsccs",
+    "sjy",
+    "igndpsb",
+    "nfbsb",
+    "mmssy",
+    "lsba",
+    "bdps",
+    "mnssby",
+    "ignoapsb",
+    "baipp"
+   ],
+   "shown": [
+    {
+     "slug": "bsccs",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.66,
+     "label": "none"
+    },
+    {
+     "slug": "sjy",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.612,
+     "label": "3"
+    },
+    {
+     "slug": "igndpsb",
+     "pos": 3,
+     "tier": "best",
+     "score": 0.601,
+     "label": "none"
+    },
+    {
+     "slug": "nfbsb",
+     "pos": 4,
+     "tier": "best",
+     "score": 0.597,
+     "label": "1"
+    },
+    {
+     "slug": "mmssy",
+     "pos": 5,
+     "tier": "best",
+     "score": 0.565,
+     "label": "none"
+    },
+    {
+     "slug": "lsba",
+     "pos": 6,
+     "tier": "best",
+     "score": 0.536,
+     "label": "none"
+    },
+    {
+     "slug": "bdps",
+     "pos": 7,
+     "tier": "best",
+     "score": 0.517,
+     "label": "none"
+    },
+    {
+     "slug": "mnssby",
+     "pos": 8,
+     "tier": "best",
+     "score": 0.498,
+     "label": "none"
+    },
+    {
+     "slug": "ignoapsb",
+     "pos": 9,
+     "tier": "best",
+     "score": 0.424,
+     "label": "none"
+    },
+    {
+     "slug": "baipp",
+     "pos": 10,
+     "tier": "best",
+     "score": 0.418,
+     "label": "none"
+    },
+    {
+     "slug": "cmfbs",
+     "pos": 11,
+     "tier": "best",
+     "score": 0.367,
+     "label": "1"
+    },
+    {
+     "slug": "pybihar",
+     "pos": 12,
+     "tier": "best",
+     "score": 0.366,
+     "label": "none"
+    },
+    {
+     "slug": "mmvsksy",
+     "pos": 13,
+     "tier": "best",
+     "score": 0.332,
+     "label": "none"
+    },
+    {
+     "slug": "snpb",
+     "pos": 14,
+     "tier": "best",
+     "score": 0.328,
+     "label": "hidden"
+    },
+    {
+     "slug": "bsybh",
+     "pos": 15,
+     "tier": "best",
+     "score": 0.303,
+     "label": "none"
+    },
+    {
+     "slug": "mmyscst",
+     "pos": 16,
+     "tier": "best",
+     "score": 0.295,
+     "label": "none"
+    },
+    {
+     "slug": "pm-gkay",
+     "pos": 17,
+     "tier": "best",
+     "score": 0.289,
+     "label": "2"
+    },
+    {
+     "slug": "oah",
+     "pos": 18,
+     "tier": "best",
+     "score": 0.274,
+     "label": "none"
+    },
+    {
+     "slug": "kypbh",
+     "pos": 19,
+     "tier": "best",
+     "score": 0.274,
+     "label": "none"
+    },
+    {
+     "slug": "ibgy",
+     "pos": 20,
+     "tier": "best",
+     "score": 0.24,
+     "label": "none"
+    },
+    {
+     "slug": "brfsy",
+     "pos": 21,
+     "tier": "best",
+     "score": 0.19,
+     "label": "none"
+    },
+    {
+     "slug": "mgawb",
+     "pos": 22,
+     "tier": "best",
+     "score": 0.188,
+     "label": "none"
+    },
+    {
+     "slug": "mdscy",
+     "pos": 23,
+     "tier": "best",
+     "score": 0.186,
+     "label": "none"
+    },
+    {
+     "slug": "bslws",
+     "pos": 24,
+     "tier": "best",
+     "score": 0.163,
+     "label": "none"
+    },
+    {
+     "slug": "bsaidspky",
+     "pos": 25,
+     "tier": "best",
+     "score": 0.143,
+     "label": "none"
+    },
+    {
+     "slug": "mmajeajcspy",
+     "pos": 26,
+     "tier": "best",
+     "score": 0.139,
+     "label": "none"
+    },
+    {
+     "slug": "day-nrlm",
+     "pos": 27,
+     "tier": "best",
+     "score": 0.131,
+     "label": "none"
+    },
+    {
+     "slug": "bsmssy",
+     "pos": 28,
+     "tier": "best",
+     "score": 0.115,
+     "label": "none"
+    },
+    {
+     "slug": "cmdes",
+     "pos": 29,
+     "tier": "extra",
+     "score": 0.099,
+     "label": "none"
+    },
+    {
+     "slug": "dpbbocwwb",
+     "pos": 30,
+     "tier": "extra",
+     "score": 0.09,
+     "label": "none"
+    },
+    {
+     "slug": "mvpy-bihar",
+     "pos": 31,
+     "tier": "extra",
+     "score": 0.081,
+     "label": "none"
+    },
+    {
+     "slug": "mbyavy",
+     "pos": 32,
+     "tier": "extra",
+     "score": 0.075,
+     "label": "none"
+    },
+    {
+     "slug": "sby",
+     "pos": 33,
+     "tier": "extra",
+     "score": 0.058,
+     "label": "hidden"
+    },
+    {
+     "slug": "mbypvy",
+     "pos": 34,
+     "tier": "extra",
+     "score": 0.057,
+     "label": "none"
+    },
+    {
+     "slug": "mbyavyb",
+     "pos": 35,
+     "tier": "extra",
+     "score": 0.056,
+     "label": "none"
+    },
+    {
+     "slug": "grhbbocwwb",
+     "pos": 36,
+     "tier": "extra",
+     "score": 0.047,
+     "label": "none"
+    },
+    {
+     "slug": "onorc",
+     "pos": 37,
+     "tier": "extra",
+     "score": 0.034,
+     "label": "1"
+    },
+    {
+     "slug": "bsaknd",
+     "pos": 38,
+     "tier": "extra",
+     "score": 0.033,
+     "label": "none"
+    },
+    {
+     "slug": "bsp",
+     "pos": 39,
+     "tier": "extra",
+     "score": 0.03,
+     "label": "none"
+    },
+    {
+     "slug": "amapbbocwwb",
+     "pos": 40,
+     "tier": "extra",
+     "score": 0.028,
+     "label": "none"
+    },
+    {
+     "slug": "pmfmpe",
+     "pos": 41,
+     "tier": "extra",
+     "score": 0.021,
+     "label": "none"
+    },
+    {
+     "slug": "bsaktpd",
+     "pos": 42,
+     "tier": "extra",
+     "score": 0.021,
+     "label": "none"
+    },
+    {
+     "slug": "bsakppd",
+     "pos": 43,
+     "tier": "extra",
+     "score": 0.02,
+     "label": "none"
+    },
+    {
+     "slug": "plisfpi",
+     "pos": 44,
+     "tier": "extra",
+     "score": 0.019,
+     "label": "none"
+    },
+    {
+     "slug": "fafcbbocwwb",
+     "pos": 45,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "nfbs",
+     "pos": 46,
+     "tier": "extra",
+     "score": 0.01,
+     "label": "none"
+    },
+    {
+     "slug": "rraslrrc",
+     "pos": 47,
+     "tier": "extra",
+     "score": 0.007,
+     "label": "hidden"
+    },
+    {
+     "slug": "pm-kisan",
+     "pos": 48,
+     "tier": "extra",
+     "score": 0.006,
+     "label": "none"
+    },
+    {
+     "slug": "pdunwfs",
+     "pos": 49,
+     "tier": "extra",
+     "score": 0.005,
+     "label": "none"
+    },
+    {
+     "slug": "nhdpccwms",
+     "pos": 50,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "sjy",
+     "grade": 3,
+     "pos": 2,
+     "reason": null
+    },
+    {
+     "slug": "pm-gkay",
+     "grade": 2,
+     "pos": 17,
+     "reason": "Shown, but at #17: reranker scored it 0.29 and 16 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "nfbsb",
+     "grade": 1,
+     "pos": 4,
+     "reason": null
+    },
+    {
+     "slug": "cmfbs",
+     "grade": 1,
+     "pos": 11,
+     "reason": "Shown, but at #11: reranker scored it 0.37 and 10 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "onorc",
+     "grade": 1,
+     "pos": 37,
+     "reason": "Reached the reranker (search #15) but it scored 0.03, below 0.1, so it went to 'Also worth a look' at #37. Fix: reranker or the scheme's text."
+    },
+    {
+     "slug": "mgnrega",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #63, and only the top 50 go on. Meaning similarity 0.6195 vs best 0.69; keyword rank #204 (keywords used: beggar | bihar | food | live | money | poor). Fix: search (query wording, keywords, more candidates)."
+    }
+   ],
+   "query": "mai ek bikhari hu mjhe paise chye khane ke lye mai bht gareeb hu",
+   "person": {
+    "state": "Bihar",
+    "gender": "Male",
+    "caste": "Scheduled Caste (SC)",
+    "student": false
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [],
+   "ideal_scheme": "A scheme for destitute individuals that provides monthly cash assistance for food, along with free ration kits and nutritional support. Eligible beneficiaries receive a fixed amount directly transferred to their bank account to meet daily food needs.",
+   "found": 5
+  },
+  {
+   "id": "c05",
+   "ndcg10": 0.8609101556836468,
+   "r10": 1.0,
+   "r20": 1.0,
+   "r_best": 1.0,
+   "wrong10": [],
+   "hidden10": [
+    "aspsg"
+   ],
+   "no_match_ok": true,
+   "n_best": 2,
+   "n_extra": 48,
+   "ms": 9066,
+   "missed_good": [],
+   "top10": [
+    "sapsf",
+    "aspsg",
+    "sfbothw",
+    "sfbotw",
+    "gsevp",
+    "sasi",
+    "hssgbocwwb",
+    "ssiemafsc",
+    "hliss-glwb",
+    "pnaoif"
+   ],
+   "shown": [
+    {
+     "slug": "sapsf",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.969,
+     "label": "3"
+    },
+    {
+     "slug": "aspsg",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.969,
+     "label": "hidden"
+    },
+    {
+     "slug": "sfbothw",
+     "pos": 3,
+     "tier": "extra",
+     "score": 0.084,
+     "label": "none"
+    },
+    {
+     "slug": "sfbotw",
+     "pos": 4,
+     "tier": "extra",
+     "score": 0.058,
+     "label": "none"
+    },
+    {
+     "slug": "gsevp",
+     "pos": 5,
+     "tier": "extra",
+     "score": 0.033,
+     "label": "none"
+    },
+    {
+     "slug": "sasi",
+     "pos": 6,
+     "tier": "extra",
+     "score": 0.032,
+     "label": "none"
+    },
+    {
+     "slug": "hssgbocwwb",
+     "pos": 7,
+     "tier": "extra",
+     "score": 0.03,
+     "label": "none"
+    },
+    {
+     "slug": "ssiemafsc",
+     "pos": 8,
+     "tier": "extra",
+     "score": 0.027,
+     "label": "none"
+    },
+    {
+     "slug": "hliss-glwb",
+     "pos": 9,
+     "tier": "extra",
+     "score": 0.019,
+     "label": "none"
+    },
+    {
+     "slug": "pnaoif",
+     "pos": 10,
+     "tier": "extra",
+     "score": 0.018,
+     "label": "none"
+    },
+    {
+     "slug": "samsmeisss",
+     "pos": 11,
+     "tier": "extra",
+     "score": 0.017,
+     "label": "none"
+    },
+    {
+     "slug": "ssboscbpbs",
+     "pos": 12,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "spay",
+     "pos": 13,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "lpas-glwb",
+     "pos": 14,
+     "tier": "extra",
+     "score": 0.014,
+     "label": "none"
+    },
+    {
+     "slug": "ggs-glwb",
+     "pos": 15,
+     "tier": "extra",
+     "score": 0.01,
+     "label": "none"
+    },
+    {
+     "slug": "dtaiss",
+     "pos": 16,
+     "tier": "extra",
+     "score": 0.009,
+     "label": "none"
+    },
+    {
+     "slug": "dbwa",
+     "pos": 17,
+     "tier": "extra",
+     "score": 0.009,
+     "label": "none"
+    },
+    {
+     "slug": "issoel",
+     "pos": 18,
+     "tier": "extra",
+     "score": 0.008,
+     "label": "none"
+    },
+    {
+     "slug": "scss-glwb",
+     "pos": 19,
+     "tier": "extra",
+     "score": 0.005,
+     "label": "none"
+    },
+    {
+     "slug": "pmegp",
+     "pos": 20,
+     "tier": "extra",
+     "score": 0.004,
+     "label": "none"
+    },
+    {
+     "slug": "sseg10scp",
+     "pos": 21,
+     "tier": "extra",
+     "score": 0.004,
+     "label": "none"
+    },
+    {
+     "slug": "sfidfh",
+     "pos": 22,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "ifsifnta",
+     "pos": 23,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "sfasiis",
+     "pos": 24,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "gtccs",
+     "pos": 25,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "gtccsliu",
+     "pos": 26,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "agslitsis",
+     "pos": 27,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "spesdp",
+     "pos": 28,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "afphfe",
+     "pos": 29,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "none"
+    },
+    {
+     "slug": "nets",
+     "pos": 30,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "1"
+    },
+    {
+     "slug": "sfasiss",
+     "pos": 31,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "none"
+    },
+    {
+     "slug": "spatsp",
+     "pos": 32,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "none"
+    },
+    {
+     "slug": "etmaf",
+     "pos": 33,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "emadu",
+     "pos": 34,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "sfasisa",
+     "pos": 35,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "faspalscf",
+     "pos": 36,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "agmsmeata",
+     "pos": 37,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "stdsuk",
+     "pos": 38,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "sfasisssis",
+     "pos": 39,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "cmssg",
+     "pos": 40,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "bauuyata",
+     "pos": 41,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "spafsg",
+     "pos": 42,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "ssmctvc",
+     "pos": 43,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "dsctawa",
+     "pos": 44,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "uascs",
+     "pos": 45,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "sfasisd",
+     "pos": 46,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "uaebcsoe",
+     "pos": 47,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "sasgj",
+     "pos": 48,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "gtpata",
+     "pos": 49,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "etps",
+     "pos": 50,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "sapsf",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "nets",
+     "grade": 1,
+     "pos": 30,
+     "reason": "Reached the reranker (search #41) but it scored 0.00, below 0.1, so it went to 'Also worth a look' at #30. Fix: reranker or the scheme's text."
+    },
+    {
+     "slug": "tascs12s",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: it wasn't among the 50 closest by meaning or the 50 best keyword matches that search takes (the ranks below come from a deeper search; equal keyword scores are cut in no fixed order), and only the top 50 go on. Meaning similarity 0.6057 vs best 0.78; keyword rank #448 (keywords used: gujarat | live | purchas | smartphon | subsidi). Fix: search (query wording, keywords, more candidates)."
+    }
+   ],
+   "query": "mujhe naya smartphone lene ke liye subsidy chahiye",
+   "person": {
+    "state": "Gujarat",
+    "gender": "Male",
+    "caste": "Scheduled Caste (SC)",
+    "student": false
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [],
+   "ideal_scheme": "A scheme that provides a direct financial subsidy or discount to citizens for the purchase of a new smartphone or digital device. It aims to increase digital literacy and access to technology by reducing the upfront cost of mobile phones for eligible individuals.",
+   "found": 2
+  },
+  {
+   "id": "c06",
+   "ndcg10": 0.7452525342261976,
+   "r10": 0.5,
+   "r20": 0.5,
+   "r_best": 0.5,
+   "wrong10": [],
+   "hidden10": [
+    "aspsg"
+   ],
+   "no_match_ok": true,
+   "n_best": 2,
+   "n_extra": 48,
+   "ms": 8925,
+   "missed_good": [
+    "tascs12s"
+   ],
+   "top10": [
+    "sapsf",
+    "aspsg",
+    "sfbothw",
+    "sfbotw",
+    "gsevp",
+    "sasi",
+    "hssgbocwwb",
+    "ssiemafsc",
+    "hliss-glwb",
+    "pnaoif"
+   ],
+   "shown": [
+    {
+     "slug": "sapsf",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.969,
+     "label": "3"
+    },
+    {
+     "slug": "aspsg",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.969,
+     "label": "hidden"
+    },
+    {
+     "slug": "sfbothw",
+     "pos": 3,
+     "tier": "extra",
+     "score": 0.084,
+     "label": "none"
+    },
+    {
+     "slug": "sfbotw",
+     "pos": 4,
+     "tier": "extra",
+     "score": 0.058,
+     "label": "none"
+    },
+    {
+     "slug": "gsevp",
+     "pos": 5,
+     "tier": "extra",
+     "score": 0.033,
+     "label": "none"
+    },
+    {
+     "slug": "sasi",
+     "pos": 6,
+     "tier": "extra",
+     "score": 0.032,
+     "label": "none"
+    },
+    {
+     "slug": "hssgbocwwb",
+     "pos": 7,
+     "tier": "extra",
+     "score": 0.03,
+     "label": "none"
+    },
+    {
+     "slug": "ssiemafsc",
+     "pos": 8,
+     "tier": "extra",
+     "score": 0.027,
+     "label": "none"
+    },
+    {
+     "slug": "hliss-glwb",
+     "pos": 9,
+     "tier": "extra",
+     "score": 0.019,
+     "label": "none"
+    },
+    {
+     "slug": "pnaoif",
+     "pos": 10,
+     "tier": "extra",
+     "score": 0.018,
+     "label": "none"
+    },
+    {
+     "slug": "ssboscbpbs",
+     "pos": 11,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "spay",
+     "pos": 12,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "lpas-glwb",
+     "pos": 13,
+     "tier": "extra",
+     "score": 0.014,
+     "label": "none"
+    },
+    {
+     "slug": "ggs-glwb",
+     "pos": 14,
+     "tier": "extra",
+     "score": 0.01,
+     "label": "none"
+    },
+    {
+     "slug": "dtaiss",
+     "pos": 15,
+     "tier": "extra",
+     "score": 0.009,
+     "label": "none"
+    },
+    {
+     "slug": "dbwa",
+     "pos": 16,
+     "tier": "extra",
+     "score": 0.009,
+     "label": "none"
+    },
+    {
+     "slug": "issoel",
+     "pos": 17,
+     "tier": "extra",
+     "score": 0.008,
+     "label": "none"
+    },
+    {
+     "slug": "fascssmedcpei",
+     "pos": 18,
+     "tier": "extra",
+     "score": 0.005,
+     "label": "none"
+    },
+    {
+     "slug": "scss-glwb",
+     "pos": 19,
+     "tier": "extra",
+     "score": 0.005,
+     "label": "none"
+    },
+    {
+     "slug": "mgpss",
+     "pos": 20,
+     "tier": "extra",
+     "score": 0.004,
+     "label": "none"
+    },
+    {
+     "slug": "pmegp",
+     "pos": 21,
+     "tier": "extra",
+     "score": 0.004,
+     "label": "none"
+    },
+    {
+     "slug": "sseg10scp",
+     "pos": 22,
+     "tier": "extra",
+     "score": 0.004,
+     "label": "none"
+    },
+    {
+     "slug": "sfidfh",
+     "pos": 23,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "ifsifnta",
+     "pos": 24,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "sfasiis",
+     "pos": 25,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "elgmfdcl",
+     "pos": 26,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "gtccs",
+     "pos": 27,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "agslitsis",
+     "pos": 28,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "spesdp",
+     "pos": 29,
+     "tier": "extra",
+     "score": 0.003,
+     "label": "none"
+    },
+    {
+     "slug": "nets",
+     "pos": 30,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "1"
+    },
+    {
+     "slug": "sfasiss",
+     "pos": 31,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "none"
+    },
+    {
+     "slug": "ssbutsc",
+     "pos": 32,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "none"
+    },
+    {
+     "slug": "spatsp",
+     "pos": 33,
+     "tier": "extra",
+     "score": 0.002,
+     "label": "none"
+    },
+    {
+     "slug": "etmaf",
+     "pos": 34,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "emadu",
+     "pos": 35,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "sfasisa",
+     "pos": 36,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "faspalscf",
+     "pos": 37,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "agmsmeata",
+     "pos": 38,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "stdsuk",
+     "pos": 39,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "sfasisssis",
+     "pos": 40,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "cmssg",
+     "pos": 41,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "spafsg",
+     "pos": 42,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "dsctawa",
+     "pos": 43,
+     "tier": "extra",
+     "score": 0.001,
+     "label": "none"
+    },
+    {
+     "slug": "uascs",
+     "pos": 44,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "sfasisd",
+     "pos": 45,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "uaebcsoe",
+     "pos": 46,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "sasgj",
+     "pos": 47,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "fssg",
+     "pos": 48,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "gtpata",
+     "pos": 49,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    },
+    {
+     "slug": "etps",
+     "pos": 50,
+     "tier": "extra",
+     "score": 0.0,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "sapsf",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "tascs12s",
+     "grade": 2,
+     "pos": null,
+     "reason": "Never reached the reranker: it wasn't among the 50 closest by meaning or the 50 best keyword matches that search takes (the ranks below come from a deeper search; equal keyword scores are cut in no fixed order), and only the top 50 go on. Meaning similarity 0.6057 vs best 0.78; keyword rank #463 (keywords used: gujarat | live | purchas | smartphon | subsidi). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "nets",
+     "grade": 1,
+     "pos": 30,
+     "reason": "Reached the reranker (search #44) but it scored 0.00, below 0.1, so it went to 'Also worth a look' at #30. Fix: reranker or the scheme's text."
+    }
+   ],
+   "query": "mujhe naya smartphone lene ke liye subsidy chahiye",
+   "person": {
+    "state": "Gujarat",
+    "gender": "Male",
+    "caste": "Scheduled Caste (SC)",
+    "student": true
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [],
+   "ideal_scheme": "A scheme that provides a direct financial subsidy or discount to citizens for the purchase of a new smartphone or digital device. It aims to increase digital literacy and access to technology by reducing the upfront cost of mobile phones for eligible individuals.",
+   "found": 2
+  }
+ ],
+ "schemes": {
+  "abhb": {
+   "name": "Aapki Beti Hamari Beti",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/abhb"
+  },
+  "aby": {
+   "name": "Aapki Beti Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/aby"
+  },
+  "ads": {
+   "name": "Ashadeepa Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ads"
+  },
+  "afphfe": {
+   "name": "Assistance to Farmers to Purchase Heavy Farm Equipment (Tractor)",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/afphfe"
+  },
+  "agslitsis": {
+   "name": "Aatmanirbhar Gujarat Scheme for assistance to Large Industries and Thrust Sector: Assistance of Interest Subsidy",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/agslitsis"
+  },
+  "ami": {
+   "name": "Agricultural Marketing Infrastructure",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/ami"
+  },
+  "asiim": {
+   "name": "Ambedkar Social Innovation and Incubation Mission (ASIIM)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/asiim"
+  },
+  "baipp": {
+   "name": "Bihar Agri Investment Promotion Policy (BAIPP)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/baipp"
+  },
+  "bauuyata": {
+   "name": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Technology Acquisition",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/bauuyata"
+  },
+  "bdps": {
+   "name": "Bihar Disability Pension Scheme",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bdps"
+  },
+  "biocare": {
+   "name": "Biotechnology Career Advancement And Re-orientation (BioCARe) Programme For Women Scientists",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/biocare"
+  },
+  "bpyftc": {
+   "name": "Balika Protsahan Yojana (For Class 12th)",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/bpyftc"
+  },
+  "brfsy": {
+   "name": "Bihar Rajya Fasal Sahayata Yojna",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/brfsy"
+  },
+  "bsaidspky": {
+   "name": "Bihar Shatabdi AIDS Pirit Kalyan Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsaidspky"
+  },
+  "bsaknd": {
+   "name": "Bihar Shatabdi Asangathit Karyakshetra Kamagaar Evan Shilpakar Samajik Suraksha Yojana: Natural Death",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsaknd"
+  },
+  "bsaktpd": {
+   "name": "Bihar Shatabdi Asangathit Karyakshetra Kamagaar Evan Shilpakar Samajik Suraksha Yojana: Total Permanent Disability",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsaktpd"
+  },
+  "bsccs": {
+   "name": "Bihar Student Credit Card Scheme",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsccs"
+  },
+  "bsmssy": {
+   "name": "Bihar State Madarsa Strengthening Scheme",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsmssy"
+  },
+  "bsybh": {
+   "name": "Bal Sahayata Yojna-Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsybh"
+  },
+  "bvby": {
+   "name": "Bhavantar Bharpai Yojana",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/bvby"
+  },
+  "cbssc-tl": {
+   "name": "Credit Based Schemes For SC - Term Loan (TL)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/cbssc-tl"
+  },
+  "cbts": {
+   "name": "Community Based Training Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/cbts"
+  },
+  "cegssc": {
+   "name": "Credit Enhancement Guarantee Scheme For The Scheduled Castes",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/cegssc"
+  },
+  "cmfbs": {
+   "name": "Chief Minister Family Benefit Scheme",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/cmfbs"
+  },
+  "cmhess": {
+   "name": "Chief Minister Higher Education Scholarship Scheme",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/cmhess"
+  },
+  "cs": {
+   "name": "Charmashilpa Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/cs"
+  },
+  "desfg": {
+   "name": "Distance Education Scheme for Girls",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/desfg"
+  },
+  "dfshsfdc": {
+   "name": "Dairy Farming Scheme (HSFDC)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/dfshsfdc"
+  },
+  "dlbe": {
+   "name": "Direct Loans For Business Enterprise",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/dlbe"
+  },
+  "dpbbocwwb": {
+   "name": "Disability Pension (BBOCWWB)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/dpbbocwwb"
+  },
+  "dsctawa": {
+   "name": "Development Support for Coffee in Traditional Areas: Water Augmentation",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/dsctawa"
+  },
+  "ehstshecl": {
+   "name": "Economic Help to Sahariya Students for B.Ed Training",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/ehstshecl"
+  },
+  "elgmfdcl": {
+   "name": "Educational Loan Scheme (GMFDC)",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/elgmfdcl"
+  },
+  "emadu": {
+   "name": "Establishment of 50 Milch Animals Dairy Unit",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/emadu"
+  },
+  "etmaf": {
+   "name": "Establishment of 12 Milch Animal Farm",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/etmaf"
+  },
+  "famstsfdbu": {
+   "name": "Financial Assistance to Meritorious Scheduled Tribe Students Who Have Passed First Division in Board and University",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/famstsfdbu"
+  },
+  "fascssmedcpei": {
+   "name": "Financial Assistance to SC Students Studying in Medical, Engineering and Diploma Course for Purchasing Educational Instrument",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/fascssmedcpei"
+  },
+  "fssg": {
+   "name": "Fellowship Scholarship Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/fssg"
+  },
+  "ggs-glwb": {
+   "name": "Go Green Scheme- Gujarat Labour Welfare Board",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/ggs-glwb"
+  },
+  "gls": {
+   "name": "Griha Lakshmi Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/gls"
+  },
+  "gpy": {
+   "name": "Gargi Puruskar Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/gpy"
+  },
+  "grhbbocwwb": {
+   "name": "Grant for the Repair of House (BBOCWWB)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/grhbbocwwb"
+  },
+  "gtccsliu": {
+   "name": "Gujarat Textile Policy: Capital Subsidy (Fiscal Incentives to Labour Intensive Unit)",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/gtccsliu"
+  },
+  "hgsspa": {
+   "name": "Haryana Gaurav Samman Scheme for Padma Awardees",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/hgsspa"
+  },
+  "hliss-glwb": {
+   "name": "Home Loan Interest Subsidy Scheme- Gujarat Labour Welfare Board",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/hliss-glwb"
+  },
+  "hssgbocwwb": {
+   "name": "Housing Subsidy Scheme (GBOCWWB)",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/hssgbocwwb"
+  },
+  "ibgy": {
+   "name": "Integrated Beej Gram Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/ibgy"
+  },
+  "ifsifnta": {
+   "name": "To Increase Fish Seed Production and Inland Fisheries Equipment in Non-Tribal Areas",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/ifsifnta"
+  },
+  "ifticmc": {
+   "name": "Incentive for the Inter Caste Marriage Couple",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ifticmc"
+  },
+  "igndpsb": {
+   "name": "Indira Gandhi National Disability Pension Scheme- Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/igndpsb"
+  },
+  "ignoapsb": {
+   "name": "Indira Gandhi National Old Age Pension Scheme- Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/ignoapsb"
+  },
+  "iicmscc": {
+   "name": "Incentive for the Intra Caste Marriage within Scheduled Caste Community",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/iicmscc"
+  },
+  "ipy": {
+   "name": "Indira Priyadarshini Award",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/ipy"
+  },
+  "isfsr": {
+   "name": "Incentive Scheme for Sericulture Reelers",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/isfsr"
+  },
+  "ismsebc": {
+   "name": "Incentive Scheme For Meritorious Students Of Economical Backward Class",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/ismsebc"
+  },
+  "ispimsfsc": {
+   "name": "Implementation of Scheme for Providing Implements/Machinery on Subsidy to the Farmers of Scheduled Caste Category (SB-89)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/ispimsfsc"
+  },
+  "iss": {
+   "name": "Interest Subvention Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/iss"
+  },
+  "issscste": {
+   "name": "Interest Subsidy Scheme for Scheduled Caste/Scheduled Tribe Entrepreneurs",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/issscste"
+  },
+  "kbbbbmcsytp": {
+   "name": "Kali Bai Bheel Medhavi Chhatra Scooty Yojana (12th Pass)",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/kbbbbmcsytp"
+  },
+  "kbbmcss": {
+   "name": "Kali Bai Bheel Medhavi Chhatra Scooty Scheme",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/kbbmcss"
+  },
+  "kcc": {
+   "name": "Kisan Credit Card",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/kcc"
+  },
+  "kgsfdrs": {
+   "name": "Kasturba Gandhi Special Term Deposit Receipt Scheme",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/kgsfdrs"
+  },
+  "kssk": {
+   "name": "Kayaka Spoorthi Scheme Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/kssk"
+  },
+  "kypbh": {
+   "name": "Kushal Yuva Program-Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/kypbh"
+  },
+  "lpas-glwb": {
+   "name": "Laptop Purchase Assistance Scheme- Gujarat Labour Welfare Board",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/lpas-glwb"
+  },
+  "lsba": {
+   "name": "Lohiya Swachh Bihar Abhiyan",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/lsba"
+  },
+  "mbyavy": {
+   "name": "Mukhyamantri Bagwani Mission: Aam Vikas Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mbyavy"
+  },
+  "mbyavyb": {
+   "name": "Mukhyamantri Bagwani Mission: Anjeer Vikas Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mbyavyb"
+  },
+  "mbypvy": {
+   "name": "Mukhyamantri Bagwani Mission: Papita Vikas Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mbypvy"
+  },
+  "mffmpc2td": {
+   "name": "Pradhan Mantri Matsya Sampada Yojana: Mini Fish Feed Mills of Production Capacity of 2 Ton /Day",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/mffmpc2td"
+  },
+  "mfs-cl2mc": {
+   "name": "Micro Finance Scheme- Credit Line 2 for Minority Community",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/mfs-cl2mc"
+  },
+  "mgnrega": {
+   "name": "Mahatma Gandhi National Rural Employment Guarantee Act",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/mgnrega"
+  },
+  "mgsch": {
+   "name": "Museum Grant Scheme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/mgsch"
+  },
+  "mmhby": {
+   "name": "Mukhya Mantri Hamari Betiyan Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/mmhby"
+  },
+  "mmncygen": {
+   "name": "Mukhyamantri Nishulk Coaching Yojana-General",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/mmncygen"
+  },
+  "mmssy": {
+   "name": "Mukhyamantri Shramshakti Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mmssy"
+  },
+  "mmvsksy": {
+   "name": "Mukhyamantri Vas Sthal Kray Sahayata Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mmvsksy"
+  },
+  "mmyscst": {
+   "name": "Mukhyamantri Medhavriti Yojana (SC/ST)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mmyscst"
+  },
+  "mnssby": {
+   "name": "Mukhyamantri Nischay Swayam Sahayata Bhatta Yojna",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mnssby"
+  },
+  "mpmsot": {
+   "name": "Minority Pre-Matric Scholarship (Class 1 to 10)",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/mpmsot"
+  },
+  "mvpy-bihar": {
+   "name": "Mukhyamantri Vridhjan Pension Yojna",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mvpy-bihar"
+  },
+  "nai": {
+   "name": "National Agriculture Insurance Scheme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nai"
+  },
+  "nattfeivtaed": {
+   "name": "National Award to Teachers (For Excellence in Vocational Training and Entrepreneurship Development)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nattfeivtaed"
+  },
+  "ncscscst": {
+   "name": "National Career Service Centers For SC/STs (Erstwhile Coaching-cum-Guidance Centre for SC/STs)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/ncscscst"
+  },
+  "nfbsb": {
+   "name": "National Family Benefit Scheme- Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/nfbsb"
+  },
+  "nfsmcss": {
+   "name": "National Food Security Mission NFSM",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nfsmcss"
+  },
+  "nhdpccwms": {
+   "name": "National Handloom Development Programme: Concessional Credit/Weaver MUDRA Scheme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nhdpccwms"
+  },
+  "nspimpip": {
+   "name": "Nirman Shramikon Ke Putra Putri Ka IIT IIM Mein Pravesh Milne Par Tuition Fees Ki Purnbharan Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/nspimpip"
+  },
+  "nssekvy": {
+   "name": "Nirman Shramik Shiksha evam Kaushal Vikas Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/nssekvy"
+  },
+  "nsskvy": {
+   "name": "Nirman Shramik Siksha Kaushal Vikas Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/nsskvy"
+  },
+  "nssp": {
+   "name": "NIDHI – Seed Support Program (SSP)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nssp"
+  },
+  "nta": {
+   "name": "National Technology Awards",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nta"
+  },
+  "pfshsfdc": {
+   "name": "Poultry Farming Scheme (HSFDC)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/pfshsfdc"
+  },
+  "pkvy": {
+   "name": "Paramparagat Krishi Vikas Yojana",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pkvy"
+  },
+  "pm-gkay": {
+   "name": "Pradhan Mantri Garib Kalyan Anna Yojana",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pm-gkay"
+  },
+  "pm-kisan": {
+   "name": "Pradhan Mantri Kisan Samman Nidhi",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pm-kisan"
+  },
+  "pmegp": {
+   "name": "Prime Minister's Employment Generation Programme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pmegp"
+  },
+  "pmfmpe": {
+   "name": "Pradhan Mantri Formalisation Of Micro Food Processing Enterprises",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pmfmpe"
+  },
+  "pmkmdy": {
+   "name": "Pradhan Mantri Kisan Maandhan Yojana",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pmkmdy"
+  },
+  "pmscpechho": {
+   "name": "Pre-Matric Scholarship to Children of Persons Engaged in Cleaning and Health Hazardous Occupations",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/pmscpechho"
+  },
+  "pmscpgeuh": {
+   "name": "Pre-Matric Scholarship for Children of Parents/Guardians Engaged in Unclean and Hazardous Occupation",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/pmscpgeuh"
+  },
+  "pnaoif": {
+   "name": "Providing Navigational Aids and Other Infrastructure Facilities",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/pnaoif"
+  },
+  "pscbsbc": {
+   "name": "Pre-Matric Scholarship for Children Belonging to Special Backward Classes",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/pscbsbc"
+  },
+  "pybihar": {
+   "name": "Parwarish Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/pybihar"
+  },
+  "rflvy": {
+   "name": "Rajasthan Free Laptop Vitran Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/rflvy"
+  },
+  "rgdy": {
+   "name": "Rajeev Gandhi Digital Yojna",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/rgdy"
+  },
+  "rpkpcy": {
+   "name": "Rajya Pratibha Khoj Pariksha Chhatravriti Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/rpkpcy"
+  },
+  "rraslrrc": {
+   "name": "Relief and Rehabilitation Assistance to Sri Lankan Refugees in the Refugee Camps",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/rraslrrc"
+  },
+  "sapsf": {
+   "name": "Scheme for Assistance on Purchase of Smartphone by the Farmers",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sapsf"
+  },
+  "sasgj": {
+   "name": "Scholarships and Stipends",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sasgj"
+  },
+  "scss-glwb": {
+   "name": "Shramyogi Cycle Subsidy Scheme- Gujarat Labour Welfare Board",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/scss-glwb"
+  },
+  "sdsmgebc": {
+   "name": "Scooty Distribution Scheme for Meritorious Girl Students of the Economically Backward Class (EBC) of the General Category",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/sdsmgebc"
+  },
+  "seh-tmdummapuy": {
+   "name": "Scheme for Establishment of Hi-Tech and Mini Dairy Units under Mukhya Mantri Antyodaya Parivaar Utthan Yojana",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/seh-tmdummapuy"
+  },
+  "sfasiis": {
+   "name": "Scheme for assistance for Start Ups/ Innovation: Interest Subsidy",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfasiis"
+  },
+  "sfasisa": {
+   "name": "Scheme for assistance for Start Ups/ Innovation: Sustenance Allowance",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfasisa"
+  },
+  "sfasiss": {
+   "name": "Scheme for assistance for Start Ups/ Innovation: Seed Support",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfasiss"
+  },
+  "sfbothw": {
+   "name": "Subsidy For Battery Operated Three-Wheelers",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfbothw"
+  },
+  "sfidfh": {
+   "name": "Scheme for Integrated Development for Horticulture (HRT-2)",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfidfh"
+  },
+  "sfsa": {
+   "name": "Scheme For Study In Abroad",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/sfsa"
+  },
+  "spocs123": {
+   "name": "Scheme for Promotion of Culture of Science: Science Centre (Category-I, Category-II, Category-III)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/spocs123"
+  },
+  "siupd": {
+   "name": "Small Industries Unit for Persons with Disabilities",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/siupd"
+  },
+  "slisc": {
+   "name": "Special Livestock Insurance Scheme",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/slisc"
+  },
+  "smam": {
+   "name": "Sub-mission On Agriculture Mechanization",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/smam"
+  },
+  "sms-mj": {
+   "name": "Solar Home System (Manohar Jyoti)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/sms-mj"
+  },
+  "snpb": {
+   "name": "Supplementary Nutrition Programme- Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/snpb"
+  },
+  "socfwv": {
+   "name": "Intensive Fisheries Development Programme - Subsidy on Commercial Four-Wheeler Vehicles",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/socfwv"
+  },
+  "spatsp": {
+   "name": "Scheme to Provide Financial Assistance to Purchase Solar Power Unit/Kit for Solar Fencing around the Farm",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/spatsp"
+  },
+  "spay": {
+   "name": "Sardar Patel Awas Yojana",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/spay"
+  },
+  "spcsdigitalplanetarium": {
+   "name": "Scheme for Promotion of Culture of Science: Digital Planetarium/Space And Astronomy Education Centre (Category 1, Category 2 And Category 3)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/spcsdigitalplanetarium"
+  },
+  "spefusa": {
+   "name": "Scheme for Providing Education Facilities for Undergraduate Studies Abroad",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/spefusa"
+  },
+  "speoepsgug": {
+   "name": "Scheme for Providing Employment Opportunities by Establishing Piggery, Sheep and Goat Units (General)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/speoepsgug"
+  },
+  "speoselummapuy": {
+   "name": "Scheme for Providing Employment Opportunities to Scheduled Castes by Establishing Livestock Units under Mukhya Mantri Antyodaya Parivaar Utthan Yojana",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/speoselummapuy"
+  },
+  "ssbutsc": {
+   "name": "Subsidy Scheme on Establishment of 25 R.I.R. Bird’s Unit, 100 Broiler Bird’s Unit and Stipend for Poultry Farming Training for Scheduled Caste People",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/ssbutsc"
+  },
+  "sseg10scp": {
+   "name": "Subsidy Scheme For Establishment Of Goat Unit (10+1) For Scheduled Caste People",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sseg10scp"
+  },
+  "ssfsap": {
+   "name": "Vishesh Yogyajan Chhatravriti Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/ssfsap"
+  },
+  "ssmctvc": {
+   "name": "Stipends to Students of Minority Caste for Technical and Vocational Courses after SSC",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/ssmctvc"
+  },
+  "ssmm": {
+   "name": "Swavalambi/Sanchari Marata Malige",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ssmm"
+  },
+  "ssshgm": {
+   "name": "Subsidy Scheme for Self-help Groups of Minorities",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ssshgm"
+  },
+  "sswps": {
+   "name": "Solar Water Pumping System",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/sswps"
+  },
+  "stdsuk": {
+   "name": "Scholarship to Disabled Students",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/stdsuk"
+  },
+  "tascs12s": {
+   "name": "Tablet Assistance to Scheduled Caste Students of 12th Standard",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/tascs12s"
+  },
+  "tes": {
+   "name": "Testing Equipment Scheme",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/tes"
+  },
+  "uascs": {
+   "name": "Uniform Assistance To SC Students",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/uascs"
+  },
+  "us": {
+   "name": "Udyogini Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/us"
+  },
+  "widushi": {
+   "name": "Women’s Instinct for Developing and Ushering in Scientific Heights & Innovation",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/widushi"
+  },
+  "aapd": {
+   "name": "Agricultural Activities for Persons with Disabilities",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/aapd"
+  },
+  "ae": {
+   "name": "Agricultural Extension",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/ae"
+  },
+  "agmsmeata": {
+   "name": "Aatmanirbhar Gujarat Scheme for assistance to MSMEs: Assistance for Technology Acquisition",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/agmsmeata"
+  },
+  "ai-tgses": {
+   "name": "AICTE-INAE Travel Grant Scheme For Engineering Students From AICTE Approved Engineering College/Institution",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/ai-tgses"
+  },
+  "akvkckcvy": {
+   "name": "Bicycle Distribution Scheme for Girl Students of Economically Weaker Section",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/akvkckcvy"
+  },
+  "amapbbocwwb": {
+   "name": "Annual Medical Assistance Scheme (BBOCWWB)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/amapbbocwwb"
+  },
+  "aspsg": {
+   "name": "Agro Service Provider Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/aspsg"
+  },
+  "big": {
+   "name": "Biotechnology Ignition Grant Scheme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/big"
+  },
+  "bsakppd": {
+   "name": "Bihar Shatabdi Asangathit Karyakshetra Kamagaar Evan Shilpakar Samajik Suraksha Yojana: Permanent Partial Disability",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsakppd"
+  },
+  "bslws": {
+   "name": "Bihar Shatabdi Leper Welfare Scheme",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bslws"
+  },
+  "bsp": {
+   "name": "Bihar Startup Policy",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsp"
+  },
+  "bys": {
+   "name": "Bhagyalaxmi Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/bys"
+  },
+  "cbssc-msy": {
+   "name": "Mahila Samriddhi Yojana",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/cbssc-msy"
+  },
+  "cmacs": {
+   "name": "CM Anuprati Coaching Scheme",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/cmacs"
+  },
+  "cmdes": {
+   "name": "Chief Minister Divyangjan Empowerment Scheme (Sambal)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/cmdes"
+  },
+  "cmssg": {
+   "name": "Chief Minister Scholarship Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/cmssg"
+  },
+  "day-nrlm": {
+   "name": "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/day-nrlm"
+  },
+  "dacsspostmsebcs": {
+   "name": "Dr. Ambedakar Centrally Sponsored Scheme of Post-Matric Scholarships for the Economically Backward Class (EBC) Students",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/dacsspostmsebcs"
+  },
+  "daors-hlwb": {
+   "name": "Disability (Due to Accident or Other Reason) Scheme- Haryana Labour Welfare Board",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/daors-hlwb"
+  },
+  "dbwa": {
+   "name": "Development of Brackish Water Aquaculture",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/dbwa"
+  },
+  "dlsk": {
+   "name": "Direct Loan Scheme Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/dlsk"
+  },
+  "dsctassgcsccm": {
+   "name": "Development Support for Coffee in Traditional Areas: Support to Small Growers' Collectives/ SHGs/ Cooperatives for Coffee Marketing",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/dsctassgcsccm"
+  },
+  "dsdais": {
+   "name": "Devnarayan Scooty Distribution And Incentive Scheme",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/dsdais"
+  },
+  "dtaiss": {
+   "name": "Dattopant Thengadi Artisan Interest Subsidy Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/dtaiss"
+  },
+  "etps": {
+   "name": "Educational Travel Promotion Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/etps"
+  },
+  "fafcbbocwwb": {
+   "name": "Financial Assistance for Cremation (BBOCWWB)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/fafcbbocwwb"
+  },
+  "faspalscf": {
+   "name": "Financial Assistance Scheme for Purchase of Agricultural Land to Scheduled Caste Farmers",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/faspalscf"
+  },
+  "fcfswd": {
+   "name": "Free Coaching for Students with Disabilities",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/fcfswd"
+  },
+  "fcssos": {
+   "name": "Free Coaching for SCs, OBCs and beneficiaries of PM CARES Children Scheme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/fcssos"
+  },
+  "fpdmsogs": {
+   "name": "Free Laptop Distribution for Meritorious Students Only for Government Schools",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/fpdmsogs"
+  },
+  "gbshr": {
+   "name": "Green Business Scheme - Haryana",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/gbshr"
+  },
+  "gsevp": {
+   "name": "Gujarat State Electric Vehicle Policy",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/gsevp"
+  },
+  "gtccs": {
+   "name": "Gujarat Textile Policy: Capital Subsidy",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/gtccs"
+  },
+  "gtpata": {
+   "name": "Gujarat Textile Policy: Assistance for Technology Acquisition",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/gtpata"
+  },
+  "hmcms": {
+   "name": "Haryana Merit Cum Means Scheme For Minority",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/hmcms"
+  },
+  "hscc": {
+   "name": "Hostel Scheme - Cleaner Class",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/hscc"
+  },
+  "idcm": {
+   "name": "Incentive For The Devadasi Children’s Marriage",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/idcm"
+  },
+  "iftsm": {
+   "name": "Incentive For The Simple Marriage",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/iftsm"
+  },
+  "ihdpsscf": {
+   "name": "Integrated Horticulture Development Plan Scheme for Scheduled Caste Families",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/ihdpsscf"
+  },
+  "iscwr": {
+   "name": "Incentive for the SC Widow Re-Marriage",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/iscwr"
+  },
+  "ismsebcgc": {
+   "name": "Incentive Scheme for Meritorious Students of Economically Backward Class of General Category",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/ismsebcgc"
+  },
+  "issoel": {
+   "name": "Interest Subsidy Scheme on Education Loan",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/issoel"
+  },
+  "itg": {
+   "name": "Incentive To Girls",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/itg"
+  },
+  "itsys": {
+   "name": "IT Saksham Yuva Scheme",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/itsys"
+  },
+  "kiskicsa": {
+   "name": "Khelo India Scheme: Khelo India Centres and Sports Academies",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/kiskicsa"
+  },
+  "mas": {
+   "name": "Marketing Assistance Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/mas"
+  },
+  "mcfnsfdc": {
+   "name": "Micro Credit Finance (NSFDC)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/mcfnsfdc"
+  },
+  "mdscy": {
+   "name": "Mukhyamantri Divyangjan Sashaktikaran Chhatra Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mdscy"
+  },
+  "mfs-cl1mc": {
+   "name": "Micro Finance Scheme- Credit Line 1 for Minority Community",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/mfs-cl1mc"
+  },
+  "mgawb": {
+   "name": "Mukhyamantri Gramin Awas Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mgawb"
+  },
+  "mgpss": {
+   "name": "Mill Gate Price Subsidy Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/mgpss"
+  },
+  "mmajeajcspy": {
+   "name": "Mukhyamantri Anusuchit Jati Ewam Anusuchit Janjati Civil Sewa Protsahan Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mmajeajcspy"
+  },
+  "mmsayfews": {
+   "name": "Mukhyamantri Shiksha Alankar Yojana for Students of Economically Weaker Section",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/mmsayfews"
+  },
+  "mmsuscy": {
+   "name": "Mukhya Mantri Sarvajan Uchcha Shiksha Chhatravriti Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/mmsuscy"
+  },
+  "msssgc": {
+   "name": "CBSE Merit Scholarship Scheme For Single Girl Child",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/msssgc"
+  },
+  "nassvsim": {
+   "name": "National Award For Senior Citizens (vayoshreshtha Samman): Iconic Mother",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nassvsim"
+  },
+  "nets": {
+   "name": "NAMO E-Tablet Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/nets"
+  },
+  "nfbs": {
+   "name": "National Family Benefit Scheme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nfbs"
+  },
+  "nmmss": {
+   "name": "National Means-cum-Merit Scholarship Scheme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nmmss"
+  },
+  "nmnf": {
+   "name": "National Mission on Natural Farming",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nmnf"
+  },
+  "nmsr": {
+   "name": "Need and Merit Scholarship",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/nmsr"
+  },
+  "nsa": {
+   "name": "National Startup Awards",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nsa"
+  },
+  "nssw": {
+   "name": "New Swarnima Scheme For Women",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nssw"
+  },
+  "nsy": {
+   "name": "Nekar Samman Yojana",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/nsy"
+  },
+  "oah": {
+   "name": "Old Age Home (Sahara)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/oah"
+  },
+  "onorc": {
+   "name": "One Nation One Ration Card",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/onorc"
+  },
+  "pdduspby": {
+   "name": "Pandit Deen Dayal Upadhyay Samoohik Pashudhan Beema Yojana",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/pdduspby"
+  },
+  "pdos": {
+   "name": "Prabhuddha Overseas Scholarship",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/pdos"
+  },
+  "pdunwfs": {
+   "name": "Pandit Deendayal Upadhyay National Welfare Fund For Sportspersons",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pdunwfs"
+  },
+  "pfs-hsfdc": {
+   "name": "Piggery Farming Scheme (HSFDC)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/pfs-hsfdc"
+  },
+  "pgssgategpatqsaicte": {
+   "name": "Post Graduate Scholarship Scheme for GATE/GPAT Qualified Students-AICTE",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pgssgategpatqsaicte"
+  },
+  "pksk": {
+   "name": "Padhuke Kuteera Scheme Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/pksk"
+  },
+  "plisfpi": {
+   "name": "Production Linked Incentive (PLI) Scheme for Food Processing Industry",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/plisfpi"
+  },
+  "pm-yasasvitcceobcebcdnts": {
+   "name": "PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts"
+  },
+  "pmfby": {
+   "name": "Pradhan Mantri Fasal Bima Yojna (PMFBY)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pmfby"
+  },
+  "pmksypdmc": {
+   "name": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pmksypdmc"
+  },
+  "rkvyshfshc": {
+   "name": "RKVY Soil Health and Fertility - Soil Health Card",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/rkvyshfshc"
+  },
+  "samsmeisss": {
+   "name": "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME): Assistance for Interest Subsidy (Service Sector)",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/samsmeisss"
+  },
+  "sasi": {
+   "name": "Scheme For Assistance For Start Ups/ Innovation",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sasi"
+  },
+  "sby": {
+   "name": "Seva Bhoj Yojna",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/sby"
+  },
+  "sclcss": {
+   "name": "Special Credit Linked Capital Subsidy Scheme (SCLCSS) for Scheduled Caste/Scheduled Tribe",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/sclcss"
+  },
+  "sdtk": {
+   "name": "Skill Development Training Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/sdtk"
+  },
+  "sdyp": {
+   "name": "Subsidy for Disabled Young Professionals",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/sdyp"
+  },
+  "sehtmdu": {
+   "name": "Scheme for Establishment of Hi-Tech and Mini Dairy Units",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/sehtmdu"
+  },
+  "ses": {
+   "name": "Self Employment Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ses"
+  },
+  "sfasisd": {
+   "name": "Scheme for assistance for Start Ups/ Innovation: Assistance for Skill Development",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfasisd"
+  },
+  "sfasisssis": {
+   "name": "Scheme or assistance for Start Ups/ Innovation: Assistance to Startups having a Significant Impact on Society",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfasisssis"
+  },
+  "sfbotw": {
+   "name": "Subsidy for Battery Operated 2-Wheelers",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfbotw"
+  },
+  "sfestd": {
+   "name": "Scholarship for Ex-Soldier's Talented Daughters",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/sfestd"
+  },
+  "sjy": {
+   "name": "Satat Jeevikoparjan Yojana (SJY)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/sjy"
+  },
+  "slg": {
+   "name": "Stipend To Law Graduates",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/slg"
+  },
+  "so1ylm": {
+   "name": "Scheme for the Welfare of Schedule Caste Families in Fisheries Sector: Subsidy on 1st Year Lease Money",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/so1ylm"
+  },
+  "soipfsci": {
+   "name": "Intensive Fisheries Development Programme - Subsidy on Insurance Premium for Shrimp Crop Insurance",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/soipfsci"
+  },
+  "spafsg": {
+   "name": "Scheme to Provide Assistance for Setting Up Farmer Support Centers in State Market Committees and for Computerization of All Market Committees",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/spafsg"
+  },
+  "spesdp": {
+   "name": "Scheme to Provide Electric Scooter to Disabled Person",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/spesdp"
+  },
+  "srtccst": {
+   "name": "Scheme for Reimbursement of Testing and Certification Charges for Start-ups and Telecom MSEs",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/srtccst"
+  },
+  "ss-k": {
+   "name": "Santwana Scheme - Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ss-k"
+  },
+  "ssboscbpbs": {
+   "name": "Scheme for Small Business Owners of Scheduled Castes to Buy a Place of Business/Shop",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/ssboscbpbs"
+  },
+  "sseces": {
+   "name": "Scholarship for Children of Ex-Servicemen for Vocational and Technical Education",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/sseces"
+  },
+  "ssfschr": {
+   "name": "Intensive Fisheries Development Programme - Subsidy on Solar System for fish/shrimp culture",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/ssfschr"
+  },
+  "ssiemafsc": {
+   "name": "Scheme For Subsidy On Interest For Establishment Of 1 To 20 Milch Animal Farm For Scheduled Caste",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/ssiemafsc"
+  },
+  "sss": {
+   "name": "Shrama Shakthi Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/sss"
+  },
+  "ssws": {
+   "name": "Shramashakthi Special Women's Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ssws"
+  },
+  "stsess": {
+   "name": "State Talent Search Examination Scholarship Scheme",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/stsess"
+  },
+  "supk": {
+   "name": "Skill Upgradation Program Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/supk"
+  },
+  "tls-cl1mc": {
+   "name": "Term Loan Scheme- Credit Line 1 for Minority Community",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/tls-cl1mc"
+  },
+  "tlscl2mc": {
+   "name": "Term Loan Scheme- Credit Line 2 for Minority Community",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/tlscl2mc"
+  },
+  "uaebcsoe": {
+   "name": "Uniform Assistance for Economically Backward Class Students Studying in Class 1st to 8th",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/uaebcsoe"
+  },
+  "vcf-sc": {
+   "name": "Venture Capital Fund for Scheduled Castes",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/vcf-sc"
+  },
+  "vphdseitftphdc": {
+   "name": "Visvesvaraya PhD Scheme for Electronics and IT: Full Time PhD Candidates",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/vphdseitftphdc"
+  },
+  "vpls": {
+   "name": "Vrutti Protsaha Loan Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/vpls"
+  },
+  "wbedrj": {
+   "name": "Widow B.Ed Scheme-Rajasthan",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/wbedrj"
+  },
+  "wmsr": {
+   "name": "Women Merit Scholarship",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/wmsr"
+  }
+ },
+ "ran_at": "2026-12-24 18:20",
+ "reranker": true,
+ "seconds": 57,
+ "config": {
+  "keyword_ranker": "ts_rank_cd",
+  "llm_keywords": false,
+  "reranker": true,
+  "candidates": 50,
+  "hyde": true
+ },
+ "label": "15 · HyDE, with recall@20",
+ "note": "Same settings as run 14 (HyDE on), first run with Recall@20 (owner: people read about 4 pages). Recall@20 0.83 vs Recall@10 0.69: c04 1.00 (PM-GKAY #17), c03 0.60 (KCC #13, PM-Kisan #18). c06's SC student tablet scheme is still missing: meaning #79, keyword #463, and the reranker would score it 0.002 next to a smartphone question."
+}

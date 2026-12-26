@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eval set · PolicyConnect AI (local)</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { display: block; }
+  main.wrap { padding-top: 20px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 20px; }
+  .intro, .q { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+  .intro h1 { margin: 0 0 6px; font-family: 'Baloo 2', sans-serif; font-size: 30px; }
+  .intro p { margin: 4px 0; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .jump a { text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--ink); font-weight: 600; font-size: 14px; }
+  .jump a:hover { border-color: var(--green); }
+  .q-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .q-id { font-weight: 700; background: var(--ink); color: #fff; border-radius: 8px; padding: 2px 8px; font-size: 14px; }
+  .q-tests { font-weight: 600; }
+  .query { margin: 14px 0 4px; font-size: 20px; font-family: 'Baloo 2', sans-serif; line-height: 1.3; }
+  .query::before { content: "“"; color: var(--green); } .query::after { content: "”"; color: var(--green); }
+  .sq { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-s { background: var(--green-l); color: var(--green-d); border-radius: 999px; padding: 3px 10px; font-size: 14px; }
+  h3 { margin: 18px 0 8px; font-size: 16px; }
+  h3 small { font-weight: 400; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 7px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  td.g { width: 44px; }
+  td.st { width: 110px; }
+  td.sl { width: 170px; font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+  .grade { display: inline-block; min-width: 28px; text-align: center; border-radius: 8px; font-weight: 700; padding: 1px 6px; }
+  .g3 { background: var(--green); color: #fff; } .g2 { background: var(--blue-l); color: var(--blue); } .g1 { background: var(--sand); color: var(--muted); border: 1px solid var(--line); }
+  .bad { background: #FBE4E1; color: #8A1C12; } .hid { background: var(--amber-l); color: var(--amber-ink); border: 1px solid #EBD3A0; }
+  .tag-s { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--sand); }
+  .tag-s.central { background: var(--blue-l); color: var(--blue); }
+  .closed { font-size: 12px; color: #8A1C12; font-weight: 700; margin-left: 6px; }
+  .nomatch { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--amber-l); color: var(--amber-ink); font-weight: 600; }
+  .why { font-size: 13px; line-height: 18px; color: #3F4B44; margin-top: 2px; }
+  .notes { margin: 6px 0 0; padding-left: 20px; color: #3F4B44; font-size: 14px; }
+  .notes li { margin: 3px 0; }
+  .empty { color: var(--muted); font-size: 14px; margin: 0; }
+  .who { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .edit-bar { margin-top: 12px; }
+  .edit-btn { min-height: 44px; padding: 6px 14px; border-radius: 12px; border: 1.5px solid var(--green); background: #fff; color: var(--green-d); font-weight: 600; cursor: pointer; }
+  .edit-btn.primary { background: var(--green); color: #fff; }
+  .edit-btn:disabled { opacity: .6; cursor: default; }
+  .edit-btn.small { min-height: 44px; }
+  .hint { font-size: 14px; color: var(--muted); margin: 4px 0 10px; }
+  .table-wrap { overflow-x: auto; }
+  table.edit th { text-align: left; font-size: 13px; color: var(--muted); padding: 6px 8px; }
+  table.edit td { vertical-align: top; }
+  table.edit td.pos { width: 44px; color: var(--muted); font-size: 14px; }
+  table.edit tr.labelled { background: var(--green-l); }
+  table.edit select, table.edit input, table.edit textarea, .edit-actions input { font: inherit; font-size: 14px; border: 1px solid #8F887A; border-radius: 8px; padding: 6px 8px; background: #fff; color: var(--ink); }
+  table.edit select { min-height: 40px; max-width: 210px; }
+  table.edit input { width: 64px; min-height: 40px; }
+  table.edit textarea { width: 100%; min-width: 220px; resize: vertical; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .edit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .edit-actions input { min-height: 44px; width: 220px; }
+  .status { font-weight: 600; margin: 10px 0 0; }
+  .setup { background: var(--sand); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+  .setup h3 { margin: 0 0 4px; }
+  .setup ul { margin: 0; padding-left: 18px; font-size: 14px; } .setup .k { color: var(--muted); }
+  td.up { color: var(--green-d); font-weight: 700; } td.down { color: #8A1C12; font-weight: 700; }
+  table.runs td { white-space: nowrap; } table.runs td:first-child { white-space: normal; min-width: 260px; }
+  .verdict-text { font-weight: 600; background: var(--amber-l); color: var(--amber-ink); border-radius: 10px; padding: 10px 12px; }
+  #runLabel { min-height: 44px; width: 280px; font: inherit; font-size: 14px; border: 1px solid #8F887A; border-radius: 8px; padding: 6px 10px; }
+  .rh { margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; font-size: 24px; }
+  .run-sum { margin: 14px 0 8px; }
+  table.sumtbl th { text-align: left; font-size: 13px; color: var(--muted); padding: 6px 8px; }
+  .verdict { display: inline-block; font-weight: 600; font-size: 14px; border-radius: 8px; padding: 2px 8px; }
+  .verdict.ok { background: var(--green-l); color: var(--green-d); }
+  .verdict.mid { background: var(--amber-l); color: var(--amber-ink); }
+  .verdict.bad { background: #FBE4E1; color: #8A1C12; }
+  .how { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .cmpbox { margin-top: 18px; padding-top: 6px; border-top: 1px dashed var(--line); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  h4 { margin: 10px 0 6px; font-size: 15px; }
+  table.cmp td.pos { width: 40px; color: var(--muted); font-size: 14px; }
+  table.cmp td.meta { font-size: 12px; color: var(--muted); width: 150px; }
+  .grade.none { background: #fff; color: var(--muted); border: 1px dashed #b9b2a4; }
+  tr.lab-bad, tr.lab-hid { background: #FDF3F1; }
+  .reason { font-size: 13px; line-height: 18px; color: #5A3300; background: var(--amber-l); border-radius: 8px; padding: 4px 8px; margin-top: 4px; }
+  tr.after-top td { border-top: 2px solid var(--ink); }
+  .found { font-size: 13px; font-weight: 600; border-radius: 8px; padding: 1px 8px; white-space: nowrap; }
+  .found.ok { background: var(--green-l); color: var(--green-d); }
+  .found.mid { background: var(--amber-l); color: var(--amber-ink); }
+  .found.bad { background: #FBE4E1; color: #8A1C12; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/"><span class="brand-name">Happy Aspirants</span></a>
+    <span class="test-tag">Eval set</span>
+    <div class="top-actions"><a class="ghost" href="/" style="text-decoration:none;display:inline-flex;align-items:center">Back to chat</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Core eval set</h1>
+    <p>What the bot should return for <span id="nq">the</span> real test questions. Grades were drafted by Claude from each scheme's official eligibility text and reviewed by the owner; the reason for every grade is under each question.</p>
+    <p id="summary"></p>
+    <div class="legend">
+      <span><b class="grade g3">3</b> specific to the need, own state</span>
+      <span><b class="grade g2">2</b> specific, central</span>
+      <span><b class="grade g1">1</b> can help a little, or only if something they didn't say is true (minority, widow…)</span>
+      <span><b class="grade bad">✗</b> wrong: breaks a filter or closed</span>
+      <span><b class="grade hid">!</b> can't get it: its rules contradict what they said</span>
+    </div>
+    <nav class="jump" id="jump" aria-label="Questions"></nav>
+  </section>
+  <section class="intro" id="results">
+    <h2 class="rh">Results: what the bot shows vs what we expect</h2>
+    <div id="setupOut"></div>
+    <p class="hint">Runs the bot's real search for every question with the settings above and scores it. The LLM's HyDE text for each question is cached (eval/results/llm-hyde.json), so runs are comparable and cost no LLM call. Takes about a minute.</p>
+    <div class="edit-actions"><input id="runLabel" type="text" placeholder="Name this run, e.g. 5 · 60 candidates" aria-label="Name for this run">
+    <button id="runEval" class="edit-btn primary" type="button">Run eval now</button></div>
+    <div id="runOut"></div>
+  </section>
+  <section class="intro" id="experiments">
+    <h2 class="rh">Experiments: runs compared</h2>
+    <p class="hint">Every named run is saved. Change in brackets = compared with the first run (the baseline).</p>
+    <div id="runsOut"><p class="empty">Loading…</p></div>
+    <div id="summaryOut"></div>
+  </section>
+  <div id="list"><p class="empty">Loading…</p></div>
+</main>
+<script>
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "text" ? (n.textContent = v) : n.setAttribute(k, v);
+  for (const k of kids.flat()) if (k != null) n.append(k);
+  return n;
+};
+const TYPE = { 1: "Persona", 2: "Persona + need", 4: "Open question" };
+const CASTE = { "Scheduled Caste (SC)": "SC", "Scheduled Tribe (ST)": "ST", "Other Backward Class (OBC)": "OBC" };
+
+function schemeRow(slug, mark, S, why) {
+  const s = S[slug] || { name: "(not in database)", state: "?" };
+  const name = s.url ? el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.name + " ↗" }) : s.name;
+  return el("tr", {},
+    el("td", { class: "g" }, mark),
+    el("td", {}, name, s.closed ? el("span", { class: "closed", text: "closed " + s.closed }) : null,
+      why ? el("div", { class: "why", text: why }) : null),
+    el("td", { class: "st" }, el("span", { class: "tag-s" + (s.state === "Central" ? " central" : ""), text: s.state })),
+    el("td", { class: "sl", text: slug }));
+}
+
+function section(title, hint, slugs, markFor, S, why = {}) {
+  const body = slugs.length
+    ? el("table", {}, el("tbody", {}, slugs.map(sl => schemeRow(sl, markFor(sl), S, why[sl]))))
+    : el("p", { class: "empty", text: "None." });
+  return [el("h3", {}, title + " ", el("small", { text: hint })), body];
+}
+
+function question(r, S) {
+  const p = r.person;
+  const chips = [p.state, p.gender, CASTE[p.caste] || p.caste, p.student ? "Student" : "Not a student", p.occupation]
+    .filter(Boolean).map(t => el("span", { class: "chip-s", text: t }));
+  const graded = Object.entries(r.grades).sort((a, b) => b[1] - a[1]).map(([s]) => s);
+  const notes = r.notes.split(/(?<=\.)\s+/).filter(Boolean).map(t => el("li", { text: t }));
+  return el("section", { class: "q", id: r.id },
+    el("div", { class: "q-head" }, el("span", { class: "q-id", text: r.id }),
+      el("span", { class: "muted", text: TYPE[r.type] || "" }), el("span", { class: "q-tests", text: "Tests: " + r.tests })),
+    el("p", { class: "query", text: r.query }),
+    el("p", { class: "sq", text: "English search query: " + r.search_query }),
+    el("div", { class: "chips" }, chips),
+    r.expect_no_clear_match ? el("div", { class: "nomatch", text: "Expected: no scheme clearly fits. Pass = the bot says “I couldn't find a scheme that clearly matches…” and shows nothing wrong." }) : null,
+    r.expect_no_clear_match ? null : section("Should show", `${graded.length} graded, best first`, graded,
+      s => el("b", { class: "grade g" + r.grades[s], text: String(r.grades[s]) }), S, r.why),
+    section("Wrong if shown", "breaks a filter or is closed: SQL should stop these", r.must_not, () => el("b", { class: "grade bad", text: "✗" }), S, r.why),
+    section("Can't get it", "its rules contradict what the person said (tags can't stop these yet)", r.hidden_not, () => el("b", { class: "grade hid", text: "!" }), S, r.why),
+    el("h3", { text: "Notes" }), el("ul", { class: "notes" }, notes),
+    el("p", { class: "who", text: "Labelled by: " + r.labeled_by }),
+    el("div", { class: "result", id: "result-" + r.id }),
+    el("div", { class: "edit-bar" }, editButton(r.id)),
+    el("div", { class: "editor", id: "edit-" + r.id }));
+}
+
+function loadAll() {
+return fetch("/api/eval").then(r => r.json()).then(({ rows, schemes }) => {
+  const n = (k) => rows.reduce((a, r) => a + (Array.isArray(r[k]) ? r[k].length : Object.keys(r[k]).length), 0);
+  document.getElementById("summary").textContent =
+    `${rows.length} questions · ${n("grades")} graded schemes · ${n("must_not")} wrong · ${n("hidden_not")} hidden wrong`;
+  document.getElementById("jump").replaceChildren(...rows.map(r => el("a", { href: "#" + r.id, text: `${r.id} · ${r.person.state}` })));
+  document.getElementById("list").replaceChildren(el("div", { style: "display:flex;flex-direction:column;gap:20px" }, rows.map(r => question(r, schemes))));
+}).catch(e => { document.getElementById("list").replaceChildren(el("p", { class: "empty", text: "Couldn't load the eval set: " + e.message })); });
+}
+loadAll().then(() => fetch("/api/eval/last").then(r => r.ok ? r.json() : null).then(res => res && showRun(res)));
+loadRuns();
+loadSetup();
+
+async function loadSetup() {
+  const s = await fetch("/api/eval/setup").then(r => r.ok ? r.json() : null);
+  if (!s) return;
+  document.getElementById("nq").textContent = s.questions;
+  const item = (k, v) => el("li", {}, el("span", { class: "k", text: k + ": " }), el("b", { text: v }));
+  document.getElementById("setupOut").replaceChildren(el("div", { class: "setup" },
+    el("h3", { text: "Current search setup" }),
+    el("ul", {},
+      item("Intent LLM", s.llm),
+      item("Meaning search", s.embedding + (s.hyde ? " + HyDE (question + imagined ideal scheme)" : " (question only)")),
+      item("Keyword search", s.keyword_ranker + (s.llm_keywords ? " + LLM related words" : "")),
+      item("Reranker", s.reranker ? `${s.reranker} on the top ${s.candidates}; ≥ ${s.keep_above} = best matches` : "off"),
+      item("Chat shows", `${s.page_size} schemes per page, best first, then “Also worth a look”`))));
+}
+
+// ---- experiments: every named run side by side, plus the written summary --------------------
+async function loadRuns() {
+  const runs = await fetch("/api/eval/runs").then(r => r.ok ? r.json() : []);
+  const named = runs.filter(r => r.label && !r.label.startsWith("Run "));
+  const box = document.getElementById("runsOut");
+  if (!named.length) { box.replaceChildren(el("p", { class: "empty", text: "No named runs yet." })); }
+  else {
+    const base = named[0], ids = Object.keys(base.per_q);
+    const delta = (x, b) => {
+      if (x == null || b == null) return "";
+      const d = x - b; if (Math.abs(d) < 0.005) return " (=)";
+      return ` (${d > 0 ? "+" : ""}${d.toFixed(2)})`;
+    };
+    const cls = (x, b) => x == null || b == null || Math.abs(x - b) < 0.005 ? "" : x > b ? "up" : "down";
+    const rows = named.map(r => el("tr", {},
+      el("td", {}, el("b", { text: r.label }), el("div", { class: "meta", text: `${r.ran_at} · keywords: ${r.config.keyword_ranker || "?"}${r.config.llm_keywords ? " + LLM words" : ""} · reranker ${r.config.reranker ? "on" : "off"}${r.config.candidates ? " · " + r.config.candidates + " candidates" : ""}${r.config.hyde ? " · HyDE" : ""}${r.config.sub_needs ? (r.config.sub_needs_rerank === false ? " · sub-needs (search only)" : " · sub-needs") : ""}` }),
+        r.note ? el("div", { class: "why", text: r.note }) : null),
+      el("td", { class: cls(r.summary.ndcg10, base.summary.ndcg10), text: pct(r.summary.ndcg10) + (r === base ? "" : delta(r.summary.ndcg10, base.summary.ndcg10)) }),
+      el("td", { class: cls(r.summary.r10, base.summary.r10), text: pct(r.summary.r10) + (r === base ? "" : delta(r.summary.r10, base.summary.r10)) }),
+      el("td", { class: cls(r.summary.r25, base.summary.r25), text: pct(r.summary.r25) + (r === base ? "" : delta(r.summary.r25, base.summary.r25)) }),
+      el("td", { class: cls(r.summary.r_all, base.summary.r_all), text: pct(r.summary.r_all) + (r === base ? "" : delta(r.summary.r_all, base.summary.r_all)) }),
+      el("td", { text: `${(r.summary.ms / 1000).toFixed(1)} s` }),
+      el("td", { text: `${r.summary.wrong10} / ${r.summary.hidden10}` }),
+      ...ids.map(id => el("td", { class: cls(r.per_q[id]?.ndcg10, base.per_q[id]?.ndcg10), text: pct(r.per_q[id]?.ndcg10) }))));
+    box.replaceChildren(el("div", { class: "table-wrap" }, el("table", { class: "sumtbl runs" },
+      el("thead", {}, el("tr", {}, ["Run", "nDCG@10", "Recall@10", "Recall@25", "Found in list", "Search time", "Wrong / can't get", ...ids].map(h => el("th", { text: h })))),
+      el("tbody", {}, rows))));
+  }
+  const sm = await fetch("/api/eval/summary").then(r => r.ok ? r.json() : null);
+  document.getElementById("summaryOut").replaceChildren(...(sm ? [
+    el("h3", { text: sm.title }), el("p", { class: "verdict-text", text: sm.verdict }),
+    el("ul", { class: "notes" }, sm.points.map(t => el("li", { text: t })))] : []));
+}
+
+// ---- results: bot showed vs expected -------------------------------------------------------
+const pct = x => x == null ? "–" : x.toFixed(2);
+const DEEP = 25;
+const r25 = q => { const g = q.expected.filter(x => x.grade >= 2); return g.length ? g.filter(x => x.pos && x.pos <= DEEP).length / g.length : null; };
+const meanR25 = qs => { const v = qs.map(r25).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const LBL = { "3": ["3", "g3"], "2": ["2", "g2"], "1": ["1", "g1"], wrong: ["✗", "bad"], hidden: ["!", "hid"], none: ["·", "none"] };
+const LBL_TEXT = { "3": "grade 3", "2": "grade 2", "1": "grade 1", wrong: "wrong", hidden: "can't get it", none: "not graded" };
+
+function verdict(q) {
+  if (q.expect_no_clear_match) return q.no_match ? ["ok", "Said nothing clearly matches, as expected."] : ["bad", "Should have said nothing clearly matches."];
+  const bad = q.wrong10.length + q.hidden10.length;
+  if (q.ndcg10 >= 0.85 && !bad) return ["ok", "Good: the expected schemes are at the top."];
+  if (q.ndcg10 >= 0.7) return ["mid", "Okay: most expected schemes show, but some are low or missing."];
+  return ["bad", "Weak: important schemes are low or missing."];
+}
+
+function showRun(res) {
+  const S = res.schemes, sm = res.summary;
+  const head = el("p", { class: "run-sum" },
+    `Run ${res.ran_at} · reranker ${res.reranker ? "on" : "off"} · ${res.seconds ?? "?"} s — `,
+    el("b", { text: `mean nDCG@10 ${pct(sm.ndcg10)}` }), ` · recall@10 ${pct(sm.r10)} · recall@25 ${pct(meanR25(res.questions))} · wrong ${sm.wrong10} · can't-get ${sm.hidden10} · no-match check ${sm.no_match_ok}/${sm.n}`);
+  const rows = res.questions.map(q => {
+    const [cls, txt] = verdict(q);
+    return el("tr", {},
+      el("td", {}, el("a", { href: "#" + q.id, text: q.id })),
+      el("td", { text: q.person.state }),
+      el("td", { text: pct(q.ndcg10) }), el("td", { text: pct(q.r10) }), el("td", { text: pct(r25(q)) }),
+      el("td", { text: String(q.wrong10.length) }), el("td", { text: String(q.hidden10.length) }),
+      el("td", {}, el("span", { class: "verdict " + cls, text: txt })));
+  });
+  const tbl = el("div", { class: "table-wrap" }, el("table", { class: "sumtbl" },
+    el("thead", {}, el("tr", {}, ["Q", "State", "nDCG@10", "Recall@10", "Recall@25", "Wrong", "Can't get", "In plain words"].map(h => el("th", { text: h })))),
+    el("tbody", {}, rows)));
+  const how = el("details", { class: "how" }, el("summary", { text: "What do these numbers mean?" }),
+    el("ul", {}, el("li", { text: "nDCG@10 (0–1): are the best schemes near the top? 1 = the expected order exactly." }),
+      el("li", { text: "Recall@10: share of the grade 2–3 schemes that appear in the top 10 (the first 2 pages)." }),
+      el("li", { text: "Recall@25: the same for the top 25 (5 pages of 5): about as far as people read." }),
+      el("li", { text: "Wrong: schemes that break a filter or are closed, in the top 10 (must be 0)." }),
+      el("li", { text: "Can't get: schemes whose rules contradict what the person said, in the top 10." }),
+      el("li", { text: "Found in list (in the comparison table): share of grade 2–3 schemes shown anywhere, even on a later page." })));
+  document.getElementById("runOut").replaceChildren(head, tbl, how);
+  res.questions.forEach(q => { const box = document.getElementById("result-" + q.id); if (box) box.replaceChildren(compare(q, S)); });
+}
+
+function nameCell(slug, S) {
+  const s = S[slug] || { name: slug };
+  return el("td", {}, s.url ? el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.name + " ↗" }) : s.name,
+    el("div", { class: "meta", text: (s.state || "") + " · " + slug }));
+}
+
+const STEP = 10;  // rows the compare list adds per "Show more"
+
+function shownRow(x, S) {
+  const [b, c] = LBL[x.label];
+  return el("tr", { class: "lab-" + c + (x.pos === STEP + 1 ? " after-top" : "") },
+    el("td", { class: "pos", text: "#" + x.pos }),
+    el("td", { class: "g" }, el("b", { class: "grade " + c, title: LBL_TEXT[x.label], text: b })),
+    nameCell(x.slug, S),
+    el("td", { class: "meta", text: (x.tier === "best" ? "Best match" : "Also worth a look") + (x.score != null ? " · " + x.score.toFixed(2) : "") }));
+}
+
+function compare(q, S) {
+  const [cls, txt] = verdict(q);
+  // the bot's whole list (older saved runs kept only the top 10), 10 rows at a time
+  const tbody = el("tbody", {});
+  let n = 0;
+  const more = el("button", { type: "button", class: "edit-btn small" });
+  const showMore = () => {
+    q.shown.slice(n, n + STEP).forEach(x => tbody.append(shownRow(x, S)));
+    n = Math.min(n + STEP, q.shown.length);
+    const left = q.shown.length - n;
+    more.hidden = left <= 0;
+    more.textContent = `Show ${Math.min(STEP, left)} more (${left} left)`;
+  };
+  more.addEventListener("click", showMore);
+  showMore();
+  const graded = q.shown.filter(x => x.label !== "none").length;
+  const shown = el("div", {}, el("table", { class: "cmp" }, tbody), more);
+  const expected = q.expected.length ? el("table", { class: "cmp" }, el("tbody", {}, q.expected.map(x => {
+    const where = x.pos == null ? "not shown at all" : x.pos <= 10 ? "shown at #" + x.pos : "shown at #" + x.pos + " (below top 10)";
+    const ok = x.pos != null && x.pos <= 10;
+    const name = nameCell(x.slug, S);
+    if (x.reason) name.append(el("div", { class: "reason", text: "Why: " + x.reason }));
+    return el("tr", {},
+      el("td", { class: "g" }, el("b", { class: "grade g" + x.grade, text: String(x.grade) })),
+      name,
+      el("td", {}, el("span", { class: "found " + (ok ? "ok" : x.pos == null ? "bad" : "mid"), text: where })));
+  }))) : el("p", { class: "empty", text: "No graded schemes: the right answer is “nothing clearly matches”." });
+  const found = q.expected.filter(x => x.pos != null).length;
+  return el("div", { class: "cmpbox" },
+    el("h3", {}, "Latest run ", el("small", { text: `nDCG@10 ${pct(q.ndcg10)} · recall@10 ${pct(q.r10)} · recall@25 ${pct(r25(q))} · found in list ${found} of ${q.expected.length} · wrong ${q.wrong10.length} · can't get ${q.hidden10.length}` })),
+    el("p", { class: "verdict " + cls, text: txt }),
+    el("div", { class: "cols" },
+      el("div", {}, el("h4", { text: `What the bot showed (all ${q.shown.length}, ${graded} of them graded)` }),
+        el("p", { class: "hint", text: "nDCG and recall@10 look at the top 10 (above the line); recall@25 looks at the first 5 pages." }), shown),
+      el("div", {}, el("h4", { text: "What we expected (graded)" }), expected)));
+}
+
+document.getElementById("runEval").addEventListener("click", async e => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = "Running… (about a minute)";
+  try {
+    const label = document.getElementById("runLabel").value.trim();
+    const r = await fetch("/api/eval/run?label=" + encodeURIComponent(label), { method: "POST" });
+    if (!r.ok) throw new Error("server said " + r.status);
+    showRun(await r.json());
+    loadRuns();
+  } catch (err) {
+    document.getElementById("runOut").replaceChildren(el("p", { class: "status", text: "Run failed: " + err.message }));
+  } finally { b.disabled = false; b.textContent = "Run eval now"; }
+});
+
+// ---- edit mode: grade what the bot shows, save into eval/golden_core5.jsonl ----------------
+const LABELS = [["none", "— not graded"], ["3", "3 · best (own state)"], ["2", "2 · good (central)"], ["1", "1 · can help / only if…"],
+                ["wrong", "✗ wrong (filter/closed)"], ["hidden", "! can't get it (contradicts them)"]];
+
+function editButton(qid) {
+  const b = el("button", { class: "edit-btn", type: "button", text: "Grade the bot's results" });
+  b.addEventListener("click", () => openEditor(qid, b));
+  return b;
+}
+
+function editRow(it) {
+  const sel = el("select", { "aria-label": "Grade for " + it.name }, LABELS.map(([v, t]) => {
+    const o = el("option", { value: v, text: t }); if (v === it.label) o.selected = true; return o; }));
+  const pr = el("input", { type: "number", min: "1", max: "50", inputmode: "numeric", "aria-label": "Expected position for " + it.name,
+                           placeholder: "–", value: it.priority ?? "" });
+  const why = el("textarea", { rows: "2", "aria-label": "Reason for " + it.name, placeholder: "Why this grade?" });
+  why.value = it.reason || "";
+  const tr = el("tr", { "data-slug": it.slug, class: it.label !== "none" ? "labelled" : "" },
+    el("td", { class: "pos", text: it.pos ? "#" + it.pos : "—" }),
+    el("td", {},
+      it.url ? el("a", { href: it.url, target: "_blank", rel: "noopener", text: it.name + " ↗" }) : el("span", { text: it.name }),
+      el("div", { class: "meta", text: `${it.state} · ${it.tier === "best" ? "Best matches" : it.tier === "extra" ? "Also worth a look" : "not shown by the bot"}`
+                                     + (it.score != null ? ` · reranker ${it.score.toFixed(2)}` : "") + ` · ${it.slug}` })),
+    el("td", {}, sel), el("td", {}, pr), el("td", {}, why));
+  sel.addEventListener("change", () => tr.classList.toggle("labelled", sel.value !== "none"));
+  return tr;
+}
+
+async function openEditor(qid, btn) {
+  const box = document.getElementById("edit-" + qid);
+  btn.disabled = true; btn.textContent = "Running the bot's search… (about 10 s)";
+  try {
+    const r = await fetch(`/api/eval/${qid}/results`);
+    if (!r.ok) throw new Error(`server said ${r.status}`);
+    const data = await r.json();
+    const tbody = el("tbody", {}, data.items.map(editRow));
+    const status = el("p", { class: "status", role: "status" });
+    const addInput = el("input", { type: "text", placeholder: "scheme slug, e.g. kcc", "aria-label": "Add a scheme the bot missed, by slug" });
+    const addBtn = el("button", { type: "button", class: "edit-btn small", text: "Add scheme" });
+    addBtn.addEventListener("click", async () => {
+      const slug = addInput.value.trim(); if (!slug) return;
+      if (tbody.querySelector(`tr[data-slug="${CSS.escape(slug)}"]`)) { status.textContent = slug + " is already in the list."; return; }
+      const s = await fetch("/api/scheme/" + encodeURIComponent(slug));
+      if (!s.ok) { status.textContent = "No scheme with slug " + slug; return; }
+      const d = await s.json();
+      tbody.append(editRow({ slug, name: d.name, state: d.state || "Central", url: d.url, pos: null, tier: "not shown", score: null, label: "none", reason: "", priority: null }));
+      addInput.value = ""; status.textContent = "Added " + d.name + " at the bottom.";
+    });
+    const save = el("button", { type: "button", class: "edit-btn primary", text: "Save to eval set" });
+    save.addEventListener("click", async () => {
+      const labels = {};
+      tbody.querySelectorAll("tr").forEach(tr => {
+        const [sel, pr, why] = [tr.querySelector("select"), tr.querySelector("input"), tr.querySelector("textarea")];
+        labels[tr.dataset.slug] = { label: sel.value, reason: why.value, priority: pr.value ? Number(pr.value) : null };
+      });
+      save.disabled = true; status.textContent = "Saving…";
+      const res = await fetch(`/api/eval/${qid}/labels`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ labels }) });
+      const out = await res.json().catch(() => ({}));
+      save.disabled = false;
+      if (!res.ok) { status.textContent = "Not saved: " + (out.detail || res.status); return; }
+      status.textContent = `Saved ✓ ${Object.keys(out.grades).length} graded, ${out.must_not.length} wrong, ${out.hidden_not.length} hidden wrong.`;
+      setTimeout(() => loadAll().then(() => fetch("/api/eval/last").then(r => r.ok ? r.json() : null).then(res => res && showRun(res))).then(() => document.getElementById(qid)?.scrollIntoView()), 900);
+    });
+    box.replaceChildren(
+      el("h3", {}, "Grade the bot's results ", el("small", { text: `${data.items.length} schemes · search took ${data.ms} ms` + (data.no_match ? " · the bot said nothing clearly matches" : "") })),
+      el("p", { class: "hint", text: "Pick a grade for each scheme, add a reason for every one you grade, and optionally the position you expect (1 = top). Only Save writes the file." }),
+      el("div", { class: "table-wrap" }, el("table", { class: "edit" },
+        el("thead", {}, el("tr", {}, ["#", "Scheme", "Grade", "Position", "Reason"].map(h => el("th", { text: h })))), tbody)),
+      el("div", { class: "edit-actions" }, addInput, addBtn, save), status);
+    btn.textContent = "Grading below";
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Grade the bot's results";
+    box.replaceChildren(el("p", { class: "status", text: "Couldn't run the search: " + e.message }));
+  }
+}
+
+</script>
+</body>
+</html>

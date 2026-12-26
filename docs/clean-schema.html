@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean scheme record explained</title>
+<meta name="claude:search" content="A plain-language guide to the clean scheme record of a learning project about Indian government schemes. Shows where each field comes from (three myScheme sources), what the cleaning step changes, a field-by-field walk through one real scheme, a glossary of terms, and how each part will be used for notifications, eligibility checks and the chatbot. Reads like a data dictionary with a pipeline diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6170,#a3a7b8);--line:light-dark(#e3e5ec,#262839);--soft:light-dark(#f3f4f8,#161827);--acc:light-dark(#1d2bd8,#8f99ff);--acc2:light-dark(#e8eaff,#1c2150);--warn:light-dark(#a3470b,#f0a36b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px;margin-top:1.4em}
+p,li{max-width:72ch}a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--acc2);outline:none}
+.scroll{overflow-x:auto}
+.lead{font-size:19px;color:var(--mute);max-width:64ch}
+.flow{display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,.8fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:28px}
+.col{display:grid;gap:8px}
+.box{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4}
+.box b{display:block;font-size:15px}.box code{font-size:12.5px}
+.box.mid{background:var(--acc);color:#fff;text-align:center;padding:22px 14px}.box.mid small{color:#dfe2ff}
+.arrow{font-size:28px;color:var(--mute);text-align:center}
+@media(max-width:800px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.card h3{margin-top:0;font-size:19px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td:first-child{white-space:nowrap}td:first-child code{font-weight:600}
+tr.grp td{background:var(--acc2);color:var(--acc);font-weight:600;font-size:14px;padding-block:6px}
+code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{font-size:13px;background:var(--soft);padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.ba h4{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:600}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--acc2);color:var(--acc)}
+.tag.warn{background:light-dark(#fbeee3,#3a2414);color:var(--warn)}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 18px;margin:0}
+dt{font-weight:600}dd{margin:0;color:var(--ink)}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}}
+.small{font-size:13.5px;color:var(--mute)}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--soft);border-radius:10px;padding:12px 14px 12px 52px;position:relative;max-width:none}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;font-size:14px;display:grid;place-items:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:8px}.stack tr.grp td::before{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:72px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>The clean scheme record, explained</h1>
+  <p class="lead">For every government scheme we keep one tidy JSON file. It's built from three places on myScheme, by a local script with no AI. This page shows where each field comes from, what cleaning changes, and how the app will use it. The running example is one real scheme: <b>Annal Ambedkar Business Champions Scheme</b> (<code>aabcs</code>, Tamil Nadu).</p>
+  <div class="flow" aria-label="Where the record comes from">
+    <div class="col">
+      <div class="box"><b>1 · Scheme details API</b>Text, department, category, FAQs, documents<br><code>/api/apisetu/schemes?slug=aabcs</code></div>
+      <div class="box"><b>2 · Search API</b>Filter tags: gender, caste, age, state…<br><code>/api/apisetu/search/schemes</code></div>
+      <div class="box"><b>3 · Eligibility checker page</b>The Yes/No questions<br><code>rules.myscheme.gov.in/…/aabcs</code></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box mid"><b>scripts/clean.py</b><small>Runs on our laptop. No network, no AI, raw files untouched.</small></div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="box"><b>aabcs.json</b>The clean record: what the app reads</div>
+      <div class="box"><b>aabcs.md</b>The same scheme as a readable page</div>
+      <div class="box"><b>_chunks.jsonl</b>Pieces for the chatbot <span class="tag warn">format not decided</span></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:18px">Status: 5,264 schemes cleaned into <code>Documents/SchemesCleanAll/</code>. 3,646 of them have checker questions.</p>
+</div></header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#sources">Sources</a><a href="#cleaning">What cleaning does</a><a href="#fields">Every field</a><a href="#questions">Checker questions</a><a href="#use">How we'll use it</a><a href="#limits">Limits</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<section class="band alt" id="sources"><div class="wrap">
+  <h2>Three sources, because no single one has everything</h2>
+  <div class="cols">
+    <div class="card"><h3>1 · Scheme details API</h3>
+      <p>The same data myScheme's own scheme page loads. We make three calls per scheme:</p>
+      <pre>GET /api/apisetu/schemes?slug=aabcs&amp;lang=en
+GET /api/apisetu/schemes/&lt;id&gt;/documents?lang=en
+GET /api/apisetu/schemes/&lt;id&gt;/faqs?lang=en</pre>
+      <p>Gives: name, state, department, categories, tags, all the text sections, FAQs, documents. <b>Doesn't give:</b> age, gender or caste tags.</p>
+      <p class="small">Command: <code>myscheme.py fetch-all</code> → <code>Documents/SchemasAll/aabcs.json</code></p></div>
+    <div class="card"><h3>2 · Search API</h3>
+      <p>The data behind the filters on <a href="https://www.myscheme.gov.in/search">myscheme.gov.in/search</a>.</p>
+      <pre>GET /api/apisetu/search/schemes?lang=en
+    &amp;q=[{"identifier":"caste","value":"Scheduled Caste (SC)"}]
+    &amp;from=0&amp;size=100</pre>
+      <p>We ask "which schemes match <i>caste = SC</i>?", "…<i>gender = Female</i>?" and so on for every filter value, then flip the lists around: aabcs appeared under SC and ST, so its caste is <code>[SC, ST]</code>. Age and state come with every search result.</p>
+      <p class="small">Command: <code>myscheme.py fetch-filters</code> → <code>_filters.json</code></p></div>
+    <div class="card"><h3>3 · Eligibility checker page</h3>
+      <p>The "Check Eligibility" form on myScheme. Its HTML carries the whole question tree as JSON (inside <code>__NEXT_DATA__</code>).</p>
+      <pre>GET https://rules.myscheme.gov.in/en/check-eligibility/aabcs</pre>
+      <p>We save only the questions. The endpoint that returns the verdict refuses direct calls, and we don't call it. So <b>which answer passes is not known</b>.</p>
+      <p class="small">Command: <code>myscheme.py fetch-questions</code> → <code>_eligibility/aabcs.json</code></p></div>
+  </div>
+  <p class="small" style="margin-top:16px">Every fetch is polite: one request every 2 seconds, retries with waits, and it resumes where it stopped. About 16,000 + 5,300 requests in total.</p>
+</div></section>
+
+<section class="band" id="cleaning"><div class="wrap">
+  <h2>What cleaning changes</h2>
+  <p>Raw files are built for myScheme's website. Cleaning makes them easy and safe for our app. The raw files are never changed, so we can always clean again.</p>
+  <ol class="steps">
+    <li><b>Label/value pairs become plain words.</b> Raw <code>{"label": "Tamil Nadu", "value": 33}</code> becomes <code>"Tamil Nadu"</code>.</li>
+    <li><b>Fixed lists are checked.</b> Values like state, category and benefit type must be from a known list (an <i>enum</i>). A value we've never seen is kept, marked as <i>Other</i>, and listed in <code>_new_values.json</code> for review. Nothing is dropped. Today that list is empty.</li>
+    <li><b>Each text section is kept once, as Markdown.</b> myScheme stores each section twice: as an editor tree and as an auto-made Markdown copy that sometimes glues list items together (about 4% of schemes). We build Markdown from the tree, which is the original. We also fix <code>&amp;quot;</code>-style codes, stray <code>&lt;br&gt;</code> and empty bullets.</li>
+    <li><b>Filter tags are attached</b> from source 2, as <code>filters</code>.</li>
+    <li><b>The question tree becomes a flat list</b> from source 3, as <code>eligibility_questions</code>. Glossary marks like <code>$%SHG%$</code> are removed, and true/false answers are written as <code>"true"</code>/<code>"false"</code>.</li>
+    <li><b>Three outputs are written:</b> <code>.json</code> (for the app), <code>.md</code> (for people) and chunks (for the chatbot).</li>
+  </ol>
+  <h3>Before → after, for one value and one section</h3>
+  <div class="ba">
+    <div><h4>Raw (from the API)</h4><pre>"state": {"label": "Tamil Nadu", "value": 33}
+"eligibilityDescription": [{"children": [{"children": [
+  {"children": [{"text": "The applicant should be
+    a resident of the State of Tamil Nadu."}],
+   "type": "list_item"}, …</pre></div>
+    <div><h4>Clean (our record)</h4><pre>"state": "Tamil Nadu"
+"eligibility": "1. The applicant should be a
+  resident of the State of Tamil Nadu.
+2. The beneficiaries shall be persons
+  belonging to SC/ST communities. …"</pre></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="fields"><div class="wrap">
+  <h2>Every field, with aabcs as the example</h2>
+  <p class="small">Source: <b>D</b> = scheme details API, <b>S</b> = search API, <b>C</b> = checker page, <b>us</b> = added by our script.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Field</th><th>What it means</th><th>aabcs value</th><th>From</th></tr></thead>
+    <tbody id="fieldRows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap">
+  <h2>The checker questions: a tree turned into a list</h2>
+  <p>myScheme stores the form as a tree: "if the answer to A is Yes, ask B". We flatten it in asking order, so every follow-up comes after the question that reveals it. For aabcs:</p>
+  <ol id="qList"></ol>
+  <p class="small"><code>[profile: state]</code> means the user's profile can answer it, so the chatbot doesn't need to ask. Matching is a keyword rule, no AI.</p>
+  <h3>Each question's fields</h3>
+  <dl>
+    <dt><code>id</code></dt><dd>myScheme's name for the question, e.g. <code>areYou</code>. Used to link follow-ups.</dd>
+    <dt><code>question</code></dt><dd>The text shown to the user.</dd>
+    <dt><code>type</code> / <code>options</code></dt><dd>The kind of answer and the choices: almost always Yes/No. 404 questions are true/false, and a few have other choices (Male/Female, Rural/Urban).</dd>
+    <dt><code>required</code></dt><dd>Whether the form insists on an answer.</dd>
+    <dt><code>shown_if</code></dt><dd>When to ask it: <code>{"areYou": "Yes"}</code> means "only if the answer to <i>areYou</i> was Yes". <code>null</code> means it's a first question.</dd>
+    <dt><code>profile_field</code></dt><dd>Which profile fact answers it: gender, age, state, bpl, student, disability, caste, marital_status or occupation. About 26% of questions match one.</dd>
+    <dt><code>pass_answer</code></dt><dd>The answer that keeps you eligible. myScheme doesn't publish this (its verdict is computed on its server), so we <b>infer it from the tree</b>: the answer that leads to a follow-up question. Filled for 71% of questions; empty on the last question of a scheme and where answers branch. A heuristic, not official.</dd>
+    <dt><code>notes</code></dt><dd>Hint lines myScheme shows under a question, e.g. "Class 10 applicants: 50% in Class 9".</dd>
+  </dl>
+  <p class="small">Empty list <code>[]</code> = the scheme has no checker (1,623 schemes). <code>null</code> = questions not fetched.</p>
+</div></section>
+
+<section class="band alt" id="use"><div class="wrap">
+  <h2>How the project will use the record</h2>
+  <div class="cols">
+    <div class="card"><h3>Notifications</h3><p>Match the user's profile against <code>filters</code> and <code>beneficiary_states</code>: a Tamil Nadu SC user aged 30 matches aabcs. Plain data comparison, no AI. The tags are only "probably relevant", not proof.</p></div>
+    <div class="card"><h3>Eligibility check</h3><p>Go through <code>eligibility_questions</code> in order. Answer what we can from the profile (<code>profile_field</code>), ask the rest in chat, and show "N of M conditions met". Then a <b>Confirm on myScheme</b> button (<code>eligibility_check_url</code>) opens myScheme's own form, where the user gets the official "may be eligible". The final word stays with the department.</p></div>
+    <div class="card"><h3>Chatbot about one scheme</h3><p>Proposed: send the whole clean scheme (description, benefits, eligibility, FAQs…) to the LLM, which answers only from it and cites the section.</p></div>
+    <div class="card"><h3>Questions across schemes</h3><p>"Which loans exist for SC entrepreneurs?" needs search over all schemes. <span class="tag warn">On hold</span> Chunking and similarity search are not decided yet.</p></div>
+    <div class="card"><h3>Keeping data fresh</h3><p>Re-fetch later and compare <code>content_hash</code>: only schemes whose content really changed get reprocessed.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap">
+  <h2>What to keep in mind</h2>
+  <ul>
+    <li><b>Filter tags are myScheme's editors' labels</b>, not checked facts. Some don't match the text: rpkpcy's tag says age 13–45, but its text has no age limit.</li>
+    <li><b>Text, tags and checker can disagree.</b> rcmrf-mh's checker asks "income ≤ ₹2 lakh", while its FAQ says income should be <i>above</i> 2 lakh. For aabcs they agree: Tamil Nadu, SC/ST, up to 55.</li>
+    <li><b><code>false</code> on a flag means "not tagged as specially for"</b>, not "not allowed". An empty list means "no tag".</li>
+    <li><b>Some fields are often empty</b>, like <code>ministry</code> and <code>scheme_type</code> for state schemes (4,497 of 5,264 are state schemes).</li>
+    <li><b><code>definitions</code> is still raw</b> (the editor tree, not Markdown), in 241 schemes. These are the glossary terms behind the <code>$%…%$</code> marks.</li>
+    <li><b>myScheme labels can look odd.</b> aabcs is a subsidy, but its <code>benefit_type</code> is "In Kind" because that's how myScheme tags it. We copy it, we don't judge it.</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <dl id="gloss"></dl>
+</div></section>
+
+<footer class="band"><div class="wrap small">
+  Code: <code>scripts/myscheme.py</code> (fetching), <code>schemes/record.py</code> (the record), <code>scripts/clean.py</code> (cleaning). Part of the PolicyConnect AI design notes. Data from myScheme, December 2026.
+</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F = [
+  ["Identity"],
+  ["id", "myScheme's internal id for the scheme.", "64de0855…6094", "D"],
+  ["slug", "Short name used in URLs and our file names.", "aabcs", "D"],
+  ["url", "The scheme's page on myScheme.", "myscheme.gov.in/schemes/aabcs", "D"],
+  ["name / short_title", "Full name and short form.", "Annal Ambedkar Business Champions Scheme / Aabcs", "D"],
+  ["Who runs it"],
+  ["level", "Central (Government of India) or state.", "state", "D"],
+  ["state", "The state that runs it; empty for central schemes.", "Tamil Nadu", "D"],
+  ["ministry / department", "Who owns the scheme. State schemes often have no ministry.", "– / MSME Department", "D"],
+  ["implementing_agency", "Who actually delivers it.", "MSME Department, Govt of Tamil Nadu", "D"],
+  ["What kind of scheme"],
+  ["scheme_type", "Only for central schemes: Central Sector or Centrally Sponsored.", "null", "D"],
+  ["scheme_for / target_beneficiaries", "Who applies: an individual, a family, a group, an institution.", "Individual", "D"],
+  ["categories", "myScheme's main topic. Same as the Scheme Category search filter.", "Business & Entrepreneurship", "D"],
+  ["sub_categories", "Finer topics inside the category. Not a search filter.", "Start-up / entrepreneurship; Loan", "D"],
+  ["tags", "Free keywords myScheme added.", "Ambedkar, SC, ST, Loan, Subsidy, MSME…", "D"],
+  ["benefit_type", "Cash, In Kind or Composite (myScheme's label).", "In Kind", "D"],
+  ["dbt", "Is money paid by Direct Benefit Transfer to a bank account?", "false", "D"],
+  ["open_date / close_date", "When applications open and close, if known.", "2023-04-01 / –", "D"],
+  ["Text sections (Markdown)"],
+  ["brief_description", "One-line summary.", "“The scheme … was launched by the MSME Department…”", "D"],
+  ["description", "Full details.", "35% capital subsidy, 6% interest subvention…", "D"],
+  ["benefits", "What you get.", "35% subsidy up to ₹1.5 crore; 6% interest subvention", "D"],
+  ["eligibility", "Who can apply, in words.", "TN resident, SC/ST, 100% SC/ST-owned, age up to 55…", "D"],
+  ["exclusions", "Who can't.", "(empty)", "D"],
+  ["documents_required", "Papers to keep ready.", "Aadhaar, PAN, caste certificate…", "D"],
+  ["application", "How to apply: one entry per mode (Online/Offline), with steps.", "Online: 5 steps on msmeonline.tn.gov.in", "D"],
+  ["faqs", "Questions and answers.", "15 FAQs", "D"],
+  ["references", "Official links: guidelines, website.", "Official Website, Guideline PDF", "D"],
+  ["definitions", "Glossary terms used in the text. Still raw.", "(none)", "D"],
+  ["Filter tags"],
+  ["filters.gender / caste / residence / marital_status / employment_status / occupation", "The search page's dropdown filters. \"All\" = open to everyone; [] = no tag.", "caste: SC, ST · others: All / Both · occupation: []", "S"],
+  ["filters.age", "Age range per group: gte = at least, lte = at most.", "SC: 18–55, ST: 18–55", "S"],
+  ["filters.beneficiary_states", "The search page's State filter: who the scheme is for.", "Tamil Nadu", "S"],
+  ["filters.minority … student", "Yes/No filters: true = tagged as specially for that group.", "all false", "S"],
+  ["Checker and bookkeeping"],
+  ["eligibility_questions", "The checker's questions in asking order (see below).", "8 questions", "C"],
+  ["eligibility_check_url", "Link to myScheme's own Check Eligibility form, for a \"Confirm on myScheme\" button. Empty if the scheme has no checker.", "rules.myscheme.gov.in/en/check-eligibility/aabcs", "us"],
+  ["fetched_at", "When we downloaded it.", "2026-12-17", "us"],
+  ["incomplete_sections", "Sections that failed to download, if any.", "[]", "us"]
+];
+document.getElementById('fieldRows').innerHTML = F.map(r => r.length === 1
+  ? `<tr class="grp"><td colspan="4">${esc(r[0])}</td></tr>`
+  : `<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+const Q = [
+  ["Are you a resident of Tamil Nadu?", "", "state"],
+  ["Are you an entrepreneur?", "if previous = Yes", ""],
+  ["Do you belong to the Scheduled Caste or Scheduled Tribe community?", "if previous = Yes", "caste"],
+  ["Are you under 55 years old?", "if previous = Yes", "age"],
+  ["Is your enterprise fully owned by you?", "if previous = Yes", ""],
+  ["Is your enterprise involved in manufacturing or services activities?", "if previous = Yes", ""],
+  ["Is your business/project related to trading?", "if previous = No", ""],
+  ["Does your business/project exceed the assistance threshold of the UYEGP?", "if previous = Yes", ""]
+];
+document.getElementById('qList').innerHTML = Q.map(([q, c, p]) =>
+  `<li>${esc(q)}${c ? ` <span class="small">(${esc(c)})</span>` : ''}${p ? ` <span class="tag">profile: ${esc(p)}</span>` : ''}</li>`).join('');
+
+const G = [
+  ["API", "A web address that returns data (JSON) for programs, instead of a page for people."],
+  ["JSON", "A text format for structured data: { \"name\": \"value\" } and [lists]."],
+  ["Raw file", "Exactly what myScheme returned. Never edited, so cleaning can always be redone."],
+  ["Slug", "A short, URL-safe name for a scheme, like aabcs."],
+  ["Label / value pair", "myScheme's way of storing a choice: the label people read plus an internal code. We keep the label."],
+  ["Enum", "A fixed list of allowed values (e.g. the 36 states). Catches typos and makes filtering reliable."],
+  ["Other", "Our wrapper for a value that's not in the enum yet. Kept and reported, never dropped."],
+  ["Rich-text tree", "How myScheme's editor stores formatted text: nested blocks (lists, bold text, links)."],
+  ["Markdown", "Plain text with light marks: 1. for lists, **bold**, [link](url). Easy for people and LLMs to read."],
+  ["Search index", "The database behind myScheme's search page. It holds the filter tags."],
+  ["Filter / facet", "One group of choices on the search page (Gender, Caste, Age…)."],
+  ["gte / lte", "\"Greater than or equal\" / \"less than or equal\": the two ends of a range."],
+  ["__NEXT_DATA__", "A block of JSON inside the checker page's HTML that carries the question tree."],
+  ["JSON Schema", "A standard way to describe a form. myScheme uses it for the checker: properties = questions, dependencies = follow-ups."],
+  ["Flatten", "Turn the question tree into an ordered list, each follow-up with its condition (shown_if)."],
+  ["Profile field", "A fact from the user's profile (state, age, caste…) that can answer a question without asking."],
+  ["DBT", "Direct Benefit Transfer: money paid straight to the beneficiary's bank account."],
+  ["Chunk", "A small piece of a scheme (one section or one FAQ) that the chatbot's search can find."],
+  ["Metadata", "Labels attached to a chunk (state, category, filters) so search can filter before ranking."],
+  ["content_hash", "A short fingerprint of the scheme's content. It changes only when the content changes."],
+  ["Resumable / atomic write", "A long download that restarts where it stopped, and files written all at once, so a crash never leaves half a file."]
+];
+document.getElementById('gloss').innerHTML = G.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
+}
+</script>
+</body>
+</html>

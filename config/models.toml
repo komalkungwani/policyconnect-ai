@@ -1,0 +1,109 @@
+# Which models the app uses. Change `default` (or set EMBEDDING_MODEL / LLM_MODEL in the
+# environment, or pass a name in code) to switch; nothing else needs editing.
+#
+# Each embedding model gets its own vector table (scheme_vectors_<key>), so several models can
+# be stored side by side and compared. A question must be embedded with the same model as the
+# chunks it searches; the code enforces this by reading both from here.
+
+[embedding]
+default = "bge-m3"
+
+[embedding.models.bge-m3]
+provider = "sentence-transformers"   # runs locally, free
+name = "BAAI/bge-m3"
+dims = 1024
+max_tokens = 8192                    # ~6,000 words: our longest scheme fits, nothing is cut off
+query_prefix = ""
+doc_prefix = ""
+
+# Candidates to compare later (local, free). Uncomment to use.
+# [embedding.models.e5-large]
+# provider = "sentence-transformers"
+# name = "intfloat/multilingual-e5-large"
+# dims = 1024
+# max_tokens = 512
+# query_prefix = "query: "
+# doc_prefix = "passage: "
+#
+# [embedding.models.minilm]
+# provider = "sentence-transformers"
+# name = "sentence-transformers/all-MiniLM-L6-v2"
+# dims = 384
+# max_tokens = 256
+# query_prefix = ""
+# doc_prefix = ""
+
+[reranker]
+# Cross-encoder that reads the question and each candidate scheme TOGETHER and scores relevance.
+# Runs after search on the top candidates only (too slow for all schemes). Local and free.
+default = "bge-reranker-v2-m3"
+enabled = true      # set RERANK=0 in the environment to switch it off (e.g. to compare on the eval set)
+candidates = 50     # search top-N the reranker re-scores (~0.16 s per scheme). Eval 24 Dec, found-in-list: 30→0.76 (5.7 s), 45→0.80, 50→0.84 (9.3 s), 60→0.92 (10.7 s)
+keep_above = 0.10   # keep schemes scoring at least this (0..1)
+min_keep = 2        # if none pass, still show the closest 2 (labelled "closest", not "best")
+
+[reranker.models.bge-reranker-v2-m3]
+provider = "sentence-transformers"
+name = "BAAI/bge-reranker-v2-m3"   # multilingual (Hindi/Hinglish), same family as bge-m3
+max_tokens = 1024                   # reads the first ~750 words of each scheme chunk
+
+[llm]
+# The chat's language model: open-source models only, all free.
+# Default: Groq's free cloud tier (fast, nothing heavy runs on the laptop). Llama 3.3 70B was
+# retired by Groq (Dec 2026); these three are what the free key offers now. Local Ollama stays
+# available offline. Switch with LLM_MODEL=<key> in .env or the environment.
+# Keys: only the NAME of the variable is here; the key itself lives in .env (never in code).
+# Groq's model list changes: check yours with  .venv/bin/python scripts/llm_check.py
+default = "groq-gpt-oss-120b"   # best in our test (son/fisherman, no fake need, Hinglish)
+# Tried in order when the one before hits a rate limit (free tier: ~8,000 tokens/min per model)
+fallbacks = ["groq-qwen38-27b", "groq-gpt-oss-20b"]
+
+[llm.models.groq-qwen38-27b]
+provider = "openai"                 # Groq speaks the OpenAI API format
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+name = "qwen/qwen3.8-27b"
+
+[llm.models.groq-gpt-oss-120b]
+provider = "openai"
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+name = "openai/gpt-oss-120b"
+
+[llm.models.groq-gpt-oss-20b]
+provider = "openai"
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+name = "openai/gpt-oss-20b"
+
+[llm.models.qwen35-9b]
+provider = "ollama"                 # local: http://localhost:11434 (heavy on a 16 GB laptop)
+name = "qwen3.5:9b"                 # tested: ~2-6 s per intent, got Hinglish + "son" right
+
+[llm.models.qwen35-4b]
+provider = "ollama"
+name = "qwen3.5:4b"                 # lighter, but mixed up son/daughter in a test
+
+# Paid (Anthropic API): not enabled; needs approval and a key before use.
+# [llm.models.claude-sonnet-5-5]
+# provider = "anthropic"
+# name = "claude-sonnet-5-5"
+
+[tagging]
+# One-time offline pass: Claude reads each scheme's eligibility text and lists the conditions our
+# filters can't see (scripts/tag_conditions.py). Paid Anthropic API, approved by the owner on
+# 2026-12-24 for this job. The key is read by the SDK from ANTHROPIC_API_KEY (.env) or `ant auth login`.
+model = "claude-haiku-5-5"
+price_in_per_m = 0.10        # USD per million input tokens (prompts under 100K tokens)
+price_out_per_m = 0.50       # USD per million output tokens
+max_dollars = 3.0            # the script stops before spending more than this
+workers = 6                  # parallel requests
+
+[search]
+# Keyword half of hybrid search. "ts_rank_cd": Postgres's own ranking (every word weighs the same).
+# "bm25": rare words weigh more (IDF), long texts are dampened. Override with KEYWORD_RANKER=...
+keyword_ranker = "bm25"
+# Add the intent LLM's related words ("smartphone" → "tablet", "mobile phone") to keyword search.
+llm_keywords = false
+# HyDE: the intent LLM imagines the ideal scheme for the need; meaning search uses question + that text.
+hyde = true

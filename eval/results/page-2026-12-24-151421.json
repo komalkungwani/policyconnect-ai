@@ -1,0 +1,1397 @@
+{
+ "summary": {
+  "ndcg10": 0.758,
+  "r10": 0.675,
+  "wrong10": 0,
+  "hidden10": 2,
+  "no_match_ok": 6,
+  "n": 6
+ },
+ "questions": [
+  {
+   "id": "c01",
+   "ndcg10": 0.8865028630206928,
+   "r10": 0.75,
+   "r_best": 0.75,
+   "wrong10": [],
+   "hidden10": [],
+   "no_match_ok": true,
+   "n_best": 24,
+   "n_extra": 6,
+   "ms": 5771,
+   "missed_good": [
+    "mcfnsfdc",
+    "vcf-sc"
+   ],
+   "top10": [
+    "us",
+    "issscste",
+    "ssws",
+    "cbssc-msy",
+    "kssk",
+    "ads",
+    "dlbe",
+    "cbssc-tl",
+    "cegssc",
+    "ssmm"
+   ],
+   "shown": [
+    {
+     "slug": "us",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.876,
+     "label": "3"
+    },
+    {
+     "slug": "issscste",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.85,
+     "label": "3"
+    },
+    {
+     "slug": "ssws",
+     "pos": 3,
+     "tier": "best",
+     "score": 0.777,
+     "label": "3"
+    },
+    {
+     "slug": "cbssc-msy",
+     "pos": 4,
+     "tier": "best",
+     "score": 0.749,
+     "label": "2"
+    },
+    {
+     "slug": "kssk",
+     "pos": 5,
+     "tier": "best",
+     "score": 0.71,
+     "label": "1"
+    },
+    {
+     "slug": "ads",
+     "pos": 6,
+     "tier": "best",
+     "score": 0.699,
+     "label": "none"
+    },
+    {
+     "slug": "dlbe",
+     "pos": 7,
+     "tier": "best",
+     "score": 0.667,
+     "label": "3"
+    },
+    {
+     "slug": "cbssc-tl",
+     "pos": 8,
+     "tier": "best",
+     "score": 0.583,
+     "label": "none"
+    },
+    {
+     "slug": "cegssc",
+     "pos": 9,
+     "tier": "best",
+     "score": 0.552,
+     "label": "2"
+    },
+    {
+     "slug": "ssmm",
+     "pos": 10,
+     "tier": "best",
+     "score": 0.503,
+     "label": "1"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "us",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "issscste",
+     "grade": 3,
+     "pos": 2,
+     "reason": null
+    },
+    {
+     "slug": "ssws",
+     "grade": 3,
+     "pos": 3,
+     "reason": null
+    },
+    {
+     "slug": "dlbe",
+     "grade": 3,
+     "pos": 7,
+     "reason": null
+    },
+    {
+     "slug": "cbssc-msy",
+     "grade": 2,
+     "pos": 4,
+     "reason": null
+    },
+    {
+     "slug": "cegssc",
+     "grade": 2,
+     "pos": 9,
+     "reason": null
+    },
+    {
+     "slug": "mcfnsfdc",
+     "grade": 2,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #53, and only the top 30 go on. Meaning similarity 0.5603 vs best 0.68; keyword rank #75 (keywords used: busi | categori | karnataka | sc | start | woman + LLM words: entrepreneurship, MSME, micro enterprise, financial assistance, subsidy, credit guarantee). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "vcf-sc",
+     "grade": 2,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #48, and only the top 30 go on. Meaning similarity 0.5761 vs best 0.68; keyword rank #76 (keywords used: busi | categori | karnataka | sc | start | woman + LLM words: entrepreneurship, MSME, micro enterprise, financial assistance, subsidy, credit guarantee). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "kssk",
+     "grade": 1,
+     "pos": 5,
+     "reason": null
+    },
+    {
+     "slug": "ssmm",
+     "grade": 1,
+     "pos": 10,
+     "reason": null
+    },
+    {
+     "slug": "dlsk",
+     "grade": 1,
+     "pos": 12,
+     "reason": "Shown, but at #12: reranker scored it 0.46 and 11 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "mas",
+     "grade": 1,
+     "pos": 13,
+     "reason": "Shown, but at #13: reranker scored it 0.44 and 12 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "cs",
+     "grade": 1,
+     "pos": 18,
+     "reason": "Shown, but at #18: reranker scored it 0.19 and 17 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "ses",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #41, and only the top 30 go on. Meaning similarity 0.5983 vs best 0.68; keyword rank #80 (keywords used: busi | categori | karnataka | sc | start | woman + LLM words: entrepreneurship, MSME, micro enterprise, financial assistance, subsidy, credit guarantee). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "sss",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #31, and only the top 30 go on. Meaning similarity 0.6057 vs best 0.68; keyword rank #92 (keywords used: busi | categori | karnataka | sc | start | woman + LLM words: entrepreneurship, MSME, micro enterprise, financial assistance, subsidy, credit guarantee). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "pksk",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #36, and only the top 30 go on. Meaning similarity 0.561 vs best 0.68; keyword rank #66 (keywords used: busi | categori | karnataka | sc | start | woman + LLM words: entrepreneurship, MSME, micro enterprise, financial assistance, subsidy, credit guarantee). Fix: search (query wording, keywords, more candidates)."
+    }
+   ],
+   "query": "mai ek bussiness karna chahti hu, karnataka mai rhti hu mere lye koi scheme hai mai SC category ki bh hu",
+   "person": {
+    "state": "Karnataka",
+    "gender": "Female",
+    "caste": "Scheduled Caste (SC)",
+    "student": false
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [
+    "entrepreneurship",
+    "MSME",
+    "micro enterprise",
+    "financial assistance",
+    "subsidy",
+    "credit guarantee"
+   ]
+  },
+  {
+   "id": "c02",
+   "ndcg10": 0.836954343509729,
+   "r10": 1.0,
+   "r_best": 1.0,
+   "wrong10": [],
+   "hidden10": [],
+   "no_match_ok": true,
+   "n_best": 22,
+   "n_extra": 8,
+   "ms": 5803,
+   "missed_good": [],
+   "top10": [
+    "mmncygen",
+    "sfsa",
+    "stsess",
+    "cmacs",
+    "rpkpcy",
+    "mmsayfews",
+    "ismsebcgc",
+    "mmsuscy",
+    "sdsmgebc",
+    "spefusa"
+   ],
+   "shown": [
+    {
+     "slug": "mmncygen",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.954,
+     "label": "3"
+    },
+    {
+     "slug": "sfsa",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.914,
+     "label": "none"
+    },
+    {
+     "slug": "stsess",
+     "pos": 3,
+     "tier": "best",
+     "score": 0.87,
+     "label": "1"
+    },
+    {
+     "slug": "cmacs",
+     "pos": 4,
+     "tier": "best",
+     "score": 0.849,
+     "label": "3"
+    },
+    {
+     "slug": "rpkpcy",
+     "pos": 5,
+     "tier": "best",
+     "score": 0.78,
+     "label": "1"
+    },
+    {
+     "slug": "mmsayfews",
+     "pos": 6,
+     "tier": "best",
+     "score": 0.767,
+     "label": "none"
+    },
+    {
+     "slug": "ismsebcgc",
+     "pos": 7,
+     "tier": "best",
+     "score": 0.72,
+     "label": "1"
+    },
+    {
+     "slug": "mmsuscy",
+     "pos": 8,
+     "tier": "best",
+     "score": 0.605,
+     "label": "none"
+    },
+    {
+     "slug": "sdsmgebc",
+     "pos": 9,
+     "tier": "best",
+     "score": 0.586,
+     "label": "none"
+    },
+    {
+     "slug": "spefusa",
+     "pos": 10,
+     "tier": "best",
+     "score": 0.571,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "mmncygen",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "cmacs",
+     "grade": 3,
+     "pos": 4,
+     "reason": null
+    },
+    {
+     "slug": "stsess",
+     "grade": 1,
+     "pos": 3,
+     "reason": null
+    },
+    {
+     "slug": "rpkpcy",
+     "grade": 1,
+     "pos": 5,
+     "reason": null
+    },
+    {
+     "slug": "ismsebcgc",
+     "grade": 1,
+     "pos": 7,
+     "reason": null
+    },
+    {
+     "slug": "sfestd",
+     "grade": 1,
+     "pos": 24,
+     "reason": "Reached the reranker (search #28) but it scored 0.07, below 0.1, so it went to 'Also worth a look' at #24. Fix: reranker or the scheme's text."
+    },
+    {
+     "slug": "rflvy",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #37, and only the top 30 go on. Meaning similarity 0.5511 vs best 0.64; keyword rank #27 (keywords used: 10 | class | coach | finish | iit | jee | live | next | rajasthan | school | student + LLM words: scholarship, education assistance, coaching fee, IIT JEE preparation, student loan, skill development). Fix: search (query wording, keywords, more candidates)."
+    }
+   ],
+   "query": "mai ek student hu mjhe help chye padne mai abhi 10th class complete hone wali hai gov school se padi hu lekin aage coaching krni h IIT jee ki koi scheme hai mere lye",
+   "person": {
+    "state": "Rajasthan",
+    "gender": "Female",
+    "caste": "General",
+    "student": true
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [
+    "scholarship",
+    "education assistance",
+    "coaching fee",
+    "IIT JEE preparation",
+    "student loan",
+    "skill development"
+   ]
+  },
+  {
+   "id": "c03",
+   "ndcg10": 0.5915609719568958,
+   "r10": 0.3,
+   "r_best": 0.7,
+   "wrong10": [],
+   "hidden10": [],
+   "no_match_ok": true,
+   "n_best": 26,
+   "n_extra": 4,
+   "ms": 5920,
+   "missed_good": [
+    "kcc",
+    "pkvy",
+    "pmfby"
+   ],
+   "top10": [
+    "bvby",
+    "ihdpsscf",
+    "nai",
+    "dfshsfdc",
+    "pfshsfdc",
+    "sebpu",
+    "pfs-hsfdc",
+    "ispimsfsc",
+    "soipfsci",
+    "scdicmd"
+   ],
+   "shown": [
+    {
+     "slug": "bvby",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.935,
+     "label": "3"
+    },
+    {
+     "slug": "ihdpsscf",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.867,
+     "label": "3"
+    },
+    {
+     "slug": "nai",
+     "pos": 3,
+     "tier": "best",
+     "score": 0.77,
+     "label": "1"
+    },
+    {
+     "slug": "dfshsfdc",
+     "pos": 4,
+     "tier": "best",
+     "score": 0.622,
+     "label": "none"
+    },
+    {
+     "slug": "pfshsfdc",
+     "pos": 5,
+     "tier": "best",
+     "score": 0.615,
+     "label": "none"
+    },
+    {
+     "slug": "sebpu",
+     "pos": 6,
+     "tier": "best",
+     "score": 0.455,
+     "label": "none"
+    },
+    {
+     "slug": "pfs-hsfdc",
+     "pos": 7,
+     "tier": "best",
+     "score": 0.446,
+     "label": "none"
+    },
+    {
+     "slug": "ispimsfsc",
+     "pos": 8,
+     "tier": "best",
+     "score": 0.399,
+     "label": "3"
+    },
+    {
+     "slug": "soipfsci",
+     "pos": 9,
+     "tier": "best",
+     "score": 0.395,
+     "label": "none"
+    },
+    {
+     "slug": "scdicmd",
+     "pos": 10,
+     "tier": "best",
+     "score": 0.38,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "bvby",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "ihdpsscf",
+     "grade": 3,
+     "pos": 2,
+     "reason": null
+    },
+    {
+     "slug": "ispimsfsc",
+     "grade": 3,
+     "pos": 8,
+     "reason": null
+    },
+    {
+     "slug": "sswps",
+     "grade": 3,
+     "pos": 19,
+     "reason": "Shown, but at #19: reranker scored it 0.16 and 18 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "pm-kisan",
+     "grade": 2,
+     "pos": 16,
+     "reason": "Shown, but at #16: reranker scored it 0.19 and 15 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "pmksypdmc",
+     "grade": 2,
+     "pos": 18,
+     "reason": "Shown, but at #18: reranker scored it 0.16 and 17 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "smam",
+     "grade": 2,
+     "pos": 22,
+     "reason": "Shown, but at #22: reranker scored it 0.12 and 21 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "pmfby",
+     "grade": 2,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #33, and only the top 30 go on. Meaning similarity 0.5933 vs best 0.68; keyword rank #8 (keywords used: crop | farmer | haryana | small | support + LLM words: agricultural subsidy, crop insurance, farm assistance, agri loan, crop yield improvement). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "kcc",
+     "grade": 2,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #57, and only the top 30 go on. Meaning similarity 0.6043 vs best 0.68; keyword rank #15 (keywords used: crop | farmer | haryana | small | support + LLM words: agricultural subsidy, crop insurance, farm assistance, agri loan, crop yield improvement). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "pkvy",
+     "grade": 2,
+     "pos": null,
+     "reason": "Never reached the reranker: it wasn't among the 50 closest by meaning or the 50 best keyword matches, and only the top 30 go on. Meaning similarity 0.5992 vs best 0.68; keyword rank #58 (keywords used: crop | farmer | haryana | small | support + LLM words: agricultural subsidy, crop insurance, farm assistance, agri loan, crop yield improvement). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "nai",
+     "grade": 1,
+     "pos": 3,
+     "reason": null
+    },
+    {
+     "slug": "mfs-cl2mc",
+     "grade": 1,
+     "pos": 21,
+     "reason": "Shown, but at #21: reranker scored it 0.13 and 20 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "rkvyshfshc",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: it wasn't among the 50 closest by meaning or the 50 best keyword matches, and only the top 30 go on. Meaning similarity 0.5532 vs best 0.68; keyword rank #183 (keywords used: crop | farmer | haryana | small | support + LLM words: agricultural subsidy, crop insurance, farm assistance, agri loan, crop yield improvement). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "aapd",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #31, and only the top 30 go on. Meaning similarity 0.6512 vs best 0.68; keyword rank #96 (keywords used: crop | farmer | haryana | small | support + LLM words: agricultural subsidy, crop insurance, farm assistance, agri loan, crop yield improvement). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "mfs-cl1mc",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #34, and only the top 30 go on. Meaning similarity 0.6396 vs best 0.68; keyword rank #59 (keywords used: crop | farmer | haryana | small | support + LLM words: agricultural subsidy, crop insurance, farm assistance, agri loan, crop yield improvement). Fix: search (query wording, keywords, more candidates)."
+    }
+   ],
+   "query": "bhai mai haryana ka ek chota farmer h, crops ke liye support chahiye",
+   "person": {
+    "state": "Haryana",
+    "gender": "Male",
+    "caste": "Scheduled Caste (SC)",
+    "student": false,
+    "occupation": "Farmer"
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [
+    "agricultural subsidy",
+    "crop insurance",
+    "farm assistance",
+    "agri loan",
+    "crop yield improvement"
+   ]
+  },
+  {
+   "id": "c04",
+   "ndcg10": 0.48608688893836816,
+   "r10": 0.5,
+   "r_best": 1.0,
+   "wrong10": [],
+   "hidden10": [],
+   "no_match_ok": true,
+   "n_best": 22,
+   "n_extra": 8,
+   "ms": 4982,
+   "missed_good": [],
+   "top10": [
+    "bsccs",
+    "sjy",
+    "igndpsb",
+    "nfbsb",
+    "mmssy",
+    "bdps",
+    "mnssby",
+    "ignoapsb",
+    "baipp",
+    "cmfbs"
+   ],
+   "shown": [
+    {
+     "slug": "bsccs",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.66,
+     "label": "none"
+    },
+    {
+     "slug": "sjy",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.612,
+     "label": "3"
+    },
+    {
+     "slug": "igndpsb",
+     "pos": 3,
+     "tier": "best",
+     "score": 0.601,
+     "label": "none"
+    },
+    {
+     "slug": "nfbsb",
+     "pos": 4,
+     "tier": "best",
+     "score": 0.597,
+     "label": "1"
+    },
+    {
+     "slug": "mmssy",
+     "pos": 5,
+     "tier": "best",
+     "score": 0.565,
+     "label": "none"
+    },
+    {
+     "slug": "bdps",
+     "pos": 6,
+     "tier": "best",
+     "score": 0.517,
+     "label": "none"
+    },
+    {
+     "slug": "mnssby",
+     "pos": 7,
+     "tier": "best",
+     "score": 0.498,
+     "label": "none"
+    },
+    {
+     "slug": "ignoapsb",
+     "pos": 8,
+     "tier": "best",
+     "score": 0.424,
+     "label": "none"
+    },
+    {
+     "slug": "baipp",
+     "pos": 9,
+     "tier": "best",
+     "score": 0.418,
+     "label": "none"
+    },
+    {
+     "slug": "cmfbs",
+     "pos": 10,
+     "tier": "best",
+     "score": 0.367,
+     "label": "1"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "sjy",
+     "grade": 3,
+     "pos": 2,
+     "reason": null
+    },
+    {
+     "slug": "pm-gkay",
+     "grade": 2,
+     "pos": 14,
+     "reason": "Shown, but at #14: reranker scored it 0.29 and 13 schemes scored higher. Fix: ranking (reranker or boosts)."
+    },
+    {
+     "slug": "nfbsb",
+     "grade": 1,
+     "pos": 4,
+     "reason": null
+    },
+    {
+     "slug": "cmfbs",
+     "grade": 1,
+     "pos": 10,
+     "reason": null
+    },
+    {
+     "slug": "onorc",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #68, and only the top 30 go on. Meaning similarity 0.5873 vs best 0.69; keyword rank #39 (keywords used: beggar | bihar | food | live | money | poor + LLM words: food assistance, cash assistance, welfare scheme, nutrition support, food security). Fix: search (query wording, keywords, more candidates)."
+    },
+    {
+     "slug": "mgnrega",
+     "grade": 1,
+     "pos": null,
+     "reason": "Never reached the reranker: search ranked it #65, and only the top 30 go on. Meaning similarity 0.609 vs best 0.69; keyword rank #270 (keywords used: beggar | bihar | food | live | money | poor + LLM words: food assistance, cash assistance, welfare scheme, nutrition support, food security). Fix: search (query wording, keywords, more candidates)."
+    }
+   ],
+   "query": "mai ek bikhari hu mjhe paise chye khane ke lye mai bht gareeb hu",
+   "person": {
+    "state": "Bihar",
+    "gender": "Male",
+    "caste": "Scheduled Caste (SC)",
+    "student": false
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [
+    "food assistance",
+    "cash assistance",
+    "welfare scheme",
+    "nutrition support",
+    "food security"
+   ]
+  },
+  {
+   "id": "c05",
+   "ndcg10": 1.0,
+   "r10": 1.0,
+   "r_best": 1.0,
+   "wrong10": [],
+   "hidden10": [
+    "aspsg"
+   ],
+   "no_match_ok": true,
+   "n_best": 2,
+   "n_extra": 28,
+   "ms": 4671,
+   "missed_good": [],
+   "top10": [
+    "sapsf",
+    "aspsg",
+    "sfbothw",
+    "sfbotw",
+    "gsevp",
+    "ssiemafsc",
+    "pmgdisha",
+    "spay",
+    "lpas-glwb",
+    "ggs-glwb"
+   ],
+   "shown": [
+    {
+     "slug": "sapsf",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.969,
+     "label": "3"
+    },
+    {
+     "slug": "aspsg",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.969,
+     "label": "hidden"
+    },
+    {
+     "slug": "sfbothw",
+     "pos": 3,
+     "tier": "extra",
+     "score": 0.084,
+     "label": "none"
+    },
+    {
+     "slug": "sfbotw",
+     "pos": 4,
+     "tier": "extra",
+     "score": 0.058,
+     "label": "none"
+    },
+    {
+     "slug": "gsevp",
+     "pos": 5,
+     "tier": "extra",
+     "score": 0.033,
+     "label": "none"
+    },
+    {
+     "slug": "ssiemafsc",
+     "pos": 6,
+     "tier": "extra",
+     "score": 0.027,
+     "label": "none"
+    },
+    {
+     "slug": "pmgdisha",
+     "pos": 7,
+     "tier": "extra",
+     "score": 0.018,
+     "label": "none"
+    },
+    {
+     "slug": "spay",
+     "pos": 8,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "lpas-glwb",
+     "pos": 9,
+     "tier": "extra",
+     "score": 0.014,
+     "label": "none"
+    },
+    {
+     "slug": "ggs-glwb",
+     "pos": 10,
+     "tier": "extra",
+     "score": 0.01,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "sapsf",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    }
+   ],
+   "query": "mujhe naya smartphone lene ke liye subsidy chahiye",
+   "person": {
+    "state": "Gujarat",
+    "gender": "Male",
+    "caste": "Scheduled Caste (SC)",
+    "student": false
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [
+    "mobile phone",
+    "digital device",
+    "tablet",
+    "smartphone purchase",
+    "electronics subsidy"
+   ]
+  },
+  {
+   "id": "c06",
+   "ndcg10": 0.7452525342261976,
+   "r10": 0.5,
+   "r_best": 0.5,
+   "wrong10": [],
+   "hidden10": [
+    "aspsg"
+   ],
+   "no_match_ok": true,
+   "n_best": 2,
+   "n_extra": 28,
+   "ms": 4944,
+   "missed_good": [],
+   "top10": [
+    "sapsf",
+    "aspsg",
+    "sfbothw",
+    "sfbotw",
+    "gsevp",
+    "ssiemafsc",
+    "pmgdisha",
+    "spay",
+    "lpas-glwb",
+    "ggs-glwb"
+   ],
+   "shown": [
+    {
+     "slug": "sapsf",
+     "pos": 1,
+     "tier": "best",
+     "score": 0.969,
+     "label": "3"
+    },
+    {
+     "slug": "aspsg",
+     "pos": 2,
+     "tier": "best",
+     "score": 0.969,
+     "label": "hidden"
+    },
+    {
+     "slug": "sfbothw",
+     "pos": 3,
+     "tier": "extra",
+     "score": 0.084,
+     "label": "none"
+    },
+    {
+     "slug": "sfbotw",
+     "pos": 4,
+     "tier": "extra",
+     "score": 0.058,
+     "label": "none"
+    },
+    {
+     "slug": "gsevp",
+     "pos": 5,
+     "tier": "extra",
+     "score": 0.033,
+     "label": "none"
+    },
+    {
+     "slug": "ssiemafsc",
+     "pos": 6,
+     "tier": "extra",
+     "score": 0.027,
+     "label": "none"
+    },
+    {
+     "slug": "pmgdisha",
+     "pos": 7,
+     "tier": "extra",
+     "score": 0.018,
+     "label": "none"
+    },
+    {
+     "slug": "spay",
+     "pos": 8,
+     "tier": "extra",
+     "score": 0.016,
+     "label": "none"
+    },
+    {
+     "slug": "lpas-glwb",
+     "pos": 9,
+     "tier": "extra",
+     "score": 0.014,
+     "label": "none"
+    },
+    {
+     "slug": "ggs-glwb",
+     "pos": 10,
+     "tier": "extra",
+     "score": 0.01,
+     "label": "none"
+    }
+   ],
+   "expected": [
+    {
+     "slug": "sapsf",
+     "grade": 3,
+     "pos": 1,
+     "reason": null
+    },
+    {
+     "slug": "tascs12s",
+     "grade": 2,
+     "pos": 21,
+     "reason": "Reached the reranker (search #12) but it scored 0.00, below 0.1, so it went to 'Also worth a look' at #21. Fix: reranker or the scheme's text."
+    },
+    {
+     "slug": "nets",
+     "grade": 1,
+     "pos": 22,
+     "reason": "Reached the reranker (search #16) but it scored 0.00, below 0.1, so it went to 'Also worth a look' at #22. Fix: reranker or the scheme's text."
+    }
+   ],
+   "query": "mujhe naya smartphone lene ke liye subsidy chahiye",
+   "person": {
+    "state": "Gujarat",
+    "gender": "Male",
+    "caste": "Scheduled Caste (SC)",
+    "student": true
+   },
+   "expect_no_clear_match": false,
+   "no_match": false,
+   "keywords": [
+    "mobile phone",
+    "digital device",
+    "tablet",
+    "smartphone purchase",
+    "electronics subsidy"
+   ]
+  }
+ ],
+ "schemes": {
+  "aapd": {
+   "name": "Agricultural Activities for Persons with Disabilities",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/aapd"
+  },
+  "ads": {
+   "name": "Ashadeepa Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ads"
+  },
+  "aspsg": {
+   "name": "Agro Service Provider Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/aspsg"
+  },
+  "baipp": {
+   "name": "Bihar Agri Investment Promotion Policy (BAIPP)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/baipp"
+  },
+  "bdps": {
+   "name": "Bihar Disability Pension Scheme",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bdps"
+  },
+  "bsccs": {
+   "name": "Bihar Student Credit Card Scheme",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/bsccs"
+  },
+  "bvby": {
+   "name": "Bhavantar Bharpai Yojana",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/bvby"
+  },
+  "cbssc-msy": {
+   "name": "Mahila Samriddhi Yojana",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/cbssc-msy"
+  },
+  "cbssc-tl": {
+   "name": "Credit Based Schemes For SC - Term Loan (TL)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/cbssc-tl"
+  },
+  "cegssc": {
+   "name": "Credit Enhancement Guarantee Scheme For The Scheduled Castes",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/cegssc"
+  },
+  "cmacs": {
+   "name": "CM Anuprati Coaching Scheme",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/cmacs"
+  },
+  "cmfbs": {
+   "name": "Chief Minister Family Benefit Scheme",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/cmfbs"
+  },
+  "cs": {
+   "name": "Charmashilpa Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/cs"
+  },
+  "dfshsfdc": {
+   "name": "Dairy Farming Scheme (HSFDC)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/dfshsfdc"
+  },
+  "dlbe": {
+   "name": "Direct Loans For Business Enterprise",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/dlbe"
+  },
+  "dlsk": {
+   "name": "Direct Loan Scheme Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/dlsk"
+  },
+  "ggs-glwb": {
+   "name": "Go Green Scheme- Gujarat Labour Welfare Board",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/ggs-glwb"
+  },
+  "gsevp": {
+   "name": "Gujarat State Electric Vehicle Policy",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/gsevp"
+  },
+  "igndpsb": {
+   "name": "Indira Gandhi National Disability Pension Scheme- Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/igndpsb"
+  },
+  "ignoapsb": {
+   "name": "Indira Gandhi National Old Age Pension Scheme- Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/ignoapsb"
+  },
+  "ihdpsscf": {
+   "name": "Integrated Horticulture Development Plan Scheme for Scheduled Caste Families",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/ihdpsscf"
+  },
+  "ismsebcgc": {
+   "name": "Incentive Scheme for Meritorious Students of Economically Backward Class of General Category",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/ismsebcgc"
+  },
+  "ispimsfsc": {
+   "name": "Implementation of Scheme for Providing Implements/Machinery on Subsidy to the Farmers of Scheduled Caste Category (SB-89)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/ispimsfsc"
+  },
+  "issscste": {
+   "name": "Interest Subsidy Scheme for Scheduled Caste/Scheduled Tribe Entrepreneurs",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/issscste"
+  },
+  "kcc": {
+   "name": "Kisan Credit Card",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/kcc"
+  },
+  "kssk": {
+   "name": "Kayaka Spoorthi Scheme Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/kssk"
+  },
+  "lpas-glwb": {
+   "name": "Laptop Purchase Assistance Scheme- Gujarat Labour Welfare Board",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/lpas-glwb"
+  },
+  "mas": {
+   "name": "Marketing Assistance Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/mas"
+  },
+  "mcfnsfdc": {
+   "name": "Micro Credit Finance (NSFDC)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/mcfnsfdc"
+  },
+  "mfs-cl1mc": {
+   "name": "Micro Finance Scheme- Credit Line 1 for Minority Community",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/mfs-cl1mc"
+  },
+  "mfs-cl2mc": {
+   "name": "Micro Finance Scheme- Credit Line 2 for Minority Community",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/mfs-cl2mc"
+  },
+  "mgnrega": {
+   "name": "Mahatma Gandhi National Rural Employment Guarantee Act",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/mgnrega"
+  },
+  "mmncygen": {
+   "name": "Mukhyamantri Nishulk Coaching Yojana-General",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/mmncygen"
+  },
+  "mmsayfews": {
+   "name": "Mukhyamantri Shiksha Alankar Yojana for Students of Economically Weaker Section",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/mmsayfews"
+  },
+  "mmssy": {
+   "name": "Mukhyamantri Shramshakti Yojana",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mmssy"
+  },
+  "mmsuscy": {
+   "name": "Mukhya Mantri Sarvajan Uchcha Shiksha Chhatravriti Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/mmsuscy"
+  },
+  "mnssby": {
+   "name": "Mukhyamantri Nischay Swayam Sahayata Bhatta Yojna",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/mnssby"
+  },
+  "nai": {
+   "name": "National Agriculture Insurance Scheme",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/nai"
+  },
+  "nets": {
+   "name": "NAMO E-Tablet Scheme",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/nets"
+  },
+  "nfbsb": {
+   "name": "National Family Benefit Scheme- Bihar",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/nfbsb"
+  },
+  "onorc": {
+   "name": "One Nation One Ration Card",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/onorc"
+  },
+  "pfs-hsfdc": {
+   "name": "Piggery Farming Scheme (HSFDC)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/pfs-hsfdc"
+  },
+  "pfshsfdc": {
+   "name": "Poultry Farming Scheme (HSFDC)",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/pfshsfdc"
+  },
+  "pksk": {
+   "name": "Padhuke Kuteera Scheme Karnataka",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/pksk"
+  },
+  "pkvy": {
+   "name": "Paramparagat Krishi Vikas Yojana",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pkvy"
+  },
+  "pm-gkay": {
+   "name": "Pradhan Mantri Garib Kalyan Anna Yojana",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pm-gkay"
+  },
+  "pm-kisan": {
+   "name": "Pradhan Mantri Kisan Samman Nidhi",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pm-kisan"
+  },
+  "pmfby": {
+   "name": "Pradhan Mantri Fasal Bima Yojna (PMFBY)",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pmfby"
+  },
+  "pmgdisha": {
+   "name": "Pradhan Mantri Gramin Digital Saksharta Abhiyaan",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pmgdisha"
+  },
+  "pmksypdmc": {
+   "name": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/pmksypdmc"
+  },
+  "rflvy": {
+   "name": "Rajasthan Free Laptop Vitran Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/rflvy"
+  },
+  "rkvyshfshc": {
+   "name": "RKVY Soil Health and Fertility - Soil Health Card",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/rkvyshfshc"
+  },
+  "rpkpcy": {
+   "name": "Rajya Pratibha Khoj Pariksha Chhatravriti Yojana",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/rpkpcy"
+  },
+  "sapsf": {
+   "name": "Scheme for Assistance on Purchase of Smartphone by the Farmers",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sapsf"
+  },
+  "scdicmd": {
+   "name": "Scheme for Conservation and Development of Indigenous Cattle and Murrah Development",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/scdicmd"
+  },
+  "sdsmgebc": {
+   "name": "Scooty Distribution Scheme for Meritorious Girl Students of the Economically Backward Class (EBC) of the General Category",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/sdsmgebc"
+  },
+  "sebpu": {
+   "name": "Scheme for Establishment of Backyard Poultry Units",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/sebpu"
+  },
+  "ses": {
+   "name": "Self Employment Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ses"
+  },
+  "sfbothw": {
+   "name": "Subsidy For Battery Operated Three-Wheelers",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfbothw"
+  },
+  "sfbotw": {
+   "name": "Subsidy for Battery Operated 2-Wheelers",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/sfbotw"
+  },
+  "sfestd": {
+   "name": "Scholarship for Ex-Soldier's Talented Daughters",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/sfestd"
+  },
+  "sfsa": {
+   "name": "Scheme For Study In Abroad",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/sfsa"
+  },
+  "sjy": {
+   "name": "Satat Jeevikoparjan Yojana (SJY)",
+   "state": "Bihar",
+   "url": "https://www.myscheme.gov.in/schemes/sjy"
+  },
+  "smam": {
+   "name": "Sub-mission On Agriculture Mechanization",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/smam"
+  },
+  "soipfsci": {
+   "name": "Intensive Fisheries Development Programme - Subsidy on Insurance Premium for Shrimp Crop Insurance",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/soipfsci"
+  },
+  "spay": {
+   "name": "Sardar Patel Awas Yojana",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/spay"
+  },
+  "spefusa": {
+   "name": "Scheme for Providing Education Facilities for Undergraduate Studies Abroad",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/spefusa"
+  },
+  "ssiemafsc": {
+   "name": "Scheme For Subsidy On Interest For Establishment Of 1 To 20 Milch Animal Farm For Scheduled Caste",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/ssiemafsc"
+  },
+  "ssmm": {
+   "name": "Swavalambi/Sanchari Marata Malige",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ssmm"
+  },
+  "sss": {
+   "name": "Shrama Shakthi Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/sss"
+  },
+  "sswps": {
+   "name": "Solar Water Pumping System",
+   "state": "Haryana",
+   "url": "https://www.myscheme.gov.in/schemes/sswps"
+  },
+  "ssws": {
+   "name": "Shramashakthi Special Women's Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/ssws"
+  },
+  "stsess": {
+   "name": "State Talent Search Examination Scholarship Scheme",
+   "state": "Rajasthan",
+   "url": "https://www.myscheme.gov.in/schemes/stsess"
+  },
+  "tascs12s": {
+   "name": "Tablet Assistance to Scheduled Caste Students of 12th Standard",
+   "state": "Gujarat",
+   "url": "https://www.myscheme.gov.in/schemes/tascs12s"
+  },
+  "us": {
+   "name": "Udyogini Scheme",
+   "state": "Karnataka",
+   "url": "https://www.myscheme.gov.in/schemes/us"
+  },
+  "vcf-sc": {
+   "name": "Venture Capital Fund for Scheduled Castes",
+   "state": "Central",
+   "url": "https://www.myscheme.gov.in/schemes/vcf-sc"
+  }
+ },
+ "ran_at": "2026-12-24 15:14",
+ "reranker": true,
+ "seconds": 33,
+ "config": {
+  "keyword_ranker": "bm25",
+  "llm_keywords": true,
+  "reranker": true,
+  "candidates": 30
+ },
+ "label": "3 · BM25 + LLM keywords",
+ "note": "BM25 plus the intent LLM's related words (e.g. smartphone → mobile phone, tablet). Recovers c01; c03 still lower than baseline."
+}

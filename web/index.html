@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Aspirants · scheme finder (test)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="Happy Aspirants home">
+      <span class="logo" aria-hidden="true"><svg width="32" height="20" viewBox="168 298 664 404"><path fill="#2F3C46" d="M192 308h52q14 0 14 14v140Q336 525 415 455V322q0-14 14-14h52q14 0 14 14v356q0 14-14 14h-52q-14 0-14-14V527Q336 595 258 535v143q0 14-14 14h-52q-14 0-14-14V322q0-14 14-14zM523 680V415C523 352 590 308 672 308S822 352 822 415V680Q822 692 806 692H729Q713 692 713 680V513H755Q770 510 760 499L681 419Q672 410 663 419L584 499Q574 510 589 513H632V680Q632 692 616 692H539Q523 692 523 680Z"/></svg></span>
+      <span class="brand-name">Happy Aspirants</span>
+    </a>
+    <span class="test-tag">Local test</span>
+    <div class="top-actions">
+      <a class="ghost" href="/eval.html" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">Eval set</a>
+      <button id="debugToggle" class="ghost" aria-pressed="false">Behind the scenes</button>
+      <button id="restart" class="ghost">Start over</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <main id="chat" class="chat" aria-live="polite" aria-label="Chat">
+    <div class="hero">
+      <h1>Find government schemes that are meant for you</h1>
+      <p>Tell me about yourself, what you need, or ask about a scheme you heard of. I'll ask a few quick questions first.</p>
+      <div class="starters">
+        <button class="starter">I am a farmer, what schemes are there for me?</button>
+        <button class="starter">Which schemes give a loan without collateral?</button>
+        <button class="starter">Mere bete ki coaching fees ke liye madad chahiye</button>
+        <button class="starter">PM Kisan kya hai</button>
+        <button class="starter">I am a widow, what help can I get?</button>
+      </div>
+    </div>
+  </main>
+  <aside id="debug" class="debug" hidden aria-label="Behind the scenes">
+    <h2>Behind the scenes</h2>
+    <p class="muted">What the bot understood and did, for testing.</p>
+    <div id="debugBody"><p class="muted">Send a message to see the intent JSON.</p></div>
+  </aside>
+</div>
+
+<footer class="composer">
+  <form id="form" class="wrap composer-row">
+    <label for="input" class="sr-only">Message</label>
+    <input id="input" autocomplete="off" placeholder="Type a message… (English, Hindi or Hinglish)">
+    <button type="submit" class="send" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <p class="disclaimer">Independent guide. Final eligibility is decided by the department. Source: <a href="https://www.myscheme.gov.in" target="_blank" rel="noopener">myScheme.gov.in</a></p>
+</footer>
+<script src="/app.js?v=5"></script>
+</body>
+</html>

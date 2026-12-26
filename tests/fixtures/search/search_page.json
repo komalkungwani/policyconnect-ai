@@ -1,0 +1,906 @@
+{
+ "data": {
+  "facets": [
+   {
+    "display": "ComboBoxFacet",
+    "entries": [
+     {
+      "count": 645,
+      "label": "All"
+     },
+     {
+      "count": 623,
+      "label": "Gujarat"
+     },
+     {
+      "count": 444,
+      "label": "Uttarakhand"
+     },
+     {
+      "count": 364,
+      "label": "Rajasthan"
+     },
+     {
+      "count": 276,
+      "label": "Madhya Pradesh"
+     },
+     {
+      "count": 271,
+      "label": "Goa"
+     },
+     {
+      "count": 254,
+      "label": "Puducherry"
+     },
+     {
+      "count": 217,
+      "label": "Haryana"
+     },
+     {
+      "count": 215,
+      "label": "Tamil Nadu"
+     },
+     {
+      "count": 119,
+      "label": "Odisha"
+     },
+     {
+      "count": 113,
+      "label": "Bihar"
+     },
+     {
+      "count": 104,
+      "label": "West Bengal"
+     },
+     {
+      "count": 102,
+      "label": "Himachal Pradesh"
+     },
+     {
+      "count": 94,
+      "label": "Meghalaya"
+     },
+     {
+      "count": 84,
+      "label": "Jharkhand"
+     },
+     {
+      "count": 80,
+      "label": "Assam"
+     },
+     {
+      "count": 76,
+      "label": "Dadra & Nagar Haveli and Daman & Diu"
+     },
+     {
+      "count": 72,
+      "label": "Maharashtra"
+     },
+     {
+      "count": 67,
+      "label": "Kerala"
+     },
+     {
+      "count": 64,
+      "label": "Chhattisgarh"
+     },
+     {
+      "count": 58,
+      "label": "Karnataka"
+     },
+     {
+      "count": 54,
+      "label": "Andhra Pradesh"
+     },
+     {
+      "count": 48,
+      "label": "Delhi"
+     },
+     {
+      "count": 43,
+      "label": "Tripura"
+     },
+     {
+      "count": 43,
+      "label": "Uttar Pradesh"
+     },
+     {
+      "count": 41,
+      "label": "Arunachal Pradesh"
+     },
+     {
+      "count": 41,
+      "label": "Jammu and Kashmir"
+     },
+     {
+      "count": 37,
+      "label": "Mizoram"
+     },
+     {
+      "count": 33,
+      "label": "Nagaland"
+     },
+     {
+      "count": 30,
+      "label": "Punjab"
+     },
+     {
+      "count": 29,
+      "label": "Manipur"
+     },
+     {
+      "count": 26,
+      "label": "Sikkim"
+     },
+     {
+      "count": 22,
+      "label": "Telangana"
+     },
+     {
+      "count": 21,
+      "label": "Chandigarh"
+     },
+     {
+      "count": 17,
+      "label": "Andaman and Nicobar Islands"
+     },
+     {
+      "count": 12,
+      "label": "Ladakh"
+     }
+    ],
+    "identifier": "beneficiaryState",
+    "label": "State",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 107,
+      "label": "Education & Learning"
+     },
+     {
+      "count": 83,
+      "label": "Agriculture,Rural & Environment"
+     },
+     {
+      "count": 61,
+      "label": "Social welfare & Empowerment"
+     },
+     {
+      "count": 44,
+      "label": "Business & Entrepreneurship"
+     },
+     {
+      "count": 39,
+      "label": "Transport & Infrastructure"
+     },
+     {
+      "count": 26,
+      "label": "Women and Child"
+     },
+     {
+      "count": 15,
+      "label": "Health & Wellness"
+     },
+     {
+      "count": 14,
+      "label": "Skills & Employment"
+     },
+     {
+      "count": 13,
+      "label": "Housing & Shelter"
+     },
+     {
+      "count": 9,
+      "label": "Banking,Financial Services and Insurance"
+     },
+     {
+      "count": 7,
+      "label": "Sports & Culture"
+     },
+     {
+      "count": 6,
+      "label": "Travel & Tourism"
+     },
+     {
+      "count": 2,
+      "label": "Utility & Sanitation"
+     }
+    ],
+    "identifier": "schemeCategory",
+    "label": "Scheme Category",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 289,
+      "label": "All"
+     },
+     {
+      "count": 67,
+      "label": "Female"
+     },
+     {
+      "count": 23,
+      "label": "Male"
+     },
+     {
+      "count": 7,
+      "label": "Transgender"
+     }
+    ],
+    "identifier": "gender",
+    "label": "Gender",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [],
+    "identifier": "age",
+    "label": "Age",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ComboBoxFacet",
+    "entries": [
+     {
+      "count": 52,
+      "label": 0
+     },
+     {
+      "count": 246,
+      "label": 10
+     },
+     {
+      "count": 227,
+      "label": 20
+     },
+     {
+      "count": 214,
+      "label": 30
+     },
+     {
+      "count": 207,
+      "label": 40
+     },
+     {
+      "count": 194,
+      "label": 50
+     },
+     {
+      "count": 195,
+      "label": 60
+     },
+     {
+      "count": 96,
+      "label": 70
+     },
+     {
+      "count": 91,
+      "label": 80
+     },
+     {
+      "count": 89,
+      "label": 90
+     },
+     {
+      "count": 89,
+      "label": 100
+     }
+    ],
+    "identifier": "age-general",
+    "label": "Age",
+    "type": "RangeFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 278,
+      "label": "All"
+     },
+     {
+      "count": 58,
+      "label": "Scheduled Tribe (ST)"
+     },
+     {
+      "count": 18,
+      "label": "Other Backward Class (OBC)"
+     },
+     {
+      "count": 15,
+      "label": "Scheduled Caste (SC)"
+     },
+     {
+      "count": 9,
+      "label": "Particularly Vulnerable Tribal Group (PVTG)"
+     },
+     {
+      "count": 8,
+      "label": "General"
+     },
+     {
+      "count": 1,
+      "label": "De-Notified, Nomadic, and Semi-Nomadic (DNT) communities"
+     }
+    ],
+    "identifier": "caste",
+    "label": "Caste",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ComboBoxFacet",
+    "entries": [
+     {
+      "count": 1,
+      "label": "Ministry Of Commerce And Industry"
+     },
+     {
+      "count": 1,
+      "label": "Ministry Of Health & Family Welfare"
+     }
+    ],
+    "identifier": "nodalMinistryName",
+    "label": "Ministry Name",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 362,
+      "label": "State"
+     },
+     {
+      "count": 2,
+      "label": "Central"
+     }
+    ],
+    "identifier": "level",
+    "label": "Level",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 354,
+      "label": "Both"
+     },
+     {
+      "count": 9,
+      "label": "Rural"
+     },
+     {
+      "count": 1,
+      "label": "Urban"
+     }
+    ],
+    "identifier": "residence",
+    "label": "Residence",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "SingleCheckBoxFacet",
+    "entries": [
+     {
+      "count": 356,
+      "label": "No"
+     },
+     {
+      "count": 8,
+      "label": "Yes"
+     }
+    ],
+    "identifier": "minority",
+    "label": "Minority",
+    "type": "CustomFacet"
+   },
+   {
+    "display": "SingleCheckBoxFacet",
+    "entries": [
+     {
+      "count": 345,
+      "label": "No"
+     },
+     {
+      "count": 19,
+      "label": "Yes"
+     }
+    ],
+    "identifier": "disability",
+    "label": "Differently Abled",
+    "type": "CustomFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 234,
+      "label": "Cash"
+     },
+     {
+      "count": 111,
+      "label": "In Kind"
+     },
+     {
+      "count": 19,
+      "label": "Composite"
+     }
+    ],
+    "identifier": "benefitTypes",
+    "label": "Benefit Type",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "SingleCheckBoxFacet",
+    "entries": [
+     {
+      "count": 292,
+      "label": "No"
+     },
+     {
+      "count": 72,
+      "label": "Yes"
+     }
+    ],
+    "identifier": "dbtScheme",
+    "label": "DBT Scheme",
+    "type": "CustomFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 349,
+      "label": "All"
+     },
+     {
+      "count": 10,
+      "label": "Never Married"
+     },
+     {
+      "count": 6,
+      "label": "Widowed"
+     },
+     {
+      "count": 2,
+      "label": "Married"
+     },
+     {
+      "count": 1,
+      "label": "Divorced"
+     },
+     {
+      "count": 1,
+      "label": "Separated"
+     }
+    ],
+    "identifier": "maritalStatus",
+    "label": "Marital Status",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ComboBoxFacet",
+    "entries": [
+     {
+      "count": 0,
+      "label": 0
+     },
+     {
+      "count": 0,
+      "label": 10
+     },
+     {
+      "count": 0,
+      "label": 20
+     },
+     {
+      "count": 0,
+      "label": 30
+     },
+     {
+      "count": 18,
+      "label": 40
+     },
+     {
+      "count": 19,
+      "label": 50
+     },
+     {
+      "count": 19,
+      "label": 60
+     },
+     {
+      "count": 19,
+      "label": 70
+     },
+     {
+      "count": 19,
+      "label": 80
+     },
+     {
+      "count": 19,
+      "label": 90
+     },
+     {
+      "count": 19,
+      "label": 100
+     }
+    ],
+    "identifier": "disabilityPercentage",
+    "label": "Disability Percentage",
+    "type": "RangeFacet"
+   },
+   {
+    "display": "SingleCheckBoxFacet",
+    "entries": [
+     {
+      "count": 353,
+      "label": "No"
+     },
+     {
+      "count": 11,
+      "label": "Yes"
+     }
+    ],
+    "identifier": "isBpl",
+    "label": "Below Poverty Line",
+    "type": "CustomFacet"
+   },
+   {
+    "display": "SingleCheckBoxFacet",
+    "entries": [
+     {
+      "count": 363,
+      "label": "No"
+     },
+     {
+      "count": 1,
+      "label": "Yes"
+     }
+    ],
+    "identifier": "isEconomicDistress",
+    "label": "Economic Distress",
+    "type": "CustomFacet"
+   },
+   {
+    "display": "SingleCheckBoxFacet",
+    "entries": [
+     {
+      "count": 361,
+      "label": "No"
+     },
+     {
+      "count": 3,
+      "label": "Yes"
+     }
+    ],
+    "identifier": "isGovEmployee",
+    "label": "Government Employee",
+    "type": "CustomFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 254,
+      "label": "All"
+     },
+     {
+      "count": 61,
+      "label": "Employed"
+     },
+     {
+      "count": 27,
+      "label": "Self-Employed/ Entrepreneur"
+     },
+     {
+      "count": 22,
+      "label": "Unemployed"
+     }
+    ],
+    "identifier": "employmentStatus",
+    "label": "Employment Status",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "SingleCheckBoxFacet",
+    "entries": [
+     {
+      "count": 298,
+      "label": "No"
+     },
+     {
+      "count": 66,
+      "label": "Yes"
+     }
+    ],
+    "identifier": "isStudent",
+    "label": "Student",
+    "type": "CustomFacet"
+   },
+   {
+    "display": "ComboBoxFacet",
+    "entries": [
+     {
+      "count": 43,
+      "label": "Farmer"
+     },
+     {
+      "count": 31,
+      "label": "All"
+     },
+     {
+      "count": 12,
+      "label": "Construction Worker"
+     },
+     {
+      "count": 4,
+      "label": "Journalist"
+     },
+     {
+      "count": 3,
+      "label": "Sportsperson"
+     },
+     {
+      "count": 3,
+      "label": "Unorganized Worker"
+     },
+     {
+      "count": 2,
+      "label": "Artisans, Spinners & Weavers"
+     },
+     {
+      "count": 2,
+      "label": "Ex Servicemen"
+     },
+     {
+      "count": 2,
+      "label": "Safai Karamchari"
+     },
+     {
+      "count": 1,
+      "label": "Student"
+     },
+     {
+      "count": 1,
+      "label": "Teacher / Faculty"
+     }
+    ],
+    "identifier": "occupation",
+    "label": "Occupation",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 188,
+      "label": "Offline"
+     },
+     {
+      "count": 152,
+      "label": "Online"
+     },
+     {
+      "count": 72,
+      "label": "Online - via CSC"
+     }
+    ],
+    "identifier": "applicationMode",
+    "label": "Application Mode",
+    "type": "RefinementSelectFacet"
+   },
+   {
+    "display": "ListFacet",
+    "entries": [
+     {
+      "count": 1,
+      "label": "Central Sector Scheme"
+     },
+     {
+      "count": 1,
+      "label": "Centrally Sponsored Scheme"
+     }
+    ],
+    "identifier": "schemeType",
+    "label": "Scheme Type",
+    "type": "RefinementSelectFacet"
+   }
+  ],
+  "hits": {
+   "items": [
+    {
+     "fields": {
+      "age": {
+       "female": {
+        "gte": 14,
+        "lte": 40
+       }
+      },
+      "beneficiaryState": [
+       "Rajasthan"
+      ],
+      "briefDescription": "Rajasthan State started a scheme \"Incentive for Girls\" for state students.",
+      "level": "State",
+      "nodalDepartmentName": "Agriculture Department",
+      "priority": 1,
+      "schemeCategory": [
+       "Agriculture,Rural & Environment",
+       "Women and Child"
+      ],
+      "schemeCloseDate": null,
+      "schemeFor": "Individual",
+      "schemeName": "Incentive To Girls",
+      "schemeShortTitle": "ITG",
+      "slug": "itg",
+      "tags": [
+       "Financial Assistance",
+       "Girl Education",
+       "Empowerment",
+       "Higher Education"
+      ]
+     },
+     "highlight": {},
+     "id": "wcbTF5gB0AGc0F0iQDbX"
+    },
+    {
+     "fields": {
+      "age": {
+       "female": {
+        "gte": 5,
+        "lte": 18
+       }
+      },
+      "beneficiaryState": [
+       "Rajasthan"
+      ],
+      "briefDescription": "The scheme aims to provide financial assistance and encouragement to girls with physical disabilities studying in Government schools from Class 1 to 12 in Rajasthan.",
+      "level": "State",
+      "nodalDepartmentName": "Education (Elementary and Secondary) Department",
+      "priority": 1,
+      "schemeCategory": [
+       "Education & Learning"
+      ],
+      "schemeCloseDate": null,
+      "schemeFor": "Individual",
+      "schemeName": "Economic Viability Award for Girls with Physical Disabilities",
+      "schemeShortTitle": "EVAGPD",
+      "slug": "evagpd",
+      "tags": [
+       "Physical Disability",
+       "Special Needs",
+       "Girls",
+       "Financial Assistance"
+      ]
+     },
+     "highlight": {},
+     "id": "oLmw0Z8Bxr5F4SZ6QHZJ"
+    },
+    {
+     "fields": {
+      "age": {
+       "de-notified, nomadic, and semi-nomadic (dnt) communities": {
+        "gte": 10,
+        "lte": 79
+       },
+       "ews": {
+        "gte": 10,
+        "lte": 79
+       },
+       "female": {
+        "gte": 10,
+        "lte": 79
+       },
+       "general": {
+        "gte": 10,
+        "lte": 79
+       },
+       "male": {
+        "gte": 10,
+        "lte": 79
+       },
+       "obc": {
+        "gte": 10,
+        "lte": 79
+       },
+       "particularly vulnerable tribal groups (pvtg)": {
+        "gte": 10,
+        "lte": 79
+       },
+       "person with disability": {
+        "gte": 10,
+        "lte": 79
+       },
+       "sc": {
+        "gte": 10,
+        "lte": 79
+       },
+       "st": {
+        "gte": 10,
+        "lte": 79
+       },
+       "transgender": {
+        "gte": 10,
+        "lte": 79
+       },
+       "widow": {
+        "gte": 10,
+        "lte": 79
+       }
+      },
+      "beneficiaryState": [
+       "Rajasthan"
+      ],
+      "briefDescription": "The scheme aims to provide affordable and accessible public transport by offering a 30 percent concession in travel fare to women and girls traveling within the Rajasthan State boundary.\n",
+      "level": "State",
+      "nodalDepartmentName": "Transport Department",
+      "priority": 1,
+      "schemeCategory": [
+       "Transport & Infrastructure"
+      ],
+      "schemeCloseDate": null,
+      "schemeFor": "Individual",
+      "schemeName": "30 Percent Concession in Travel Fare for Women/Girls",
+      "schemeShortTitle": "TPCTFWG",
+      "slug": "tpctfwg",
+      "tags": [
+       "Fare Discount",
+       "Travel Concession",
+       "Women",
+       "Girls"
+      ]
+     },
+     "highlight": {},
+     "id": "yCLl-p8BRcXDuUu4jhjp"
+    }
+   ],
+   "page": {
+    "from": 0,
+    "pageNumber": 0,
+    "size": 3,
+    "total": 364,
+    "totalPages": 122
+   }
+  },
+  "sortedBy": "multiple_sort",
+  "summary": {
+   "appliedFilters": [
+    {
+     "display": "ComboBoxFacet",
+     "id": "beneficiaryState_Rajasthan",
+     "identifier": "beneficiaryState",
+     "label": "State",
+     "type": "ValueSelectedFilter",
+     "value": "Rajasthan"
+    }
+   ],
+   "disabledFilters": [],
+   "query": "Incentive To Girls",
+   "sortOptions": [
+    {
+     "id": "multiple_sort",
+     "label": "Relevance"
+    },
+    {
+     "id": "schemename-asc",
+     "label": "Scheme Name (A->Z)"
+    },
+    {
+     "id": "schemename-desc",
+     "label": "Scheme Name (Z->A)"
+    }
+   ],
+   "total": 364
+  }
+ },
+ "error": "null",
+ "errorDescription": "",
+ "status": "Success",
+ "statusCode": 200
+}

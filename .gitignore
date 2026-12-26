@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+
+# raw scraped scheme files (554 MB), rebuilt by scripts
+Documents/
+.claude/settings.local.json

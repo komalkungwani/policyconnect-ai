@@ -1,0 +1,36 @@
+{
+ "title": "Search experiments (24 Dec 2026)",
+ "verdict": "Top-10 quality hasn't moved in 18 runs (0.69–0.77 nDCG@10). Within the 25 results people read, the bot now shows 86% of the important schemes (Recall@25 0.83 → 0.86), and 92% are somewhere in the list (0.76 at the start). Setup: 50 reranker candidates + HyDE + BM25 keyword ranking (owner kept BM25 on 25 Dec: same scores as Postgres ranking, may help later). LLM keywords and sub-needs are off.",
+ "points": [
+  "BM25 is not the fix here: it changes which schemes enter the keyword list, but the missed schemes are lost later. KCC is #4 by keywords and still lands at #32–35 after the meaning and keyword lists are mixed (RRF) and own-state schemes get their boost.",
+  "LLM keywords are sensible (smartphone → mobile phone, tablet; khana → food security). With BM25 they do what they should: the SC student tablet scheme (c06) moves to keyword #9 and search #12, so it reaches the reranker, but the reranker reads “smartphone” and scores a tablet low, so it stays out of the top 10. With ts_rank_cd it never gets in: schemes matching several common words (Gujarat, subsidy, purchase) outrank one matching the single rare word “tablet”; BM25's rare-word weighting is what fixes that.",
+  "More candidates (run 5) proved the last step is the reranker: with 60, KCC, PM-Kisan, solar pump and NSFDC reach it and show up (#15–#36), but it scores them below Haryana-specific and other schemes, so the top 10 doesn't change, and search takes ~11 s instead of ~6 s.",
+  "Next to try: the reranker only reads the literal question. Give it the person's situation and need in plain words (e.g. 'small farmer, crops: insurance, loans, irrigation, income support'), or add a central-scheme boost after reranking so strong central schemes are not pushed below own-state ones.",
+  "So BM25 + LLM keywords is the better search for rare needs, but the gain only shows once the reranker also sees the related words (or the user's need, not just the literal word).",
+  "Speed vs coverage: each extra 15 candidates costs about 1.5–2 s (the reranker reads ~0.16 s per scheme on this laptop). 50 was chosen over 60 to stay under ~10 s; solar pump and NSFDC (#51–53 in search) need 60.",
+  "Spelling out broad needs (runs 8–9) works for search, not for the reranker: when the reranker read the long list, general farm schemes (dairy, poultry, extension) scored as 'relevant' and pushed the specific ones down (c03 0.64 → 0.39). Search-only expansion keeps the top 10 and still brings solar pump in. It costs nothing extra: the sub-needs come from the intent call we already make.",
+  "Still missing everywhere: Organic farming (PKVY), NSFDC micro-credit, and the SC student tablet scheme; PM-GKAY stays at #18. These need a ranking change (e.g. a central-scheme boost) or a better reranker query, not more candidates.",
+  "Sub-needs were removed after runs 8–9: search-only expansion added one scheme to the list (solar pump), but the top 10 didn't change, so the owner chose to keep the intent prompt simpler.",
+  "HyDE (run 14) beat sub-needs on coverage (0.92 vs 0.88) without touching the reranker: an imagined scheme page is written in the same language as real scheme pages, so meaning search finds solar pump, NSFDC and moves KCC/PM-Kisan up. Its made-up amounts are only used for search, never shown.",
+  "BM25 + LLM keywords + HyDE (run 16) brings the student tablet schemes into the list (#27–28) but pushes other good schemes out of the top 20 (Recall@20 0.83 → 0.79). Substitutes like tablet-for-smartphone need a reranker that understands them, not more keyword matching.",
+  "Coverage is now judged at the top 25 (5 pages of 5), the owner's estimate of how far people read. HyDE + BM25 (run 18) equals HyDE alone; the owner kept BM25 on, since rare words (tablet, smartphone) weigh more with it and it may help as the eval grows."
+ ],
+ "runs": [
+  "1 · Baseline (ts_rank_cd keywords)",
+  "2 · BM25 keywords",
+  "3 · BM25 + LLM keywords",
+  "4 · ts_rank_cd + LLM keywords",
+  "5 · 60 reranker candidates",
+  "6 · 45 reranker candidates",
+  "7 · 50 reranker candidates",
+  "8 · sub-needs for broad needs",
+  "9 · sub-needs for search only",
+  "10 · sub-needs removed (check)",
+  "13 · full lists saved",
+  "14 · HyDE (meaning search)",
+  "15 · HyDE, with recall@20",
+  "16 · BM25 + LLM keywords + HyDE",
+  "17 · HyDE (recall@25)",
+  "18 · HyDE + BM25"
+ ]
+}

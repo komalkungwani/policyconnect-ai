@@ -1,0 +1,50 @@
+{"id": "p01", "type": 1, "query": "I am a farmer, what schemes are there for me?", "person": {"state": "Rajasthan", "gender": "Male", "caste": "General"}, "label_terms": ["farmer"]}
+{"id": "p02", "type": 1, "query": "I am a fisherman", "person": {"state": "Kerala", "gender": "Male", "caste": "Other Backward Class (OBC)"}, "label_terms": ["fisher"]}
+{"id": "p03", "type": 1, "query": "I work as a construction worker", "person": {"state": "Maharashtra", "gender": "Male", "caste": "General"}, "label_terms": ["construction worker", "building and other construction"]}
+{"id": "p04", "type": 1, "query": "I am a widow, what help can I get?", "person": {"state": "Tamil Nadu", "gender": "Female", "caste": "General"}, "label_terms": ["widow"]}
+{"id": "p05", "type": 1, "query": "I am a senior citizen above 60", "person": {"state": "Uttar Pradesh", "gender": "Male", "caste": "General"}, "label_terms": ["old age", "senior citizen"]}
+{"id": "p06", "type": 1, "query": "I am a person with disability", "person": {"state": "Delhi", "gender": "Male", "caste": "General"}, "label_terms": ["disab", "divyang"]}
+{"id": "p07", "type": 1, "query": "I am a handloom weaver", "person": {"state": "Karnataka", "gender": "Female", "caste": "Scheduled Caste (SC)"}, "label_terms": ["weaver", "handloom"]}
+{"id": "p08", "type": 1, "query": "I am a street vendor", "person": {"state": "Madhya Pradesh", "gender": "Male", "caste": "Other Backward Class (OBC)"}, "label_terms": ["street vendor"]}
+{"id": "p09", "type": 1, "query": "I am an ex-serviceman", "person": {"state": "Punjab", "gender": "Male", "caste": "General"}, "label_terms": ["ex-servicem", "ex servicem"]}
+{"id": "p10", "type": 1, "query": "I am a sportsperson", "person": {"state": "Haryana", "gender": "Female", "caste": "General"}, "label_terms": ["sportsperson", "sports person", "athlete"]}
+{"id": "p11", "type": 1, "query": "I have a dairy and keep cows", "person": {"state": "Gujarat", "gender": "Male", "caste": "General"}, "label_terms": ["dairy", "milch"]}
+{"id": "p12", "type": 1, "query": "I am a transgender person", "person": {"state": "Tamil Nadu", "gender": "Transgender", "caste": "General"}, "label_terms": ["transgender"]}
+{"id": "p13", "type": 1, "query": "I am a journalist", "person": {"state": "Uttarakhand", "gender": "Male", "caste": "General"}, "label_terms": ["journalist"]}
+{"id": "p14", "type": 1, "query": "I am an artisan", "person": {"state": "Karnataka", "gender": "Female", "caste": "Scheduled Caste (SC)"}, "label_terms": ["artisan"]}
+{"id": "p15", "type": 1, "query": "I am a girl student in class 11", "person": {"state": "Rajasthan", "gender": "Female", "caste": "General"}, "label_terms": ["girl student", "girls"]}
+{"id": "n01", "type": 2, "query": "I am a student and need financial assistance for my studies", "person": {"state": "Bihar", "gender": "Male", "caste": "Other Backward Class (OBC)"}, "label_terms": ["scholarship"]}
+{"id": "n02", "type": 2, "query": "I am a farmer and facing a lot of financial issues", "person": {"state": "Rajasthan", "gender": "Male", "caste": "General"}, "label_terms": ["farmer"]}
+{"id": "n03", "type": 2, "query": "I want to start my own business, I am an SC entrepreneur", "person": {"state": "Tamil Nadu", "gender": "Male", "caste": "Scheduled Caste (SC)"}, "label_terms": ["entrepreneur", "capital subsidy"]}
+{"id": "n04", "type": 2, "query": "We are a women self-help group doing leather work and need money", "person": {"state": "Karnataka", "gender": "Female", "caste": "Scheduled Caste (SC)"}, "label_terms": ["leather", "self-help group"]}
+{"id": "n05", "type": 2, "query": "My father needs money for treatment of a serious illness", "person": {"state": "Rajasthan", "gender": "Male", "caste": "General"}, "label_terms": ["medical", "treatment"]}
+{"id": "n06", "type": 2, "query": "I need help for my daughter's marriage", "person": {"state": "Bihar", "gender": "Female", "caste": "Other Backward Class (OBC)"}, "label_terms": ["marriage"]}
+{"id": "n07", "type": 2, "query": "I am a farmer and want a solar pump for irrigation", "person": {"state": "Rajasthan", "gender": "Male", "caste": "General"}, "label_terms": ["solar pump"]}
+{"id": "n08", "type": 2, "query": "My crops were destroyed by rain, I need compensation or insurance", "person": {"state": "Maharashtra", "gender": "Male", "caste": "General"}, "label_terms": ["crop loss", "crop insurance", "crop damage"]}
+{"id": "n09", "type": 2, "query": "I want a loan to open a small shop", "person": {"state": "Uttar Pradesh", "gender": "Male", "caste": "General"}, "label_terms": ["loan"]}
+{"id": "n10", "type": 2, "query": "I am unemployed and want skill training to get a job", "person": {"state": "Odisha", "gender": "Male", "caste": "Scheduled Tribe (ST)"}, "label_terms": ["skill", "training"]}
+{"id": "n11", "type": 2, "query": "I am an SC student preparing for competitive exams and need coaching", "person": {"state": "Haryana", "gender": "Male", "caste": "Scheduled Caste (SC)"}, "label_terms": ["coaching"]}
+{"id": "n12", "type": 2, "query": "Farm electricity bill is too high, any help?", "person": {"state": "Rajasthan", "gender": "Male", "caste": "General"}, "label_terms": ["electricity bill"]}
+{"id": "n13", "type": 2, "query": "I am old and have no income, I need a pension", "person": {"state": "Maharashtra", "gender": "Female", "caste": "General"}, "label_terms": ["pension"]}
+{"id": "n14", "type": 2, "query": "I don't have a pucca house, I need help to build one", "person": {"state": "Madhya Pradesh", "gender": "Male", "caste": "Scheduled Tribe (ST)"}, "label_terms": ["house", "housing"]}
+{"id": "n15", "type": 2, "query": "I am a girl and want a scholarship for higher education", "person": {"state": "Kerala", "gender": "Female", "caste": "General"}, "label_terms": ["scholarship"]}
+{"id": "o01", "type": 4, "query": "Which schemes give a loan without collateral?", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["collateral"]}
+{"id": "o02", "type": 4, "query": "Is there any scheme that pays coaching fees?", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["coaching"]}
+{"id": "o03", "type": 4, "query": "Schemes that give interest subsidy on loans", "person": {"state": "Gujarat", "gender": "Male", "caste": "General"}, "label_terms": ["interest subsid", "interest subvention"]}
+{"id": "o04", "type": 4, "query": "Any scheme that gives a free bicycle to girls?", "person": {"state": null, "gender": "Female", "caste": null}, "label_terms": ["bicycle", "cycle"]}
+{"id": "o05", "type": 4, "query": "Hostel facility for students from poor families", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["hostel"]}
+{"id": "o06", "type": 4, "query": "Scheme that gives a laptop to students", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["laptop"]}
+{"id": "o07", "type": 4, "query": "Insurance for fishermen", "person": {"state": null, "gender": "Male", "caste": null}, "label_terms": ["fishermen", "fisher"]}
+{"id": "o08", "type": 4, "query": "Financial help for inter-caste marriage", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["inter-caste", "inter caste"]}
+{"id": "o09", "type": 4, "query": "Scholarship for SC students to study abroad", "person": {"state": null, "gender": "Male", "caste": "Scheduled Caste (SC)"}, "label_terms": ["abroad", "overseas"]}
+{"id": "o10", "type": 4, "query": "Reimbursement of tuition fees", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["tuition fee"]}
+{"id": "o11", "type": 4, "query": "Subsidy for drip irrigation", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["drip"]}
+{"id": "o12", "type": 4, "query": "Help with funeral expenses after a death in the family", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["funeral", "death", "cremation"]}
+{"id": "o13", "type": 4, "query": "Free sewing machine for women", "person": {"state": null, "gender": "Female", "caste": null}, "label_terms": ["sewing machine"]}
+{"id": "o14", "type": 4, "query": "Pension for persons with disability", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["disability pension", "disabled pension", "pension"]}
+{"id": "o15", "type": 4, "query": "Scheme for buying a tractor or farm machinery", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["tractor", "farm machinery", "agricultural machinery"]}
+{"id": "s01", "type": 3, "query": "KSS scheme kya hai", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["kayaka spoorthi"]}
+{"id": "s02", "type": 3, "query": "PM Kisan", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["kisan samman nidhi"]}
+{"id": "s03", "type": 3, "query": "fasal bima yojana", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["fasal bima"]}
+{"id": "s04", "type": 3, "query": "Incentive to girls", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["incentive to girls"]}
+{"id": "s05", "type": 3, "query": "kisan credit card", "person": {"state": null, "gender": null, "caste": null}, "label_terms": ["kisan credit card"]}

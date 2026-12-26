@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolicyConnect AI design notes</title>
+<meta name="claude:search" content="Design notes for a learning project that turns Indian government scheme data into a RAG chatbot. Explains chunking, embeddings and retrieval with a live chunking demo, compares design options with pros and cons, logs decisions and problems, and ends with interview questions and answers. Reads like a journal article with a pipeline diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6170,#a3a7b8);--line:light-dark(#e3e5ec,#262839);--soft:light-dark(#f3f4f8,#161827);--acc:light-dark(#1d2bd8,#8f99ff);--acc2:light-dark(#e8eaff,#1c2150);--ok:light-dark(#0b7a4b,#5fd39c);--warn:light-dark(#a3470b,#f0a36b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}h3{font-size:21px;margin-top:1.4em}
+p,li{max-width:70ch}a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--acc2);outline:none}
+.scroll{overflow-x:auto}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;margin-top:28px}
+.fig b{display:block;font:600 34px/1 Spectral,Georgia,serif;color:var(--acc)}.fig span{font-size:14px;color:var(--mute)}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:30px;counter-reset:s}
+.step{background:var(--soft);border-radius:12px;padding:14px 14px 16px;position:relative}
+.step.on{background:var(--acc);color:#fff}.step.on small{color:#dfe2ff}
+.step b{display:block;font-size:15px}.step small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:4px}
+.step em{font-style:normal;font-size:12.5px;font-weight:600;display:inline-block;margin-top:8px;padding:2px 8px;border-radius:20px;background:var(--bg);color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chunks{display:grid;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
+.chunk{border-left:4px solid var(--acc);background:var(--soft);padding:10px 12px;border-radius:0 8px 8px 0;font-size:14px;white-space:pre-wrap}
+.chunk.cut{border-left-color:var(--warn)}
+.chunk header{font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:4px;white-space:normal}
+.note{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+tr.pick td:first-child{font-weight:600;color:var(--acc)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--acc2);color:var(--acc)}
+.tag.ok{background:light-dark(#e2f5ec,#12301f);color:var(--ok)}.tag.warn{background:light-dark(#fbeee3,#3a2414);color:var(--warn)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:16.5px;min-height:28px}
+details p,details ul{margin:.6em 0 0}
+.q{display:grid;gap:0}
+code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{font-size:13px;background:var(--soft);padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre}
+svg text{font:13px Inter,sans-serif;fill:var(--ink)}
+.small{font-size:13.5px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.bar div{background:var(--soft);border-radius:6px;height:22px}.bar i{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.bar b{font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:72px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>PolicyConnect AI: design notes</h1>
+  <p class="lead">How 5,264 Indian government schemes become a chatbot that answers correctly: what each RAG step does, the options at each step, what we chose and why, what went wrong, and how to explain it in an interview.</p>
+  <div class="pipe" aria-label="Pipeline">
+    <div class="step"><b>Fetch</b><small>myScheme API → raw JSON, untouched</small><em class="ok-built">Built</em></div>
+    <div class="step"><b>Clean</b><small>One model, enums, Markdown text, filters · <a href="https://claude.ai/artifact/PLgARC5H35Scwsw4Zsd2D4" style="color:inherit">explained</a></small><em>Built</em></div>
+    <div class="step"><b>Chunk</b><small>One topic per piece, with context header + metadata</small><em>Built</em></div>
+    <div class="step on"><b>Embed</b><small>Each chunk → a list of numbers (a vector)</small><em>Decide</em></div>
+    <div class="step on"><b>Index</b><small>Store vectors + metadata, searchable</small><em>Decide</em></div>
+    <div class="step on"><b>Retrieve</b><small>Filter → search → rerank the best chunks</small><em>Decide</em></div>
+    <div class="step on"><b>Answer</b><small>LLM writes only from those chunks, with citations</small><em>Decide</em></div>
+  </div>
+  <div class="figs">
+    <div class="fig"><b>5,264</b><span>schemes fetched (5 failed)</span></div>
+    <div class="fig"><b>92,676</b><span>chunks, max 349 words</span></div>
+    <div class="fig"><b>8</b><span>schemes we develop on first</span></div>
+    <div class="fig"><b>/*FILTERED*/</b><span>schemes with filter values</span></div>
+  </div>
+</div></header>
+
+<nav><div class="scroll">
+  <a href="#how">How RAG works</a><a href="#match">Matching example</a><a href="#product">Notifications + chat</a><a href="#queries">Queries</a><a href="#flow">Finding schemes</a><a href="#eligq">Eligibility questions</a><a href="https://claude.ai/artifact/PLgARC5H35Scwsw4Zsd2D4">Clean record explained ↗</a><a href="#chunking">Chunking demo</a><a href="#options">All the ways</a><a href="#enums">Enums</a><a href="#decisions">Decisions</a><a href="#problems">Problems</a><a href="#why">Decisions explained</a><a href="#interview">Interview prep</a><a href="#next">Next</a>
+</div></nav>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How RAG works, in plain words</h2>
+  <p>An LLM doesn't know our 5,264 schemes, and if it guesses, it may invent amounts or rules. <b>RAG (retrieval-augmented generation)</b> fixes that: for each question we first <i>find</i> the few relevant passages in our data, then ask the LLM to answer <i>only from those passages</i>, citing them. Four ideas make that work:</p>
+  <div class="cols">
+    <div>
+      <h3>1. Chunking: cut documents into small pieces</h3>
+      <p>A scheme page is too long and covers too many topics to search as one unit. We cut it into pieces ("chunks") that each cover one topic, such as "ITG: eligibility" or "ITG: how to apply online". A good chunk answers one kind of question and still makes sense when read alone.</p>
+      <h3>2. Embedding: turn text into numbers that capture meaning</h3>
+      <p>An embedding model reads a chunk and outputs a vector, e.g. 1,024 numbers. Texts with similar meaning get vectors that point in similar directions, even with different words: "money for girl students" lands near "₹25,000 per annum to girl students". The question is embedded the same way, then we look for the closest chunks.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 440 280" width="100%" role="img" aria-label="Chunks as points in meaning space, with the question near eligibility chunks">
+        <rect x="1" y="1" width="438" height="278" rx="12" fill="none" stroke="var(--line)"/>
+        <g fill="var(--acc)" opacity=".85"><circle cx="300" cy="80" r="7"/><circle cx="330" cy="105" r="7"/><circle cx="285" cy="118" r="7"/></g>
+        <text x="250" y="58">eligibility chunks</text>
+        <g fill="var(--mute)"><circle cx="90" cy="70" r="7"/><circle cx="118" cy="96" r="7"/><circle cx="80" cy="200" r="7"/><circle cx="120" cy="225" r="7"/><circle cx="330" cy="225" r="7"/><circle cx="360" cy="200" r="7"/></g>
+        <text x="58" y="50">benefit chunks</text><text x="60" y="258">documents chunks</text><text x="300" y="258">FAQ chunks</text>
+        <circle cx="318" cy="140" r="9" fill="none" stroke="var(--warn)" stroke-width="3"/>
+        <text x="210" y="168" style="fill:var(--warn);font-weight:600">question: "am I eligible?"</text>
+        <circle cx="315" cy="108" r="58" fill="none" stroke="var(--acc)" stroke-dasharray="5 5"/>
+      </svg>
+      <p class="small">Toy picture: real vectors have about a thousand dimensions, but the idea is the same. Nearby means similar meaning, so the closest chunks are retrieved.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>3. Index: a database that finds nearest vectors fast</h3><p>A vector index stores every chunk's vector with its <b>metadata</b> (state, category, gender filters, link…). It can answer "the 20 closest chunks to this question vector, but only where state = Rajasthan" in milliseconds. Metadata filters are exact; vector closeness is fuzzy. Correct answers need both.</p></div>
+    <div><h3>4. Retrieve, then generate</h3><p>Retrieval returns the top chunks; an optional <b>reranker</b> (a slower, smarter model) re-orders them. The LLM then gets the question plus those chunks and must answer only from them, cite them, and say "I don't know" when they don't contain the answer.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="match"><div class="wrap">
+  <h2>How matching works: a toy example</h2>
+  <p>Pretend the embedding model measures only three things, <b>[money, education, documents]</b>, each from 0 to 1. Real models use about 1,000 unnamed numbers they learned themselves, but the matching is the same.</p>
+  <div class="cols">
+    <div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Chunk</th><th>Text</th><th>Vector</th></tr></thead><tbody>
+        <tr><td>A · ITG benefits</td><td>₹15,000–₹40,000 per year to girl students</td><td>[0.9, 0.6, 0.1]</td></tr>
+        <tr><td>B · ITG documents</td><td>Jan-Aadhaar, photograph, marksheet</td><td>[0.1, 0.3, 0.9]</td></tr>
+        <tr><td>C · RCMRF benefits</td><td>Medical help up to ₹50 lakh for treatment</td><td>[0.8, 0.0, 0.2]</td></tr>
+      </tbody></table></div>
+      <p>Question: <b>"Ladkiyon ko padhai ke liye kitna paisa milta hai?"</b>, which the same model turns into <b>[0.8, 0.7, 0.0]</b>.</p>
+      <p><b>Cosine similarity</b> measures how much two vectors point the same way: multiply matching numbers and add them up, then divide by both lengths. 1 means the same meaning, 0 means unrelated.</p>
+    </div>
+    <div>
+      <div class="bars" id="bars"></div>
+      <ul>
+        <li><b>A wins with no shared words.</b> "ladkiyon / padhai / paisa" matches "girl students / ₹15,000" by meaning, which is why a multilingual model can match Hinglish questions to English text.</li>
+        <li><b>C scores 0.73 although it's the wrong scheme.</b> Matching is fuzzy, so exact metadata filters (state, gender) run first, and the LLM may answer only from the given text.</li>
+        <li><b>If A, B and C were one chunk</b>, its vector would be their average and would match nothing strongly. That's why each chunk covers one topic.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="product"><div class="wrap">
+  <h2>Notifications need no AI; the chatbot uses RAG only where it must</h2>
+  <div class="cols">
+    <div>
+      <h3>Notifications: a deterministic filter match</h3>
+      <p>The user registers with date of birth, gender, caste category, state, rural/urban, occupation, student/BPL/disability flags, using the same enums as the scheme filters. When a scheme is added or changed, a database query finds matching users and notifies them. The result is testable, free, instant and explainable: "Rajasthan ✓, female ✓, age 22 ✓".</p>
+      <ul>
+        <li>"All" on a filter matches everyone. A field the user left blank means "unknown", not "no": don't exclude them silently.</li>
+        <li>Store the date of birth, not the age, so the age is always current.</li>
+        <li>myScheme filters stop at the <b>state</b>. City or district rules, and conditions like "family income below ₹2 lakh", exist only in the eligibility text. Later, an LLM could extract them once per scheme, offline and reviewed by a person, into extra fields. Notifications themselves still need no AI.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Chatbot: three paths, chosen by a small router</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Path</th><th>Why reliable + fast</th></tr></thead><tbody>
+        <tr><td><b>A.</b> About the selected scheme (most common, since users arrive from a notification)</td><td>Put the scheme's full clean Markdown in the prompt; <b>no search</b></td><td>Nothing to miss. A scheme is ~1,000 words (99% under 2,750), so it fits easily; prompt caching speeds up follow-ups</td></tr>
+        <tr><td><b>B.</b> "Which schemes am I eligible for?"</td><td>The same SQL as notifications; the LLM only explains</td><td>Eligibility comes from data, not a guess; instant</td></tr>
+        <tr><td><b>C.</b> Open questions across schemes</td><td>RAG: profile filter → hybrid search over chunks → answer from the top schemes' full text</td><td>The only path that needs chunking and embeddings</td></tr>
+      </tbody></table></div>
+      <p class="small">On every path: answer only from the given text, cite the section and link, quote numbers exactly (an automatic check verifies them), show the data date, and say "the scheme page doesn't mention this" rather than guess. Stream answers so the first words appear immediately.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="queries"><div class="wrap">
+  <h2>Queries we want to support</h2>
+  <p>Every question is first sorted into one of these types; the type decides the path (A whole scheme, B database match, C search) and the safety rule. Examples mix English and Hinglish, as users will.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Type</th><th>Example</th><th>Path</th><th>Data used</th><th>Reliability rule</th></tr></thead><tbody>
+<tr><td>1</td><td>About the selected scheme</td><td>"Is scheme mein kitna paisa milega?"</td><td>A</td><td>Full text of that one scheme</td><td>Answer only from it; quote amounts exactly</td></tr>
+<tr><td>2</td><td>Am I eligible? (one scheme)</td><td>"Am I eligible for this?"</td><td>A + checker</td><td>Scheme filters, eligibility questions</td><td>Ask who it's for, then ask every question (the person may be a relative); reply with a status, never a final yes</td></tr>
+<tr><td>3</td><td>A scheme by name</td><td>"PM Kisan ke liye kaunse documents chahiye?"</td><td>Name lookup → A</td><td>Names, short titles</td><td>If two schemes match, ask which one</td></tr>
+<tr><td>4</td><td>Persona</td><td>"I'm a BPL student from a village in Rajasthan"</td><td>B</td><td>Filters (state, caste, BPL, student…)</td><td>Facts become filters; anything unclear is unknown, not no</td></tr>
+<tr><td>5</td><td>Problem or need</td><td>"Mera loan bahut badh gaya hai"</td><td>C</td><td>Search over scheme text</td><td>Show top schemes with the reason each matched; never invent one</td></tr>
+<tr><td>6</td><td>Persona + need</td><td>"Widow in Bihar, need money for my daughter's wedding"</td><td>B then C</td><td>Filters first, then search inside them</td><td>Filters remove wrong schemes before search ranks</td></tr>
+<tr><td>7</td><td>Browse a category</td><td>"Agriculture schemes in Maharashtra"</td><td>B</td><td>Category + state filters</td><td>A plain list from the database; no LLM needed</td></tr>
+<tr><td>8</td><td>Compare</td><td>"PMAY vs my state's housing scheme"</td><td>Name lookup → A for each</td><td>Full text of 2–3 schemes</td><td>Side-by-side table; say when a field is missing</td></tr>
+<tr><td>9</td><td>Which of these am I eligible for?</td><td>"Out of these 5, which can I get?"</td><td>B + checker per scheme</td><td>Filters, eligibility questions</td><td>Ask shared questions once (e.g. income), then a status per scheme</td></tr>
+<tr><td>10</td><td>Follow-up</td><td>"How do I apply for the second one?" "And for my mother?"</td><td>Same path as before</td><td>Chat state: shown schemes, profile changes</td><td>Keep the schemes on screen; a different person needs a different profile</td></tr>
+<tr><td>11</td><td>Deadlines</td><td>"Which schemes close this month?"</td><td>B</td><td>Open and close dates</td><td>Few schemes publish dates: say so</td></tr>
+<tr><td>12</td><td>General help</td><td>"What is DBT?" "How do I get an income certificate?"</td><td>Help notes</td><td>A small reviewed help page</td><td>If not covered, point to the official source</td></tr>
+<tr><td>13</td><td>Out of scope</td><td>Weather; "fill the form for me"; "check my application status"</td><td>Refuse politely</td><td>None</td><td>Never ask for Aadhaar or documents; link the department for status</td></tr>
+  </tbody></table></div>
+  <p class="small">Most users arrive from a notification, so types 1, 2 and 10 matter most. Types 5 and 6 are the hardest: users describe a problem, while schemes describe a solution, so words rarely match.</p>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <h2>Finding schemes: four questions, then one need question</h2>
+  <p>Decided 2026-12-21. Example: "I am a farmer" (Rajasthan, Male, General, not a student). All numbers are real counts from our database.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>What happens</th><th>p01 example</th><th>AI?</th></tr></thead><tbody>
+<tr><td>1. Four basic questions</td><td>Always ask state, gender, caste, student (never assumed from the profile). SQL keeps only schemes this person is eligible for.</td><td>5,264 → 827 schemes</td><td>No</td></tr>
+<tr><td>2. Build the pool</td><td>Schemes tagged with the person's occupation (only when the question says it) ∪ the RAG top 50 for the question. The tag finds what RAG ranks low; RAG finds untagged schemes (Kisan Credit Card, Khet Talai have no Farmer tag).</td><td>58 tagged ∪ 50 RAG (24 in both) = 84</td><td>Search only</td></tr>
+<tr><td>3. Count needs</td><td>Count the pool's <code>sub_categories</code> (categories are too coarse: 56 of 58 are "Agriculture"). A small map gives friendly labels.</td><td>Seeds &amp; fertilizer 27, Financial help 27, Animals 10, Land &amp; water 10, Machinery &amp; solar 8, Insurance 4, Pension 3…</td><td>No (one SQL count)</td></tr>
+<tr><td>4. Ask the need</td><td>For a broad persona, show the top 5–6 as buttons with counts, plus "Show all". Typing a need ("I need a tractor") skips the buttons.</td><td>[💧 Land &amp; water (10)] [🚜 Machinery &amp; solar (8)] … [📋 Show all]</td><td>No</td></tr>
+<tr><td>5. Rank inside the need</td><td>Keep pool schemes with that sub-category; RAG ranks them for "farmer needs land and water help". A scheme with two sub-categories can show under both.</td><td>10 schemes: Khet Talai, Diggy, PMKSY Per Drop More Crop…</td><td>Search</td></tr>
+<tr><td>6. One scheme</td><td>Tap a scheme → full details (whole scheme to the LLM) + "Am I eligible?" (official questions → soft status → myScheme link).</td><td>Khet Talai details</td><td>LLM</td></tr>
+  </tbody></table></div>
+  <h3>Rules behind it</h3>
+  <ul>
+    <li><b>Filters mean eligibility, not tag match.</b> myScheme's Gender checkbox matches the tag literally: ticking only "Male" for Rajasthan farmers shows 1 scheme and hides 61 marked "All". Ours treats "All" as open to everyone, giving 62 (43 Rajasthan + 19 Central), the same as ticking both "All" and "Male" on the site. Caste = General then removes 4 SC/ST-only schemes → 58.</li>
+    <li><b>Ranking order:</b> RRF score + a small boost for own-state and persona-specific schemes (0.2 of a #1 rank each; 0.5 crowded out good central schemes). Each result says why it was boosted. The evaluation set decides the final weights.</li>
+    <li><b>Occupation</b> is never asked and never a filter (only ~1,300 schemes are tagged); it's optional, taken from the question, and used only for the pool and the boost.</li>
+    <li><b>Show everything relevant, not just a top 10:</b> narrow questions show the top results + "Show more"; "Show all" lists the pool grouped by need.</li>
+    <li><b>Any language:</b> the intent step always passes the search query in English (Postgres keyword search uses the English dictionary); the reply goes back in the user's language. bge-m3 is multilingual, so names like "Jaivik Kheti" still match "organic farming".</li>
+  </ul>
+  <p class="small">Evaluation consequence: recall over all relevant schemes (recall@50) becomes a main number, with nDCG@10 for order. The golden set (eval/golden.jsonl, 15 questions) tests retrieval only, with the person given; intent and final-answer tests come later.</p>
+</div></section>
+
+<section class="band" id="eligq"><div class="wrap">
+  <h2>Eligibility questions: myScheme's own checker, stored in every scheme</h2>
+  <p>Many myScheme pages have a <b>Check Eligibility</b> button that asks a few Yes/No questions, one after another. We store those questions in each scheme, so the chatbot can ask them, then say how likely the user is to be eligible.</p>
+  <div class="cols">
+    <div>
+      <h3>How we found them</h3>
+      <ol>
+        <li>Clicked "Check Eligibility" on a scheme in Chrome and watched the network. The button opens a separate page: <code>rules.myscheme.gov.in/en/check-eligibility/&lt;slug&gt;</code>.</li>
+        <li>That page carries its data in a <code>__NEXT_DATA__</code> block. Inside is a <b>JSON Schema</b> of the whole question tree: <code>properties</code> is the first question, and <code>dependencies</code> says "when question X = Yes, show question Y".</li>
+        <li>So <b>one GET per scheme gives every question and branch</b>. No need to click through every Yes/No combination.</li>
+        <li>A 404 means the scheme has no checker; we store an empty list.</li>
+        <li>The verdict ("eligible: true/false") comes from a separate endpoint that rejects direct calls (Forbidden). <b>We don't call it or work around it.</b> We tried it only through the real form, by hand, on 2 schemes.</li>
+      </ol>
+      <h3>How we fetched them</h3>
+      <p>Same polite rules as the scheme fetch: 1 request every 2 s, resumable, in its own session. It took 3h20m with 0 failures.</p>
+    </div>
+    <div>
+      <h3>What we got</h3>
+      <div class="scroll"><table class="stack"><tbody>
+        <tr><td>Schemes checked</td><td>5,269</td></tr>
+        <tr><td>Schemes with a checker</td><td>3,646 (69%)</td></tr>
+        <tr><td>Questions in total</td><td>18,635 (~5 per scheme)</td></tr>
+        <tr><td>Answer types</td><td>17,686 Yes/No, 404 true/false, a few with other choices (Male/Female, Rural/Urban)</td></tr>
+        <tr><td>Questions that repeat a profile field</td><td>4,931 (26%): state 1,638, age 1,111, caste 476, disability 382, student 378, occupation 340, gender 264, BPL 187, marital status 155</td></tr>
+      </tbody></table></div>
+      <h3>One stored question (scheme imspesy)</h3>
+<pre>{"id": "areYou18",
+ "question": "Are you 18 years old or above?",
+ "options": ["Yes", "No"],
+ "shown_if": {"areYou": "Yes"},   // asked only after "woman/girl = Yes"
+ "profile_field": "age",          // repeats a filter; still asked
+ "pass_answer": null}             // not published; to be labelled</pre>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>How the chatbot would use them (proposal)</h3>
+      <ol>
+        <li>First ask: "Who is this for: you, or someone else?" Users often ask for a parent, child or spouse, so the profile may describe the wrong person.</li>
+        <li><b>Ask every question</b>, one at a time, following <code>shown_if</code>. Never fill an answer silently from the profile. If it's for the user, the profile value can be shown as a suggested button ("Rajasthan?"), but they still tap to confirm.</li>
+        <li>Compare each answer with its <code>pass_answer</code>, then reply with a clear status:
+          <ul><li>"Likely eligible: 5 of 5 conditions met"</li><li>"Probably not: you are not in a self-help group"</li><li>"Can't tell yet: 2 questions unanswered"</li></ul></li>
+        <li>Always add: "The department makes the final decision when you apply", plus the official link.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Gaps to know about</h3>
+      <ul>
+        <li><b>The passing answer isn't published.</b> Usually it's "Yes", but not always ("Are you an income-tax payer?" should be "No"). Plan: an LLM suggests it once per question, a person reviews it.</li>
+        <li><b>The checker sometimes contradicts the scheme text.</b> imspesy's checker rejects women outside a self-help group, but its benefits offer a loan to individual women. rcmrf-mh asks "income ≤ ₹2 lakh?" while its text says above ₹2 lakh. When they disagree, show both and say so; don't pick one silently.</li>
+        <li>Asking everything means ~5 questions per scheme. Keep it quick: one tap per question, and stop as soon as one answer fails ("Probably not: …").</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="chunking"><div class="wrap">
+  <h2>Chunking demo on a real scheme</h2>
+  <p>Incentive To Girls (ITG, Rajasthan). Switch strategy and see what a retriever would have to work with. Orange chunks are cut in the middle of a section.</p>
+  <div class="tabs" role="group" aria-label="Chunking strategy">
+    <button id="s-whole" aria-pressed="false">Whole scheme, one chunk</button>
+    <button id="s-fixed" aria-pressed="false">Fixed 60-word windows</button>
+    <button id="s-ours" aria-pressed="true">By section + header (ours)</button>
+  </div>
+  <p class="note" id="s-note"></p>
+  <div class="chunks" id="chunks"></div>
+</div></section>
+
+<section class="band" id="options"><div class="wrap">
+  <h2>All the ways, with pros and cons</h2>
+  <p>Bold rows are my suggestion, not a decision: chunking and search are on hold until the evaluation set exists. Only data cleaning and section chunks are built.</p>
+
+  <h3>A. How to chunk</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+    <tr><td>Whole scheme = 1 chunk</td><td>Simplest; never splits context</td><td>One vector blurs benefits, eligibility and documents together, so matches get vague; too long to send many to the LLM</td></tr>
+    <tr><td>Fixed-size windows (e.g. 500 tokens, overlap 50)</td><td>Works on any text; the default in most tutorials</td><td>Cuts lists and steps in half; mixes sections; a half-list of eligibility rules can produce a wrong "yes"</td></tr>
+    <tr class="pick"><td>By section + context header (built)</td><td>One topic per chunk; lists stay whole; the header ("ITG | Rajasthan | Eligibility") keeps meaning; stable ids allow precise updates</td><td>Depends on our data having sections (it does); FAQ chunks are small</td></tr>
+    <tr><td>Semantic chunking (split where meaning shifts)</td><td>Good for long unstructured prose</td><td>Extra embedding calls; less predictable; our data already has clear sections</td></tr>
+    <tr><td>+ LLM-written context per chunk ("contextual retrieval")</td><td>Known to reduce retrieval misses</td><td>One LLM call per chunk (~93k), so it's paid; add only if evaluation shows misses</td></tr>
+    <tr><td>+ Parent expansion</td><td>Search small chunks, but give the LLM the whole section or scheme, so it gets precise matches and full context</td><td>Larger prompts; planned for answering</td></tr>
+  </tbody></table></div>
+
+  <h3>B. Chunk size</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Size</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+    <tr><td>Small (≤150 words)</td><td>Precise matches</td><td>Loses context; a rule may refer to the item above</td></tr>
+    <tr class="pick"><td>Medium (≤300 words, at line or sentence boundaries)</td><td>Most sections fit whole (median 52, 99th percentile 306)</td><td>A few long sections become 2–3 parts</td></tr>
+    <tr><td>Large (800+ words)</td><td>Full context</td><td>Fuzzy vectors; fewer chunks fit in the prompt</td></tr>
+  </tbody></table></div>
+
+  <h3>C. Embedding model</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+    <tr class="pick"><td>Local open-source multilingual (e.g. bge-m3, multilingual-e5-large)</td><td>Free; data never leaves the laptop; handles Hindi and Hinglish; no API key</td><td>Slower on a laptop CPU (measure on the 8 first); we run and update it ourselves</td></tr>
+    <tr><td>Hosted API (e.g. Voyage, OpenAI, Cohere multilingual)</td><td>Strong quality; fast; no local compute</td><td>Paid per token (small for our ~9M tokens, but every query costs too); needs a key; text leaves our machine</td></tr>
+    <tr><td>English-only small model</td><td>Fastest</td><td>Weak on Hindi queries, which users will type</td></tr>
+  </tbody></table></div>
+  <p class="small">Rule: the same model must embed both the chunks and the questions, and changing the model means re-embedding everything. At 1,024 numbers per chunk, 92,676 chunks are about 380 MB of vectors.</p>
+
+  <h3>D. Where to store vectors</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+    <tr class="pick"><td>Postgres + pgvector (local, Docker)</td><td>One database for users, schemes, versions and vectors; an update is one transaction, so the index never half-updates; SQL filters; free</td><td>Set-up work; needs tuning at large scale (fine at 93k)</td></tr>
+    <tr><td>Embedded store (LanceDB, Chroma)</td><td>Zero set-up; great for experiments</td><td>A second store beside the user database; weaker transactions</td></tr>
+    <tr><td>Dedicated vector DB (Qdrant, Weaviate)</td><td>Fast; built-in hybrid search</td><td>Another service to run</td></tr>
+    <tr><td>Managed cloud (e.g. Pinecone)</td><td>No ops</td><td>Paid; data leaves; overkill for 93k chunks</td></tr>
+  </tbody></table></div>
+
+  <h3>E. How to search</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+    <tr><td>Vector only</td><td>Finds paraphrases</td><td>Weak on exact names, acronyms and amounts (PMKVY, ₹25,000)</td></tr>
+    <tr><td>Keyword only (BM25)</td><td>Exact terms; no model needed</td><td>Misses paraphrases and other languages</td></tr>
+    <tr class="pick"><td>Metadata filter → hybrid (vector + keyword) → reranker</td><td>Exact filters for facts; both kinds of match; reranker fixes ordering</td><td>More parts to tune; the reranker adds latency</td></tr>
+  </tbody></table></div>
+
+  <h3>F. How the bot uses retrieval</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+    <tr class="pick"><td>Fixed pipeline, with at most two tools (search_schemes, get_scheme)</td><td>Predictable, testable, cheap; easy to prove correctness</td><td>Less flexible for odd questions</td></tr>
+    <tr><td>Free agent that decides its own searches</td><td>Handles multi-step questions</td><td>Harder to test; more LLM calls; more ways to go wrong</td></tr>
+  </tbody></table></div>
+  <h3>G. Understanding the question (the router)</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+<tr><td>Keyword rules</td><td>Free, instant, predictable</td><td>Breaks on Hinglish and paraphrases</td></tr>
+<tr><td>Small classifier on embeddings + labelled examples</td><td>Fast, cheap per query</td><td>Needs hundreds of labelled questions; can't pull out profile facts</td></tr>
+<tr class="pick"><td>LLM with a fixed JSON output: type, profile facts, scheme names, need</td><td>Handles any wording and language; one call gives everything the paths need</td><td>One extra call (use a small, fast model); must validate the JSON</td></tr>
+<tr><td>Free agent with tools</td><td>Handles odd multi-step questions</td><td>Hard to test; slower; more ways to go wrong</td></tr>
+  </tbody></table></div>
+  <h3>H. Finding a scheme the user names</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+<tr><td>Exact match on name and short title</td><td>Instant, certain</td><td>Misses "PM Kisan" vs "Pradhan Mantri Kisan Samman Nidhi"</td></tr>
+<tr class="pick"><td>Fuzzy text match (trigram) on names + short titles</td><td>Catches spelling and short forms; free in Postgres</td><td>Similar names (many state schemes) can tie</td></tr>
+<tr><td>Embedding search on names</td><td>Matches by meaning</td><td>Overkill for names; can confuse similar schemes</td></tr>
+<tr><td>LLM picks from the top 5 fuzzy matches</td><td>Resolves ties using context</td><td>Extra call; only when there is a tie</td></tr>
+  </tbody></table></div>
+  <p class="small">Suggested: fuzzy match first, and when two are close, ask the user or let the LLM pick using the chat context.</p>
+  <h3>I. Ranking schemes for a need (types 5 and 6)</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+<tr><td>Search the section chunks, keep each scheme's best chunk</td><td>Uses the chunks we already have; precise</td><td>A scheme with one weak chunk can be missed</td></tr>
+<tr><td>One "scheme card" vector per scheme (name + summary + benefits)</td><td>5,264 vectors only; ranks schemes, not pieces</td><td>One vector blurs a scheme's many topics</td></tr>
+<tr><td>Card + LLM-written "problems this solves" text, written once per scheme</td><td>Bridges the problem-vs-solution word gap ("loan badh gaya" → debt relief)</td><td>~5,264 paid LLM calls, reviewed; must not add claims the scheme doesn't make</td></tr>
+<tr><td>Hypothetical answer: LLM writes the ideal scheme for the question, we search with that</td><td>Also bridges the word gap; no extra stored data</td><td>One more call per query; can drift</td></tr>
+<tr><td>Keyword search (BM25)</td><td>Exact terms, acronyms, amounts</td><td>Misses paraphrases and Hindi</td></tr>
+<tr class="pick"><td>Filters → hybrid (vector + keyword) → reranker</td><td>Combines strengths; reranker fixes order</td><td>Most parts to tune; reranker adds latency</td></tr>
+  </tbody></table></div>
+  <p class="small">Suggested order: measure chunk search and the scheme card first; add the "problems this solves" text only if the evaluation shows missed schemes.</p>
+  <h3>J. Answering "am I eligible?"</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+<tr><td>LLM reads the eligibility text and decides</td><td>Covers every rule in the text</td><td>Can be confidently wrong; hard to test</td></tr>
+<tr><td>Filters only (SQL)</td><td>Exact, instant</td><td>Filters stop at state, gender, caste…; income or land rules are missed</td></tr>
+<tr><td>Checker questions, all asked, compared with pass answers</td><td>Official questions; explainable per condition</td><td>Pass answers must be labelled; the checker sometimes contradicts the text</td></tr>
+<tr class="pick"><td>Filters first, then checker questions, LLM only explains</td><td>Exact where possible, asks the rest, shows reasons; status, never a final yes</td><td>Most parts</td></tr>
+  </tbody></table></div>
+  <h3>K. Languages</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+<tr><td>English only</td><td>Simplest; what we have</td><td>Many users write Hindi or Hinglish</td></tr>
+<tr><td>Translate the question to English, answer, translate back</td><td>Works with English-only search</td><td>Two extra steps; names and amounts can get mangled</td></tr>
+<tr class="pick"><td>Multilingual embeddings + LLM answers in the user's language</td><td>One pipeline; Hinglish works</td><td>Must check answer quality per language</td></tr>
+<tr><td>Also fetch myScheme's Hindi text</td><td>Official Hindi wording</td><td>Doubles the data and its upkeep</td></tr>
+  </tbody></table></div>
+  <h3>L. Remembering the conversation</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+<tr><td>Send the whole chat each time</td><td>Simple, nothing lost</td><td>Grows slow and costly</td></tr>
+<tr class="pick"><td>Recent turns + a small state: schemes shown, selected scheme, profile changes</td><td>Follow-ups like "the second one" just work; small prompt</td><td>State must be kept correct</td></tr>
+<tr><td>No memory</td><td>Cheapest</td><td>Follow-ups fail</td></tr>
+  </tbody></table></div>
+  <h3>M. Keeping it fast</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+<tr><td>Stream the answer</td><td>First words in under a second</td><td>None</td></tr>
+<tr class="pick"><td>Prompt caching of the scheme text</td><td>Follow-up questions on the same scheme get faster and cheaper</td><td>Only helps repeated text</td></tr>
+<tr><td>Small fast model for the router, stronger model for answers</td><td>Fast routing, careful answers</td><td>Two models to evaluate</td></tr>
+<tr><td>Cache answers to common questions</td><td>Instant</td><td>Stale when a scheme changes: clear the cache on update</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band alt" id="enums"><div class="wrap">
+  <h2>Enums that never break on a new value</h2>
+  <div class="cols">
+    <div>
+      <p>Fixed sets (state, category, level, benefit type, application mode, gender, caste, occupation…) are enums, so filters can't be misspelled. When a value we've never seen arrives, for example a new occupation added by myScheme or an admin, we must not fail and must not drop it.</p>
+      <p><b>What we built:</b> <code>parse()</code> returns the enum member if known; otherwise it returns <code>Other("Voucher")</code>, a plain string that remembers its enum (<code>.enum == "BenefitType"</code>, <code>.is_known == False</code>). It's saved in JSON as the plain label, so stored data looks the same. Every new value is counted and written to <code>_new_values.json</code> for review; real ones are then added to <code>enums.py</code>.</p>
+    </div>
+    <div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead><tbody>
+        <tr><td>Strict: raise an error</td><td>Nothing slips through</td><td>One new value blocks a whole update</td></tr>
+        <tr><td>One <code>OTHER</code> member</td><td>Simple filtering</td><td>Loses the actual value</td></tr>
+        <tr class="pick"><td>Member or <code>Other(value)</code> + review list (built)</td><td>Never blocks, never loses data, still typed</td><td>New values need a review step</td></tr>
+        <tr><td>Add members to the Python Enum at runtime</td><td>Looks dynamic</td><td>Python enums aren't meant to change; values vanish on restart</td></tr>
+        <tr><td>Database lookup table (planned)</td><td>Truly dynamic: admins add values in the app, statuses new / approved</td><td>Needs the database (step 5)</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="decisions"><div class="wrap">
+  <h2>Decisions so far</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>Why</th><th>Rejected</th></tr></thead><tbody>
+/*DECISIONS*/
+  </tbody></table></div>
+</div></section>
+
+<section class="band alt" id="problems"><div class="wrap">
+  <h2>Problems we hit</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Problem</th><th>What we did</th><th>Status</th></tr></thead><tbody>
+/*PROBLEMS*/
+  </tbody></table></div>
+</div></section>
+
+<section class="band alt" id="why"><div class="wrap">
+  <h2>Decisions explained: what they'll ask, what I chose, why</h2>
+  <p class="note">Each card: the decision, why, what I rejected, and the evidence I measured. Kept up to date as the project changes.</p>
+  <div class="q">
+/*WHY*/
+  </div>
+</div></section>
+
+<section class="band" id="interview"><div class="wrap">
+  <h2>Interview readiness</h2>
+  <div class="cols">
+    <div>
+      <h3>The 30-second pitch</h3>
+      <p>"PolicyConnect AI helps Indian citizens find government schemes they're eligible for and ask questions about them. I pulled all 5,264 schemes from myScheme's own data endpoint, built one clean data model with enums and per-scheme filter values, and cut each scheme into section-level chunks with metadata. The chatbot filters by the user's profile with exact data, searches only the matching chunks, and answers only from them with citations. Correctness is the top priority, so eligibility is decided by data rather than the LLM, and the bot refuses when the source doesn't say."</p>
+      <h3>Numbers to remember</h3>
+      <ul>
+        <li>5,264 schemes; 5 failed (empty responses); about 9 hours at one request every 2 seconds</li>
+        <li>92,676 chunks; median 52 words, max 349</li>
+        <li>206 schemes (~4%) where myScheme's own Markdown glued list items together</li>
+        <li>86,303 sections compared, tree vs Markdown: no text lost in ours</li>
+        <li>15 categories, 36 states/UTs, 23 search filters</li>
+      </ul>
+      <h3>Be honest about</h3>
+      <ul>
+        <li>No overall quality score yet: the golden set is being labelled, and the baseline comes before any more tuning. The numbers I quote are from specific measured examples.</li>
+        <li>The data comes from myScheme's internal endpoint, whose terms restrict bots. We fetched slowly, as a learning project; production should use the official API Setu key.</li>
+        <li>Scheme text is English only; questions and replies work in Hindi and Hinglish through an English search query.</li>
+      </ul>
+    </div>
+    <div class="q">
+/*QA*/
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="next"><div class="wrap">
+  <h2>Next steps and open decisions</h2>
+  <ol>
+    <li><b>Label pass answers</b> for the eligibility questions (LLM suggests, a person reviews), starting with the 8 schemes.</li>
+    <li><b>Path B, no AI:</b> a user profile with the same enums, and the SQL match against scheme filters. This powers notifications and "which schemes am I eligible for?".</li>
+    <li><b>Evaluation set on the 8 schemes:</b> questions for each of the 13 query types, with known answers, plus some the bot must refuse.</li>
+    <li><b>Path A:</b> answer from the selected scheme's full text with citations; measure correctness and refusals; check every number against the source.</li>
+    <li><b>Path C:</b> pick the embedding model and vector store, index the chunks, compare vector vs hybrid search on the evaluation set.</li>
+    <li><b>Scale to 5,264</b> with the weekly sync, content-hash re-embedding and the admin form (draft → preview → publish).</li>
+  </ol>
+  <p class="small">Full design: docs/ARCHITECTURE.md in the project. Updated <span id="upd">/*DATE*/</span>.</p>
+</div></section>
+
+<script>
+{
+const D=/*DATA*/;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wc=s=>s.split(/\s+/).filter(Boolean).length;
+const box=document.getElementById('chunks'),note=document.getElementById('s-note');
+const strategies={
+  whole:()=>[{h:'1 chunk · '+wc(D.full)+' words',t:D.full}],
+  fixed:()=>{const w=D.full.split(/\s+/),out=[];for(let i=0;i<w.length;i+=60){const t=w.slice(i,i+60).join(' ');out.push({h:'window '+(out.length+1)+' · '+wc(t)+' words',t,cut:true})}return out},
+  ours:()=>D.chunks.map(c=>({h:c.id+' · '+wc(c.text)+' words',t:c.text}))
+};
+const notes={
+  whole:'One vector for everything: a question about documents matches the same blurred vector as one about benefits.',
+  fixed:'Windows start and end mid-list and mix sections, so a retrieved window may hold half the eligibility rules.',
+  ours:'Each chunk is one topic, starts with "scheme | state | section", and carries metadata (state, category, filters, link) for filtering and citations.'
+};
+function show(k){
+  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.id==='s-'+k);
+  const cs=strategies[k]();
+  note.textContent=cs.length+' chunk'+(cs.length>1?'s':'')+'. '+notes[k];
+  box.innerHTML=cs.map(c=>'<div class="chunk'+(c.cut?' cut':'')+'"><header>'+esc(c.h)+'</header>'+esc(c.t)+'</div>').join('');
+}
+for(const k of Object.keys(strategies))document.getElementById('s-'+k).addEventListener('click',()=>show(k));
+show('ours');
+const q=[.8,.7,0],V={'A · ITG benefits':[.9,.6,.1],'C · RCMRF benefits':[.8,0,.2],'B · ITG documents':[.1,.3,.9]};
+const len=v=>Math.hypot(...v),cos=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)/(len(a)*len(b));
+document.getElementById('bars').innerHTML='<p class="small">Similarity to the question</p>'+Object.entries(V).map(([k,v])=>{const c=cos(q,v);return '<div class="bar"><span>'+esc(k)+'</span><div><i style="width:'+(c*100).toFixed(0)+'%"></i></div><b>'+c.toFixed(2)+'</b></div>'}).join('');
+}
+</script>
+</body>
+</html>

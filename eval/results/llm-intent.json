@@ -1,0 +1,81 @@
+{
+ "c01|mai ek bussiness karna chahti hu, karnataka mai rhti hu mere lye koi scheme hai mai SC category ki bh hu": {
+  "sub_needs": [
+   "financial assistance",
+   "skill training",
+   "equipment subsidy",
+   "marketing support",
+   "credit guarantee"
+  ],
+  "keywords": [
+   "entrepreneurship",
+   "micro enterprise",
+   "financial assistance",
+   "skill development",
+   "subsidy",
+   "credit guarantee"
+  ],
+  "search_query": "I am a woman from Karnataka belonging to the SC category, I need a scheme to start a business"
+ },
+ "c02|mai ek student hu mjhe help chye padne mai abhi 10th class complete hone wali hai gov school se padi hu lekin aage coaching krni h IIT jee ki koi scheme hai mere lye": {
+  "sub_needs": [],
+  "keywords": [
+   "entrance exam preparation",
+   "coaching scholarship",
+   "education grant",
+   "study assistance"
+  ],
+  "search_query": "I am a student who has completed class 10, I need a scheme for IIT JEE coaching"
+ },
+ "c03|bhai mai haryana ka ek chota farmer h, crops ke liye support chahiye": {
+  "sub_needs": [
+   "crop insurance",
+   "agricultural loan",
+   "fertilizer subsidy",
+   "seed subsidy",
+   "irrigation facilities",
+   "soil testing"
+  ],
+  "keywords": [
+   "crop insurance",
+   "agricultural loan",
+   "fertilizer subsidy",
+   "irrigation assistance",
+   "seed subsidy",
+   "soil testing"
+  ],
+  "search_query": "I am a small farmer from Haryana, I need support for my crops"
+ },
+ "c04|mai ek bikhari hu mjhe paise chye khane ke lye mai bht gareeb hu": {
+  "sub_needs": [],
+  "keywords": [
+   "food assistance",
+   "cash assistance",
+   "welfare",
+   "poverty relief"
+  ],
+  "search_query": "I am a beggar, I need money for food"
+ },
+ "c05|mujhe naya smartphone lene ke liye subsidy chahiye": {
+  "sub_needs": [],
+  "keywords": [
+   "mobile phone",
+   "tablet",
+   "digital device",
+   "smartphone purchase",
+   "electronic device subsidy"
+  ],
+  "search_query": "I need a subsidy to buy a new smartphone"
+ },
+ "c06|mujhe naya smartphone lene ke liye subsidy chahiye": {
+  "sub_needs": [],
+  "keywords": [
+   "mobile phone",
+   "tablet",
+   "digital device",
+   "smartphone purchase",
+   "electronic device subsidy"
+  ],
+  "search_query": "I need a subsidy to buy a new smartphone"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "status": "success",
+ "error": false,
+ "data": {
+  "slug": "imspesy",
+  "extraErrors": {},
+  "schema": {
+   "type": "object",
+   "required": [
+    "areYou"
+   ],
+   "properties": {
+    "areYou": {
+     "type": "string",
+     "title": "Are you a woman/girl?",
+     "enum": [
+      "Yes",
+      "No"
+     ],
+     "points": []
+    }
+   },
+   "dependencies": {
+    "isThe": {
+     "oneOf": []
+    },
+    "areYouAMember": {
+     "oneOf": [
+      {
+       "properties": {
+        "areYouAMember": {
+         "enum": [
+          "Yes"
+         ]
+        },
+        "isThe": {
+         "type": "string",
+         "title": "Is the women's self-help group or the cluster/federation of these groups registered under any department of the state government?",
+         "enum": [
+          "Yes",
+          "No"
+         ],
+         "points": []
+        }
+       },
+       "required": [
+        "isThe"
+       ]
+      }
+     ]
+    },
+    "areYouA": {
+     "oneOf": [
+      {
+       "properties": {
+        "areYouA": {
+         "enum": [
+          "Yes"
+         ]
+        },
+        "areYouAMember": {
+         "type": "string",
+         "title": "Are you a member of a women's self-help group or a group of these groups (cluster/federation)?",
+         "enum": [
+          "Yes",
+          "No"
+         ],
+         "points": []
+        }
+       },
+       "required": [
+        "areYouAMember"
+       ]
+      }
+     ]
+    },
+    "areYou18": {
+     "oneOf": [
+      {
+       "properties": {
+        "areYou18": {
+         "enum": [
+          "Yes"
+         ]
+        },
+        "areYouA": {
+         "type": "string",
+         "title": "Are you a permanent resident of Rajasthan?",
+         "enum": [
+          "Yes",
+          "No"
+         ],
+         "points": []
+        }
+       },
+       "required": [
+        "areYouA"
+       ]
+      }
+     ]
+    },
+    "areYou": {
+     "oneOf": [
+      {
+       "properties": {
+        "areYou": {
+         "enum": [
+          "Yes"
+         ]
+        },
+        "areYou18": {
+         "type": "string",
+         "title": "Are you 18 years old or above?",
+         "enum": [
+          "Yes",
+          "No"
+         ],
+         "points": []
+        }
+       },
+       "required": [
+        "areYou18"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "uiSchema": {
+   "areYou": {
+    "ui:widget": "customMultipleRadio",
+    "ui:options": {
+     "inline": true
+    }
+   },
+   "areYou18": {
+    "ui:widget": "customMultipleRadio",
+    "ui:options": {
+     "inline": true
+    }
+   },
+   "areYouA": {
+    "ui:widget": "customMultipleRadio",
+    "ui:options": {
+     "inline": true
+    }
+   },
+   "areYouAMember": {
+    "ui:widget": "customMultipleRadio",
+    "ui:options": {
+     "inline": true
+    }
+   },
+   "isThe": {
+    "ui:widget": "customMultipleRadio",
+    "ui:options": {
+     "inline": true
+    }
+   }
+  },
+  "langDataPresent": true
+ }
+}
