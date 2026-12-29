@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolicyConnect system notes</title>
+<meta name="claude:search" content="Working notes on PolicyConnect AI, a chatbot that finds Indian government schemes. It covers architecture, what the LLM does, retrieval, context, known failures, evaluation, security and privacy risks, and decisions made by trial and error. Short Hinglish notes explain each part.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#fff,#0c3343);--soft:light-dark(#4a6470,#9fc0cc);--pink:#ff2e7e;--line:light-dark(#b9d9e4,#1d4a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+h1,h2{font-family:"Space Grotesk",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:25px;margin:40px 0 12px}
+.sub{color:var(--soft);max-width:68ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav a{color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:10px 14px;text-decoration:none;font-size:14px}
+.flow{display:grid;gap:6px}
+.step{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;background:var(--card);border-radius:10px;padding:10px 14px;border:2px solid transparent}
+.step b{font-family:"Space Grotesk",sans-serif;width:150px}.step span{flex:1 1 240px;font-size:15px}
+.step.llm{border-color:var(--pink)}
+.hi{background:light-dark(#ffe3ee,#3a1027);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.hi::before{content:"Hinglish note";display:block;font-size:13px;font-weight:600;color:var(--pink)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--soft)}
+td:first-child{font-weight:600;width:26%}
+ul{background:var(--card);border-radius:12px;margin:0;padding:12px 16px 12px 34px}li{margin:3px 0}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;width:auto!important}.stack td::before{content:attr(data-l) ": ";color:var(--soft);font-weight:400}.stack td:first-child::before{content:none}}
+</style></head><body><main>
+
+<h1>PolicyConnect: how it works today, and where it breaks</h1>
+<p class="sub">Read from the code on 29 Dec 2026. 5,264 schemes, Postgres + pgvector, FastAPI chat in Hinglish or English. 91 tests pass. Runs only on one laptop.</p>
+<nav><a href="#arch">Architecture</a><a href="#llm">LLM jobs</a><a href="#ret">Retrieval</a><a href="#ctx">Context</a><a href="#fail">Failures</a><a href="#eval">Evaluation</a><a href="#sec">Security</a><a href="#trial">Trial and error</a></nav>
+
+<h2 id="arch">1. Current architecture</h2>
+<div class="flow" id="flow"></div>
+<div class="hi">Data pehle se database mein hai (myScheme se scrape, clean, load, embed). Chat ke time: sawaal samjho → filter → search → rerank → cards dikhao.</div>
+
+<h2 id="llm">2. LLM responsibilities</h2>
+<table class="stack" data-t="llm"><thead><tr><th>Job</th><th>Input → output</th><th>If it fails</th></tr></thead></table>
+<p>Model: Groq <code>gpt-oss-120b</code>, fallbacks <code>qwen3.8-27b</code> and <code>gpt-oss-20b</code>. Code, not the LLM, decides filters, ranking, reply language and dates.</p>
+<div class="hi">LLM ke teen kaam hain: sawaal samajhna, ek scheme par jawab, aur benefits compare karna. Aakhri do mein LLM khud text likhta hai, isliye wahan galti ho sakti hai.</div>
+
+<h2 id="ret">3. Retrieval algorithm</h2>
+<table class="stack" data-t="ret"><thead><tr><th>Stage</th><th>What happens</th></tr></thead></table>
+<div class="hi">Pehle jo schemes milni hi nahi chahiye unko SQL nikaal deta hai. Phir do tarah ki search (words + meaning), dono ko milao, aur top 50 ko reranker dobara padhta hai.</div>
+
+<h2 id="ctx">4. Context management</h2>
+<table class="stack" data-t="ctx"><thead><tr><th>What</th><th>How it is kept</th></tr></thead></table>
+<div class="hi">LLM ko poori chat nahi bhejte. Sirf pichhli search query aur aakhri 4 messages. Token bachte hain, par scheme wale jawab mein pichhli baat yaad nahi rehti.</div>
+
+<h2 id="fail">5. Existing failure cases</h2>
+<table class="stack" data-t="fail"><thead><tr><th>Failure</th><th>Detail</th></tr></thead></table>
+<div class="hi">Sabse bada risk: scheme ki chhupi shart (jaise "sirf widow ke liye") card par dikhti nahi.</div>
+
+<h2 id="eval">6. Current evaluation mechanism</h2>
+<table class="stack" data-t="eval"><thead><tr><th>Check</th><th>What it measures</th><th>Latest</th></tr></thead></table>
+<p><b>Not measured:</b> whether the scheme answers and benefit comparisons are correct, speed under load, and real user feedback.</p>
+<div class="hi">Search aur intent test hote hain. LLM jo jawab likhta hai uska koi eval nahi hai, ye sabse bada gap hai.</div>
+
+<h2 id="sec">7. Security and privacy risks</h2>
+<table class="stack" data-t="sec"><thead><tr><th>Risk</th><th>Detail</th><th>Fix before going public</th></tr></thead></table>
+<p><b>Already in place:</b> keys only in <code>.env</code> (not in Git), server listens on this laptop only, parameterised SQL, chat text escaped before display, no chat logs on disk, no Aadhaar or documents asked, private GitHub repo.</p>
+<div class="hi">Laptop par theek hai. Public karne se pehle ye sab fix karna zaroori hai. User ko batana bhi hoga ki uska message Groq ko jaata hai.</div>
+
+<h2 id="trial">8. Decisions made through trial and error</h2>
+<table class="stack" data-t="trial"><thead><tr><th>Tried</th><th>What we saw</th><th>Decision</th></tr></thead></table>
+<div class="hi">Interview mein ye section sabse useful hai: kya try kiya, number kya aaya, aur kyun rakha ya hataya.</div>
+</main>
+<script>{
+const steps=[
+["Offline data","myScheme → raw JSON → cleaned → Postgres → one chunk per scheme → bge-m3 vectors"],
+["Web chat","Plain JS page → FastAPI /api/chat; chat state in server memory"],
+["Intent","LLM turns the message into JSON; a rules parser is the backup",1],
+["Questions","Asks who it is for, then state, gender, category, student"],
+["Search","SQL filters → BM25 + vectors → RRF → cross-encoder"],
+["Reply","Cards from the database, 5 per page, link to myScheme's eligibility check"],
+["Follow-ups","Scheme question or compare money (LLM writes, 2 jobs); dates and place (code only)",1]];
+document.getElementById('flow').innerHTML=steps.map(s=>`<div class="step${s[2]?' llm':''}"><b>${s[0]}${s[2]?' (LLM)':''}</b><span>${s[1]}</span></div>`).join('');
+const T={
+llm:[["Understand the message","Message + short context → intent JSON, English query, imagined ideal scheme (HyDE)","Rules parser answers"],
+["Answer about one scheme","Official text (cut at 6,000 characters) + question → short answer","Shows the official text instead"],
+["Compare money","Benefits of up to 6 schemes → one line each, no ranking","Says the model is unreachable"]],
+ret:[["Hard filters","SQL removes closed schemes and wrong state, category, gender or student status"],
+["Meaning search","bge-m3, exact cosine, top 50. Reads question + HyDE text"],
+["Word search","BM25 over Postgres word stems, top 50. Words found in over 40% of schemes are dropped"],
+["Merge","Reciprocal rank fusion (k = 60), small boost for own state and for schemes aimed at this person"],
+["Rerank","bge-reranker-v2-m3 scores the top 50. 0.10 or more = best match (at least 2 shown); the rest = “Also worth a look”"],
+["Broad question","“I am a farmer”: no rerank; adds all occupation-tagged schemes and asks what help is needed"]],
+ctx:[["Session state","In memory per session: who, 4 basics, search, result list, page, focus scheme"],
+["History","Last 6 typed messages kept; last 4 sent to the intent LLM"],
+["Follow-ups","Refines build on the previous English search query"],
+["Scheme Q&A","Gets only that scheme and the current question, no history"],
+["Reset","A new search clears the old list; a new relative clears the 4 basics"],
+["Lost when","The page reloads or the server restarts"]],
+fail:[["Missed schemes","Organic farming (PKVY), RKVY soil health and the SC student tablet scheme do not show"],
+["Ranked too low","PM-GKAY (#16–18) and NSFDC micro-credit (#36–38 when last checked)"],
+["Top 10 not improving","nDCG@10 stayed between 0.69 and 0.77 over 18 runs"],
+["Hidden conditions","Rules written only in the text (widow, minority, artisan) are not tagged"],
+["Intent miss","“Kya mai inme se kisi ke liye eligible hu?” fails (1 of 22)"],
+["Slow","About 15 s per search"],
+["Devanagari","Hindi typed in Devanagari gets fixed replies in Hinglish"],
+["Stale data","Schemes are a one-time download; no refresh job"]],
+eval:[["Search eval","6 graded questions: nDCG@10, Recall@10 and @25, wrong results","nDCG 0.74, R@25 0.86"],
+["Intent eval","22 messages with expected fields","21 / 22"],
+["Unit tests","Filters, search, chat flow, eval files","91 pass"],
+["Eval page","Saves each run, compares runs, lets the owner regrade","18 runs"]],
+sec:[["Messages leave the laptop","Message, last 4 messages and the search query (with state) go to Groq; typed caste or health details go too","Tell users; check Groq data terms; mask numbers like phone or Aadhaar"],
+["Open write endpoints","Anyone who reaches the server can edit eval grades or start eval runs","Remove eval routes from the public build"],
+["No limits","No rate limit or message length limit; /api/health spends LLM quota","Rate limit, size cap"],
+["Memory growth","Sessions never expire","Expiry and a cap"],
+["Debug data sent","Intent, state, scores and LLM errors go to every browser","Switch off in production"],
+["Prompt injection","User text or scheme text could steer an LLM answer","Keep the LLM without actions; add injection tests"]],
+trial:[["Reranker candidates 30, 45, 50, 60","Found in list 0.76, 0.80, 0.84, 0.92; 5.7 to 10.7 s","50"],
+["HyDE","Found in list 0.92; Recall@25 0.83 → 0.86; nDCG@10 fell 0.77 → 0.74","Keep"],
+["BM25 instead of Postgres ranking","Same scores","Keep, may help later"],
+["LLM-added keywords","Tablet schemes entered search; reranker still scored them low","Off"],
+["Splitting broad needs","Reranker pushed generic schemes up","Removed"],
+["One list cut at a score","Low scores mixed good and bad","Two tiers"],
+["In-chat eligibility check","Pass answers are not labelled in the data","Removed; link to myScheme"],
+["State typed vs state picked","Reranker score 0.015 vs 0.90","Picked state wins"],
+["LLM picking reply language","Unreliable","Code decides"],
+["Trusting LLM intent labels","Wrong type on follow-ups","Code guards"],
+["Common-word cut at 30%","Dropped “education”","40%"],
+["State boost 0.5, 0.3","Weak state schemes crowded out central ones","0.2"]]};
+for(const t of document.querySelectorAll('table[data-t]')){
+const h=[...t.rows[0].cells].map(c=>c.textContent);
+t.insertAdjacentHTML('beforeend','<tbody>'+T[t.dataset.t].map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join('')+'</tr>').join('')+'</tbody>');}
+}</script>
+</body></html>

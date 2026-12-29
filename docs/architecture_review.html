@@ -41,14 +41,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body><main>
 
-<h1>PolicyConnect AI: the LLM only reads the question. Code does the rest.</h1>
+<h1>PolicyConnect AI: the LLM reads and explains. Code picks the schemes.</h1>
 <p class="sub">Review of the code as of 26 Dec 2026: 5,264 schemes, Postgres + pgvector, a chatbot that answers in Hinglish. Baseline commit <code>0249148</code>.</p>
 <nav><a href="#p1">1 · Architecture</a><a href="#p2">2 · Six questions</a><a href="#p3">3 · To validate</a></nav>
 
 <!-- PAGE 1 -->
 <h2 id="p1">Architecture</h2>
 <div class="flow" id="flow"></div>
-<div class="hi">Pink = LLM, baaki sab code hai. The LLM bas user ka sawaal samajhta hai and imagines what an "ideal scheme" would look like. It never picks schemes, never writes scheme facts, and never decides who is eligible.</div>
+<div class="hi">Pink = LLM, baaki sab code hai. The LLM bas user ka sawaal samajhta hai and imagines what an "ideal scheme" would look like. It never picks schemes and never decides who is eligible. Ek scheme par sawaal ya paise compare karne ka jawab bhi LLM hi likhta hai, official text se.</div>
 
 <div class="k">
   <div><strong>0.74</strong><small>nDCG@10 (top-10 order quality)</small></div>
@@ -62,8 +62,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <h2 id="p2">Six questions</h2>
 <div class="qa">
  <div class="q"><h3>1. Why an LLM at this step?</h3>
-  <p>Only at <b>intent</b>. Users write free Hinglish ("mujhe phone ke liye paisa chahiye"), and a rule parser can't turn that into a clean query, a follow-up type and a HyDE text.</p>
-  <div class="hi">Sawaal samajhna = LLM ka kaam. Search, filter, answer = code ka kaam.</div></div>
+  <p>For <b>intent</b>, and to answer follow-ups from a scheme's official text. Users write free Hinglish ("mujhe phone ke liye paisa chahiye"), and a rule parser can't turn that into a clean query, a follow-up type and a HyDE text.</p>
+  <div class="hi">Sawaal samajhna aur follow-up jawab = LLM ka kaam. Search aur filter = code ka kaam.</div></div>
 
  <div class="q"><h3>2. Can it be deterministic?</h3>
   <ul><li><b>Already:</b> filters (state, gender, caste, closed), ranking, every fixed Hinglish sentence, eligibility links.</li>
@@ -83,7 +83,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <li>JSON schema output, 2 fallback models, code guards.</li>
   <li>The bot never says "you are eligible"; each card links to the official myScheme checker.</li></ul>
   <p class="risk">Gap: unstated conditions (e.g. "only farmers") are not tagged yet.</p>
-  <div class="hi">LLM galat hua toh list kharab hogi, par jhooth nahi bolega. Facts hamesha DB se aate hain.</div></div>
+  <div class="hi">LLM galat hua toh list kharab hogi, par jhooth nahi bolega. Cards ke facts DB se aate hain; follow-up jawab LLM likhta hai, wahan galti ho sakti hai.</div></div>
 
  <div class="q"><h3>5. How do I know it works?</h3>
   <ul><li>91 unit tests passing.</li>
